@@ -1,0 +1,40 @@
+---
+title: Mirar y ver · MATLAB
+subtitle: cómo piensa tu código
+---
+
+Un libro para aprender MATLAB viendo cómo piensa cada programa: línea a línea, con la memoria a la vista. Es el sexto de la colección, después de los de Python, R, Julia, SageMath y Lean 4, y está hecho con el mismo método. Cada idea parte de una situación cotidiana, se construye con código y se comprueba visualizando la ejecución.
+
+MATLAB nació para calcular con matrices, y se nota en todo: un número es una matriz de 1 × 1, las operaciones se aplican a vectores enteros de una vez y el álgebra lineal se escribe casi como en la pizarra. Es el lenguaje de buena parte de la ingeniería, de las señales y del control. Este libro cuenta cómo se escribe y qué hace MATLAB por dentro cuando lo escribes.
+
+## Un libro, dos rutas
+
+Como los programas del IB con su nivel medio y su nivel superior, este libro tiene **dos rutas** que conviven en las mismas páginas.
+
+- La **ruta base** es la que sigue todo el mundo: la idea con un ejemplo hecho, el código visualizado paso a paso y los ejercicios. Sirve para clase y para aprender solo.
+- Los apartados **A fondo** llevan una cápsula negra. Cuentan cómo funciona MATLAB por dentro y cómo se trabaja con él como profesional. Se pueden saltar sin perder el hilo.
+
+Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiarla cuando quieras desde cualquier capítulo.
+
+```{anywidget} ./widgets/rutas.mjs
+{}
+```
+
+## Lo que hay ahora
+
+El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y ver el [laboratorio](capitulos/laboratorio.md), que irá creciendo con los capítulos. El plan completo (en negrita, lo que ya está escrito):
+
+| Parte | Capítulos |
+|---|---|
+| I · Primeros pasos | MATLAB como calculadora · Vectores y el operador `:` · Índices, máscaras y `find` · Decidir y repetir · Scripts y funciones |
+| II · Estructuras de datos | Texto: `char` y `string` · Matrices · Celdas y estructuras · Tablas · Clases propias |
+| III · Cálculo científico | Álgebra lineal y `\` · Gráficos · Probabilidad y simulación · Ecuaciones y optimización · Ecuaciones diferenciales · Datos, señales y Fourier |
+| IV · MATLAB por dentro | Vectorizar · Copia al escribir · Valor frente a `handle` · Funciones anónimas y ámbitos · Precisión y tipos numéricos |
+| V · Trabajar como profesional | Errores y pruebas · Proyectos, paquetes y la ruta · Live Scripts · Rendimiento y paralelismo |
+| Proyectos | Filtrar una señal de audio · Un péndulo con control |
+
+El libro usa solo MATLAB base, sin toolboxes: todo lo que hay aquí funciona con cualquier licencia, también con la de estudiante y con MATLAB Online.
+
+:::{note} Licencia
+Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::
