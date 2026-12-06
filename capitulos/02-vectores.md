@@ -239,5 +239,5 @@ Ya sabes leer una casilla si sabes su número. Pero muchas veces la pregunta es 
 ::::{div}
 :class: afondo
 7. `(1:3)'` es una columna de 3×1 y `(1:4)` una fila de 1×4, así que el resultado es una matriz de 3×4. La casilla (2, 3) es 2 · 10 + 3 = `23`.
-8. `[1 2 3] + [1 2]` es un error: los dos son filas, y en la segunda dimensión miden 3 y 2, que ni coinciden ni son 1. `[1 2 3] + [1; 2]` sí funciona: una fila de 1×3 y una columna de 2×1 son compatibles, y el resultado es una matriz de 2×3, `[2 3 4; 3 4 5]`.
+8. `[1 2 3] + [1 2]` es un error, *Arrays have incompatible sizes for this operation*: los dos son filas, y en la segunda dimensión miden 3 y 2, que ni coinciden ni son 1. `[1 2 3] + [1; 2]` sí funciona: una fila de 1×3 y una columna de 2×1 son compatibles, y el resultado es una matriz de 2×3, `[2 3 4; 3 4 5]`.
 ::::
