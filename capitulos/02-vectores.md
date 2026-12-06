@@ -197,7 +197,7 @@ MATLAB y Julia cuentan desde 1 y Python desde 0. Y la última fila es la diferen
 
 ## La grieta
 
-Ya sabes leer una casilla si sabes su número. Pero muchas veces la pregunta es otra: ¿qué notas son aprobados?, ¿dónde está la nota más alta?, ¿cuántas hay por debajo de 5? Para eso hace falta elegir casillas **por lo que contienen**, no por su número. Es el tema del capítulo siguiente, *Índices, máscaras y `find`*.
+Ya sabes leer una casilla si sabes su número. Pero muchas veces la pregunta es otra: ¿qué notas son aprobados?, ¿dónde está la nota más alta?, ¿cuántas hay por debajo de 5? Para eso hace falta elegir casillas **por lo que contienen**, no por su número. Es el tema del capítulo siguiente, [Índices, máscaras y find](03-indices-mascaras.md).
 
 ## Ejercicios
 

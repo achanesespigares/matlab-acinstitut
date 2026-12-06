@@ -356,8 +356,9 @@ function dibujaTraza(el, C, D) {
     if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
     const n = numel(v), de = " (" + code(v.c) + ", " + tamTxt(v) + ")" + (dicho ? ". Cada casilla es " + CLASES[v.c].replace(/^un /, "un ") : "");
     if (n === 0) return "un vector vacío, sin ningún elemento" + de;
-    if (v.tam.length === 2 && v.tam[0] === 1) return "un vector fila de " + n + (n === 1 ? " elemento" : " elementos") + de;
-    if (v.tam.length === 2 && v.tam[1] === 1) return "un vector columna de " + n + (n === 1 ? " elemento" : " elementos") + de;
+    const l = lista(v), conLista = l ? ", " + code(l) : "";
+    if (v.tam.length === 2 && v.tam[0] === 1) return "un vector fila de " + n + (n === 1 ? " elemento" : " elementos") + conLista + de;
+    if (v.tam.length === 2 && v.tam[1] === 1) return "un vector columna de " + n + (n === 1 ? " elemento" : " elementos") + conLista + de;
     return "una matriz de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " columna" : " columnas") + de;
   }
 
@@ -375,22 +376,33 @@ function dibujaTraza(el, C, D) {
     let txt = "";
     if (asig) {
       const n = asig[1], v = est[n], b = ant[n];
-      if (!b) txt = "Se crea " + code(n) + ": " + quees(v) + ".";
+      const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
+      const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
+      if (!b && deVar) txt = queLee(lee[1], lee[2], est) + ", y se guardan en " + code(n) + ": " + code(dice(v)) + ".";
+      else if (!b) txt = "Se crea " + code(n) + ": " + quees(v) + ".";
       else if (!igual(b, v) && !esEscalar(v) && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
       else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
+    } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
+      const ns = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(x => x && x !== "~");
+      txt = "La función devuelve " + ns.length + " resultados, y cada uno va a su nombre: " + ns.filter(m => est[m]).map(m => code(m) + " = " + code(dice(est[m]))).join(" y ") + ".";
     } else if (asigCas && est[asigCas[1]]) {
       const n = asigCas[1], v = est[n], b = ant[n], borra = /^\[\s*\]$/.test(asigCas[3]);
       if (!b) txt = "Se crea " + code(n) + " al asignar una casilla: " + quees(v) + ".";
-      else if (borra) txt = "Asignar " + code("[]") + " a una casilla la <b>borra</b>: " + code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ", y las de detrás se corren un puesto.";
+      else if (borra) txt = "Asignar " + code("[]") + (esMascara(asigCas[2], ant) ? " a las casillas que marca la máscara las <b>borra</b>" : " a una casilla la <b>borra</b>") + ": " + code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ", y las de detrás se corren.";
       else if (!igual(b.tam, v.tam)) txt = code(n) + " no tenía la casilla " + code("(" + asigCas[2] + ")") + ", así que <b>crece</b>: pasa de " + tamTxt(b) + " a " + tamTxt(v) + "." + (numel(v) - numel(b) > 1 ? " Las casillas que quedan en medio se rellenan con ceros." : "");
-      else txt = "Cambia la casilla " + code(n + "(" + asigCas[2] + ")") + " de " + code(n) + "; las demás siguen igual.";
+      else {
+        const cambiadas = (v.v || []).map((x, i) => x !== b.v[i] ? i + 1 : 0).filter(Boolean);
+        if (esMascara(asigCas[2], ant)) txt = "Se asigna a las casillas de " + code(n) + " que marca la máscara " + code(asigCas[2]) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code("(" + cambiadas[0] + ")") : "cambian las casillas " + code("(" + cambiadas.join(", ") + ")")) + ".";
+        else if (cambiadas.length > 1) txt = "Cambian las casillas " + code("(" + cambiadas.join(", ") + ")") + " de " + code(n) + "; las demás siguen igual.";
+        else txt = "Cambia la casilla " + code(n + "(" + asigCas[2] + ")") + " de " + code(n) + "; las demás siguen igual.";
+      }
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
       const gemelas = b ? nombres(ant, a.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
       if (gemelas.length) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
     } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
       const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
-      txt = "Se lee " + (/[:,]/.test(i) ? "una parte" : "la casilla " + code("(" + i + ")")) + " de " + code(n) + ": vale " + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
+      txt = queLee(n, i, est) + ": " + (esEscalar(est.ans) ? "vale " : "") + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
     } else if (nuevas.includes("ans") || cambian.includes("ans")) {
       txt = "La línea no da nombre al resultado, así que MATLAB lo guarda en " + code("ans") + " (de <i>answer</i>): " + quees(est.ans) + ".";
     } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
@@ -403,6 +415,13 @@ function dibujaTraza(el, C, D) {
     return txt;
   }
 
+  // qué casillas se leen con «n(i)»: una, varias por su número, o las que marca una máscara
+  const esMascara = (i, est) => (est[i] && est[i].c === "logical") || /[<>]|==|~=|&|\|/.test(i) || /^~/.test(i);
+  function queLee(n, i, est) {
+    if (esMascara(i, est)) return "Se eligen con una <b>máscara</b> las casillas de " + code(n) + " donde " + code(i) + " vale 1";
+    if (/^(\d+|end(\s*-\s*\d+)?)$/.test(i.trim())) return "Se lee la casilla " + code("(" + i + ")") + " de " + code(n);
+    return "Se leen las casillas " + code("(" + i + ")") + " de " + code(n) + ", en ese orden";
+  }
   // un vector corto, escrito como en MATLAB: [6.5 5 9.5]
   const lista = v => numel(v) <= 12 && v.tam.length === 2 && (v.tam[0] === 1 || v.tam[1] === 1) && v.v
     ? "[" + v.v.map((x, i) => x.length <= 7 ? x : (v.vc || [])[i] || x).join(v.tam[0] === 1 ? " " : "; ") + "]" : null;
