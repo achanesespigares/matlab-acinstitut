@@ -235,7 +235,8 @@ const ESTILOS_M = `
 .tz .vec.cambia .escalar{ background:var(--suave); border-color:var(--acento); }
 .tz .exacto{ display:block; margin-top:5px; font:500 12px/1.3 var(--texto); color:var(--banda); }
 .tz .exacto code{ font:600 12px/1 var(--mono); color:var(--tinta); }
-.tz .tz-consola{ line-height:1.3; }   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
+.tz .tz-consola{ line-height:1.3; }
+.tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
 `;
 
