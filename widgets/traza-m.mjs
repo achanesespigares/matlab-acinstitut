@@ -1,0 +1,476 @@
+// traza-m.mjs · Visualizador de trazas de MATLAB (AC Institut · anywidget para MyST / Jupyter Book 2)
+// Un programa de MATLAB ejecutándose paso a paso: la línea, las variables del espacio de trabajo con
+// su clase y su tamaño (en MATLAB todo es una matriz: un número suelto es 1×1), la consola tal como
+// la escribe MATLAB y la tabla de traza. La traza la escribe herramientas/trazar.m en datos/trazas/,
+// y la del libro es la de MATLAB R2026b (el flujo matlab.yml la comprueba en cada push).
+
+const ESTILOS = `
+.tz{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4;
+  --fondo:#F4F4F4; --sub:#333; --tinta:#111; --si:#2D5A48;
+  --titulo:"Montserrat","Helvetica Neue",Arial,sans-serif; --texto:"Arimo","Liberation Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font:400 15px/1.55 var(--texto); color:var(--tinta); background:#fff; display:flex; flex-direction:column; gap:16px;
+  padding:16px; border:1px solid var(--fila); border-radius:10px; margin:1.25rem 0; }
+.tz *{ box-sizing:border-box; min-width:0; }
+.tz p{ margin:0; }
+.tz-cab{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.tz-tit{ font:700 18px/1.2 var(--titulo); }
+.tz-etq{ font:600 10.5px/1 var(--titulo); letter-spacing:.1em; text-transform:uppercase; color:var(--acento);
+  border:1.5px solid var(--acento); border-radius:6px; padding:5px 8px; }
+.tz-idea{ border-left:4px solid var(--acento); padding:2px 0 2px 12px; color:var(--sub); }
+.tz-escena{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+.tz-col{ display:flex; flex-direction:column; gap:12px; }
+.tz.amplio .tz-escena{ grid-template-columns:minmax(0,1fr); }   /* tuberías y gráficos: una sola columna, más ancha */
+.tz-caja{ border:2px solid var(--tinta); background:#fff; }
+.tz-barra{ background:var(--acento); color:#fff; padding:6px 12px; font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em;
+  text-transform:uppercase; display:flex; justify-content:space-between; gap:2px 8px; flex-wrap:wrap; }
+.tz-barra > *{ white-space:nowrap; }
+.tz-barra.negro{ background:var(--tinta); }
+pre.tz-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; background:var(--fondo); padding:6px 0; border:0; }
+.tz .ln{ display:flex; align-items:center; white-space:pre; padding-right:12px; border-left:4px solid transparent; min-width:max-content; }
+.tz .ln > span{ flex:none; min-width:auto; }   /* que el coloreado no se encoja si la línea no cabe: el código se desplaza */
+.tz .ln .fl{ width:20px; flex:none; text-align:center; font-size:11px; color:transparent; }
+.tz .ln .no{ width:2.4ch; flex:none; text-align:right; color:var(--filete); margin-right:12px; }
+.tz .ln.hecha{ border-left-color:var(--acento); background:var(--suave); }
+.tz .ln.hecha .fl{ color:var(--acento); }
+.tz .ln.error{ background:#F3E3E6; }
+.tz .ln.espera{ border-left:4px dashed var(--acento); }
+.tz .ln.espera .fl{ color:var(--acento); opacity:.45; }
+.tz-ambito{ font:600 10px/1 var(--titulo); letter-spacing:.1em; text-transform:uppercase; color:var(--banda); }
+.tz .marco{ border:2px solid var(--filete); border-left:5px solid var(--filete); padding:8px 10px 10px; display:flex; flex-direction:column; gap:10px; background:#fff; }
+.tz .marco.activo{ border-color:var(--acento); background:var(--suave); }
+.tz .marco-cab{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font:600 13.5px/1.3 var(--mono); }
+.tz .marco-cab .que{ font:600 9.5px/1 var(--titulo); letter-spacing:.08em; text-transform:uppercase; color:var(--banda); }
+.tz .marco.activo .marco-cab .que{ color:var(--acento); }
+.tz .marco-padre{ font:500 12px/1.35 var(--texto); color:var(--banda); margin-top:-4px; }
+.tz .marco-padre b{ font:600 12px/1.35 var(--mono); color:var(--tinta); }
+.tz .cierre{ border:1.5px dashed var(--filete); padding:6px 8px 8px; display:flex; flex-direction:column; gap:8px; }
+.tz .cierre .que{ font:600 9.5px/1.3 var(--titulo); letter-spacing:.08em; text-transform:uppercase; color:var(--banda); }
+.tz .arbol{ background:var(--fondo); padding:8px 12px; font:500 14px/1.55 var(--mono); overflow-x:auto; }
+.tz .arama{ white-space:pre; color:var(--banda); }
+.tz .arbol .af{ color:var(--acento); font-weight:700; }
+.tz .arbol .as{ color:var(--tinta); font-weight:600; }
+.tz .arbol .ac{ color:#2D5A48; }
+.tz .arbol .anom{ color:var(--banda); font-style:italic; }
+.tz span.tipo.clase{ background:var(--acento); color:#fff; border-color:var(--acento); text-transform:none; letter-spacing:0; font-family:var(--mono); }
+.tz .cierre .que b{ font:600 11.5px/1.3 var(--mono); letter-spacing:0; text-transform:none; color:var(--tinta); }
+.tz .otro .ent{ display:block; margin-top:4px; font:italic 500 12px/1.3 var(--texto); color:var(--banda); }
+.tz .devuelve{ align-self:flex-start; font:600 13.5px/1 var(--mono); color:#fff; background:var(--acento); border-radius:5px; padding:6px 9px; }
+.tz .kw{ color:var(--acento); font-weight:600; } .tz .str{ color:#4A5A2A; } .tz .num{ color:#1E4A6B; } .tz .com{ color:var(--filete); font-style:italic; }
+.tz-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
+.tz-narr code,.tz-cond code{ font:500 13px/1 var(--mono); background:#fff; padding:2px 5px; border-radius:4px; }
+.tz-mandos{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.tz-mandos button{ font:600 14px/1 var(--titulo); min-height:40px; padding:0 14px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:6px; cursor:pointer; }
+.tz-mandos button.pri{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.tz-mandos button:disabled{ opacity:.4; cursor:default; }
+.tz-mandos button:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+.tz-cuenta{ font:500 12.5px/1 var(--mono); color:var(--banda); margin-left:auto; }
+.tz-mem{ padding:12px; display:flex; flex-direction:column; gap:14px; }
+.tz-vacio{ font-size:14px; color:var(--banda); font-style:italic; }
+.tz .vec{ display:flex; flex-direction:column; gap:4px; }
+.tz .vec-cab{ display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; font:600 14px/1.2 var(--mono); }
+.tz .vec-cab .tipo{ font:600 9.5px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); border:1px solid var(--acento); border-radius:3px; padding:2px 4px; }
+.tz .vec-cab .lon{ font:400 12px/1 var(--texto); color:var(--banda); }
+.tz .vec.cambia .vec-cab .nom{ color:var(--acento); }
+.tz .fila-cas{ display:flex; overflow-x:auto; position:relative; padding-bottom:2px; }
+.tz .cas{ display:flex; flex-direction:column; align-items:center; gap:4px; flex:none; }
+.tz .cas .v{ min-width:44px; height:40px; padding:0 6px; border:2px solid var(--tinta); margin-left:-2px; display:flex; align-items:center;
+  justify-content:center; font:600 16px/1 var(--mono); background:#fff; transition:background .25s; }
+.tz .cas:first-child .v{ margin-left:0; }
+.tz table.dic{ border-collapse:collapse; font:500 14px/1.3 var(--mono); background:#fff; border:2px solid var(--tinta); max-width:100%; }   /* un Dict */
+.tz table.dic th{ font:600 9.5px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--banda); text-align:left; padding:5px 8px; border-bottom:1px solid var(--filete); }
+.tz table.dic td{ padding:5px 8px; border-top:1px solid var(--fila); white-space:pre; }
+.tz table.dic td.flecha{ color:var(--banda); padding:5px 2px; }
+.tz table.dic td:last-child{ white-space:pre-wrap; overflow-wrap:anywhere; }      /* un valor largo (un vector de versiones) parte la línea en el móvil */
+.tz table.dic tr.nueva td, .tz table.dic tr.cambia td{ background:var(--suave); }
+.tz table.dic tr.nueva td:first-child, .tz table.dic tr.cambia td:last-child{ color:var(--acento); font-weight:700; }
+.tz .fila-letras{ display:flex; flex-wrap:wrap; row-gap:8px; }   /* un texto: sus letras, con el índice (de byte) de cada una */
+.tz .letra{ display:flex; flex-direction:column; gap:4px; flex:none; }
+.tz .letra .v{ height:40px; border:2px solid var(--tinta); margin-left:-2px; display:flex; align-items:center; justify-content:center;
+  font:600 16px/1 var(--mono); background:#fff; transition:background .25s; }
+.tz .letra:first-child .v{ margin-left:0; }
+.tz .letra.multi .v{ color:var(--acento); }
+.tz .letra.cambia .v{ background:var(--suave); border-color:var(--acento); }
+.tz .letra .esp{ color:var(--filete); font-weight:500; }
+.tz .letra .idx{ display:flex; justify-content:space-around; font:500 11.5px/1 var(--mono); color:var(--banda); }
+.tz .letra .idx .no{ color:var(--filete); text-decoration:line-through; }
+.tz .letra .bytes{ font:600 9px/1 var(--titulo); letter-spacing:.05em; text-transform:uppercase; color:var(--acento); text-align:center; }
+.tz .codigo{ margin-left:8px; font:500 12px/1 var(--mono); color:var(--banda); }
+.tz .fila-cas.bool{ flex-wrap:wrap; row-gap:6px; overflow-x:visible; }   /* una máscara se ve entera: sus true, en color */
+.tz .fila-cas.bool .cas .v{ min-width:0; padding:0 6px; font-size:13.5px; }
+.tz .fila-cas.bool .cas.si .v{ color:var(--acento); font-weight:700; }
+.tz .fila-cas.bool .cas.no .v{ color:var(--filete); font-weight:500; }
+.tz .cas .idx{ font:500 11.5px/1 var(--mono); color:var(--banda); }
+.tz .cas .v{ position:relative; white-space:pre; }
+.tz .cas.mas .v{ border-style:dashed; color:var(--banda); font:italic 500 13px/1 var(--mono); padding:0 10px; margin-left:6px; }
+.tz .cas.mas::after{ content:""; height:11.5px; }
+.tz .fila-vert{ display:flex; flex-direction:column; border:2px solid var(--tinta); overflow-x:auto; }
+.tz .cas-v{ display:flex; gap:10px; align-items:baseline; padding:6px 8px; border-top:1px solid var(--filete); background:#fff; }
+.tz .cas-v:first-child{ border-top:0; }
+.tz .cas-v .idx{ font:500 11.5px/1 var(--mono); color:var(--banda); flex:none; min-width:2.6em; }
+.tz .cas-v .v{ font:600 13.5px/1.35 var(--mono); white-space:pre-wrap; word-break:break-all; }
+.tz .cas-v.cambia{ background:var(--suave); }   /* los espacios de un texto se ven, como en R */
+.tz .cas .cod{ position:absolute; top:2px; left:3px; font:600 9.5px/1 var(--mono); color:var(--acento); }
+.tz .cas.na .v{ color:var(--banda); font-style:italic; }
+.tz .niveles{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font:500 12.5px/1.2 var(--mono); color:var(--sub); margin-top:2px; }
+.tz .niveles .que{ font:600 9.5px/1 var(--titulo); letter-spacing:.08em; text-transform:uppercase; color:var(--banda); }
+.tz .niveles .nv{ border:1.5px solid var(--acento); border-radius:4px; padding:3px 6px; background:#fff; }
+.tz .niveles .nv b{ color:var(--acento); margin-right:4px; }
+.tz .niveles .menor{ color:var(--acento); font-weight:700; }
+.tz .lista{ display:flex; flex-direction:column; gap:8px; border-left:3px solid var(--tinta); padding:2px 0 2px 10px; }
+.tz .elem{ display:flex; flex-direction:column; gap:4px; }
+.tz .elem-cab{ display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; font:600 13.5px/1.2 var(--mono); }
+.tz .elem-cab .tipo{ font:600 9.5px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); border:1px solid var(--acento); border-radius:3px; padding:2px 4px; }
+.tz .elem-cab .lon{ font:400 12px/1 var(--texto); color:var(--banda); }
+.tz .elem.cambia > .elem-cab .nom{ color:var(--acento); }
+.tz .elem .lista{ border-left-color:var(--filete); }
+.tz .rejilla{ overflow-x:auto; padding-bottom:2px; }
+.tz table.tdf{ border-collapse:collapse; font:500 12.5px/1.25 var(--mono); background:#fff; border:2px solid var(--tinta); }   /* un DataFrame */
+.tz table.tdf th{ font:600 12px/1.2 var(--mono); text-align:left; padding:5px 7px 1px; color:var(--tinta); white-space:nowrap; }
+.tz table.tdf th.tipo{ font:500 9.5px/1.2 var(--titulo); letter-spacing:.04em; color:var(--banda); padding:0 7px 5px; border-bottom:2px solid var(--tinta); }
+.tz table.tdf th.fila{ color:var(--banda); font-weight:500; text-align:right; padding:4px 7px; border-right:1px solid var(--filete); }
+.tz table.tdf td{ padding:3px 7px; border-top:1px solid var(--fila); white-space:pre; }
+.tz table.tdf td.num{ text-align:right; }
+.tz table.tdf td.cambia, .tz table.tdf .nueva{ background:var(--suave); }
+.tz table.tdf td.cambia{ color:var(--acento); font-weight:700; }
+.tz table.mat{ border-collapse:collapse; font:600 15px/1 var(--mono); }
+.tz table.mat td{ border:2px solid var(--tinta); min-width:46px; height:36px; padding:0 7px; text-align:center; background:#fff; transition:background .25s; }
+.tz table.mat th{ font:500 11.5px/1 var(--mono); color:var(--banda); padding:3px 6px; white-space:nowrap; }
+.tz table.mat thead th{ text-align:center; }
+.tz table.mat tbody th{ text-align:right; }
+.tz table.mat td.cambia{ background:var(--suave); border-color:var(--acento); }
+.tz table.mat td.foco{ outline:3px solid var(--acento); outline-offset:-3px; background:var(--suave); }
+.tz table.mat th.foco{ color:var(--acento); font-weight:700; }
+.tz table.df{ border-collapse:collapse; font:500 13.5px/1.2 var(--mono); }
+.tz table.df th, .tz table.df td{ border-bottom:1px solid var(--filete); padding:6px 7px; text-align:left; white-space:nowrap; }
+.tz table.df thead th{ border-bottom:2px solid var(--tinta); vertical-align:bottom; font-weight:700; }
+.tz table.df thead th .tipo{ display:block; margin-top:3px; font:600 9px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); }
+.tz table.df tbody th{ color:var(--banda); font-weight:500; font-size:12px; text-align:right; }
+.tz table.df td.dcha{ text-align:right; }
+.tz table.df td.na{ color:var(--banda); font-style:italic; }
+.tz table.df .nueva{ background:var(--suave); }
+.tz table.df td.cambia{ background:var(--suave); color:var(--acento); font-weight:700; }
+.tz table.df tr.foco th, .tz table.df tr.foco td{ background:var(--suave); }
+.tz table.df tr.foco th{ color:var(--acento); font-weight:700; box-shadow:inset 4px 0 0 var(--acento); }
+.tz .grupos{ font:600 10px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--acento); border-radius:3px; padding:3px 6px; }
+.tz .tuberia{ border:2px solid var(--tinta); background:#fff; padding:10px; display:flex; flex-direction:column; gap:8px; }
+.tz .tub-cab{ font:600 10px/1 var(--titulo); letter-spacing:.1em; text-transform:uppercase; color:var(--banda); }
+.tz .tub-etapas{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font:500 12.5px/1.3 var(--mono); }
+.tz .tub-etapas .et{ border:1.5px solid var(--filete); border-radius:5px; padding:4px 7px; background:var(--fondo); color:var(--sub); }
+.tz .tub-etapas .et.hecha{ border-color:var(--tinta); color:var(--tinta); background:#fff; }
+.tz .tub-etapas .et.ahora{ border-color:var(--acento); background:var(--suave); color:var(--acento); font-weight:700; }
+.tz .tub-etapas .flecha-t{ color:var(--banda); font-weight:700; }
+.tz .tub-sale{ font:600 10px/1 var(--titulo); letter-spacing:.08em; text-transform:uppercase; color:var(--acento); margin-top:2px; }
+.tz .grafico{ border:2px solid var(--tinta); background:#fff; padding:6px; }
+.tz .grafico img{ display:block; width:100%; height:auto; }
+.tz table.df tr.mas td{ color:var(--banda); font-style:italic; text-align:left; border-bottom:0; }
+.tz .capa{ font:600 11.5px/1 var(--mono); color:var(--banda); margin:6px 0 3px; }
+.tz .cas.cambia .v{ background:var(--suave); border-color:var(--acento); position:relative; z-index:1; }
+.tz .cas.foco .v{ border:3px solid var(--acento); background:var(--suave); position:relative; z-index:2; }
+.tz .cas.foco .idx{ color:var(--acento); font-weight:600; }
+.tz .grande .cas .v{ min-width:54px; height:52px; font-size:19px; }
+.tz .grande{ padding-top:34px; }
+.tz .grande.largo .cas .v{ min-width:40px; font-size:14px; padding:0 3px; }
+.tz .puntero{ position:absolute; top:0; display:flex; flex-direction:column; align-items:center; gap:2px; transition:left .35s ease; pointer-events:none; transform:translateX(-50%); }
+.tz .puntero .et{ font:600 12.5px/1 var(--mono); color:#fff; background:var(--acento); padding:4px 7px; border-radius:4px; white-space:nowrap; }
+.tz .puntero .flecha{ width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--acento); }
+.tz .otro{ font:500 13.5px/1.4 var(--mono); white-space:pre-wrap; background:var(--fondo); padding:6px 8px; }
+.tz .ex{ display:flex; flex-direction:column; gap:6px; }      /* una expresión (Expr): su texto y su árbol */
+.tz .ex-r{ font:600 13.5px/1.35 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; background:var(--fondo); padding:5px 8px; }
+.tz .arbol{ overflow-x:auto; padding:2px 2px 4px; }
+.tz .arbol ul{ display:flex; justify-content:center; margin:0; padding:14px 0 0; position:relative; }
+.tz .arbol > ul{ padding-top:0; justify-content:flex-start; }
+.tz .arbol li{ list-style:none; position:relative; padding:14px 3px 0; display:flex; flex-direction:column; align-items:center; }
+.tz .arbol > ul > li{ padding-top:0; }
+.tz .arbol li::before, .tz .arbol li::after{ content:""; position:absolute; top:0; right:50%; width:50%; height:14px; border-top:1.5px solid var(--banda); }
+.tz .arbol li::after{ right:auto; left:50%; border-left:1.5px solid var(--banda); }
+.tz .arbol li:first-child::before, .tz .arbol li:last-child::after{ border:0 none; }
+.tz .arbol li:last-child::before{ border-right:1.5px solid var(--banda); border-radius:0 6px 0 0; }
+.tz .arbol li:first-child::after{ border-radius:6px 0 0 0; }
+.tz .arbol li:only-child::before{ border-top:0; border-radius:0; }
+.tz .arbol li:only-child::after{ display:none; }
+.tz .arbol > ul > li::before, .tz .arbol > ul > li::after{ display:none; }
+.tz .arbol ul ul::before{ content:""; position:absolute; top:0; left:50%; height:14px; border-left:1.5px solid var(--banda); }
+.tz .arbol .ai{ font:500 10px/1 var(--mono); color:var(--banda); margin-bottom:2px; }
+.tz .arbol .cz{ font:700 12px/1 var(--mono); color:#fff; background:var(--tinta); border-radius:4px; padding:4px 7px; white-space:nowrap; }
+.tz .arbol .hj{ font:600 13px/1 var(--mono); border:1.5px solid var(--tinta); background:#fff; border-radius:4px; padding:4px 7px; white-space:pre; }
+.tz .arbol .hj.sym{ color:var(--acento); border-color:var(--acento); }
+.tz .arbol .cambia{ background:var(--suave); box-shadow:0 0 0 2px var(--acento); }
+.tz .arbol .cz.cambia{ background:var(--acento); }
+.tz-cond{ border:1.5px dashed var(--filete); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; font:500 15px/1.35 var(--mono); }
+.tz-cond .res{ align-self:flex-start; font:700 13px/1 var(--titulo); padding:5px 9px; border-radius:999px; color:#fff; }
+.tz-cond .res.si{ background:var(--si); } .tz-cond .res.no{ background:var(--acento); }
+.tz-aviso{ border:2px solid #8A5A00; background:#FBF3E2; color:#4A3000; border-radius:8px; padding:8px 12px; font-size:14px; }
+.tz-aviso b{ font-family:var(--titulo); }
+.tz-aviso .origen, .tz-error .origen{ font-family:var(--mono, ui-monospace, monospace); font-size:12.5px; opacity:.8; }
+.tz-error{ border:2px solid var(--acento); background:var(--suave); border-radius:8px; padding:8px 12px; font-size:14px; }
+.tz-error .txt{ white-space:pre-line; overflow-wrap:anywhere; }
+.tz .modulo{ border-left:3px solid var(--acento); padding:2px 0 2px 10px; display:flex; flex-direction:column; gap:8px; }   /* capítulo 23 */
+.tz .modulo .exp{ font:600 9.5px/1 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--acento); border-radius:3px; padding:2px 4px; }
+.tz .modulo .noexp{ font:400 11.5px/1 var(--texto); color:var(--banda); }
+.tz-error.atrapado{ border-style:dashed; background:#fff; }      /* capítulo 22: un error que atrapa un catch */
+.tz-error.atrapado b{ color:var(--acento); }
+.tz .ln.salta{ border-left:4px dashed var(--acento); }
+.tz-consola{ background:var(--tinta); color:#EDEDED; font:400 14px/1.6 var(--mono); padding:10px 12px; min-height:2.6em; white-space:pre; overflow-x:auto; margin:0; }   /* como la consola: las columnas no se parten */
+.tz-tabla{ border-collapse:collapse; font:500 14px/1.2 var(--mono); width:100%; }
+.tz-tabla th{ font:600 10.5px/1.2 var(--titulo); letter-spacing:.06em; text-align:left; color:var(--banda); padding:6px 10px; border-bottom:1.5px solid var(--tinta); }
+.tz-tabla td{ padding:6px 10px; border-bottom:1px solid var(--fila); }
+.tz-tabla tr.nueva td{ background:var(--suave); }
+.tz-nota{ font-size:12.5px; color:var(--banda); padding:8px 12px 10px; }
+.tz-teclas{ display:none; font:500 12.5px/1.3 var(--mono); color:var(--banda); flex-basis:100%; }
+.tz:fullscreen{ overflow:auto; padding:24px 4vw; border:0; border-radius:0; margin:0; }
+.tz:fullscreen > *{ zoom:1.25; }
+.tz:fullscreen .tz-teclas{ display:block; }
+.tz:focus{ outline:none; }
+@media (max-width:760px){ .tz-escena{ grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce){ .tz *{ transition:none !important; } }
+`;
+
+
+const ESTILOS_M = `
+.tz .vec-cab .tipo{ text-transform:none; letter-spacing:0; font:600 11.5px/1 var(--mono); padding:2px 5px; }
+.tz .vec-cab .tam{ font:500 11.5px/1 var(--mono); color:var(--banda); }
+.tz .escalar{ display:inline-flex; align-items:center; min-width:52px; min-height:40px; max-width:100%; box-sizing:border-box; padding:6px 10px; border:2px solid var(--tinta);
+  font:600 16px/1.25 var(--mono); background:#fff; white-space:pre-wrap; overflow-wrap:anywhere; align-self:flex-start; transition:background .25s; }
+.tz .vec.cambia .escalar{ background:var(--suave); border-color:var(--acento); }
+.tz .exacto{ display:block; margin-top:5px; font:500 12px/1.3 var(--texto); color:var(--banda); }
+.tz .exacto code{ font:600 12px/1 var(--mono); color:var(--tinta); }
+.tz .tz-consola .err{ color:#B3261E; }
+`;
+
+const PLANTILLA = `
+<div class="tz-cab"><span class="tz-tit"></span><span class="tz-etq"></span></div>
+<p class="tz-idea"></p>
+<div class="tz-escena">
+  <div class="tz-col">
+    <div class="tz-caja"><div class="tz-barra"><span>Código</span><span class="tz-lin"></span></div><pre class="tz-codigo"></pre></div>
+    <div class="tz-narr" aria-live="polite"></div>
+    <div class="tz-mandos">
+      <button class="tz-ant" aria-label="Paso anterior">◀</button>
+      <button class="tz-sig pri">Paso ▶</button>
+      <button class="tz-play">Reproducir</button>
+      <button class="tz-reset">Reiniciar</button>
+      <button class="tz-proy" aria-pressed="false" title="Pantalla completa para proyectar en clase (tecla F)">Proyectar</button>
+      <span class="tz-cuenta"></span>
+      <span class="tz-teclas">→ paso · ← atrás · P reproducir · Inicio reiniciar · Esc salir</span>
+    </div>
+  </div>
+  <div class="tz-col">
+    <div class="tz-caja"><div class="tz-barra negro"><span>Espacio de trabajo</span><span>clase y tamaño de cada variable</span></div><div class="tz-mem"></div></div>
+    <div class="tz-caja"><div class="tz-barra negro"><span>Ventana de comandos</span></div><pre class="tz-consola"></pre></div>
+  </div>
+</div>
+<div class="tz-caja tz-tabla-bloque"><div class="tz-barra"><span>Tabla de traza</span><span class="tz-tabla-sub"></span></div>
+  <div style="overflow-x:auto"><table class="tz-tabla"><thead></thead><tbody></tbody></table></div><p class="tz-nota"></p></div>`;
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const code = s => "<code>" + esc(s) + "</code>";
+
+// ── Colorear una línea de MATLAB: textos '…' y "…", números, palabras clave y comentarios ──
+const PALABRAS = /\b(for|while|if|elseif|else|end|function|return|continue|break|switch|case|otherwise|try|catch|global|persistent|classdef|properties|methods|true|false)\b/g;
+function partes(linea) {
+  // trozos: [texto, clase] con clase "str", "com" o ""
+  const out = []; let i = 0, ini = 0;
+  const empuja = (fin, cl) => { if (fin > ini) out.push([linea.slice(ini, fin), cl]); ini = fin; };
+  while (i < linea.length) {
+    const c = linea[i];
+    if (c === "%") { empuja(i, ""); empuja(linea.length, "com"); return out; }
+    if (c === '"' || (c === "'" && !/[\w)\]}'.]$/.test(linea.slice(0, i).trimEnd()))) {
+      empuja(i, ""); let j = i + 1;
+      while (j < linea.length) { if (linea[j] === c) { if (linea[j + 1] === c) { j += 2; continue; } break; } j++; }
+      i = Math.min(j + 1, linea.length); empuja(i, "str"); continue;
+    }
+    i++;
+  }
+  empuja(linea.length, ""); return out;
+}
+function colorea(linea) {
+  return partes(linea).map(([t, cl]) => cl ? '<span class="' + cl + '">' + esc(t) + "</span>"
+    : esc(t).replace(/\b(\d+(?:\.\d+)?(?:e[-+]?\d+)?i?)\b/g, '<span class="num">$1</span>').replace(PALABRAS, '<span class="kw">$1</span>')).join("");
+}
+// la línea sin su comentario, para leerla
+const sinCom = l => partes(l).filter(([, c]) => c !== "com").map(([t]) => t).join("").trim();
+
+// ── Cómo se dice cada valor ──
+const tamTxt = v => v.tam.join("×");
+const esEscalar = v => v.tam.every(n => n === 1);
+const numel = v => v.tam.reduce((a, b) => a * b, 1);
+const CLASES = {
+  double: "un número decimal de doble precisión, la clase de todos los números de MATLAB si no dices otra cosa",
+  single: "un número decimal de precisión simple",
+  logical: "un valor lógico: 1 es verdadero y 0 es falso",
+  char: "un texto entre comillas simples: una fila de caracteres",
+  string: "un texto entre comillas dobles",
+  int8: "un entero de 8 bits", int16: "un entero de 16 bits", int32: "un entero de 32 bits", int64: "un entero de 64 bits",
+  uint8: "un entero sin signo de 8 bits", uint16: "un entero sin signo de 16 bits", uint32: "un entero sin signo de 32 bits", uint64: "un entero sin signo de 64 bits",
+};
+// el valor tal como lo enseña la ventana de comandos (formato short)
+const corto = v => v.c === "char" ? (v.tam[0] === 1 ? "'" + (v.v[0] || "") + "'" : v.texto.trimEnd())
+  : v.c === "string" && esEscalar(v) ? '"' + v.v[0] + '"'
+  : v.vc && esEscalar(v) ? v.vc[0] : v.texto.trim();
+// ¿el número guardado tiene más cifras de las que enseña el formato short?
+// (0.15 se enseña 0.1500, que es el mismo número; 0.30000000000000004 se enseña 0.3000, que no lo es)
+const masCifras = v => v.vc && esEscalar(v) && v.c === "double" && isFinite(Number(v.v[0])) && Number(v.vc[0]) !== Number(v.v[0]);
+
+function render({ model, el }) {
+  const C = model.get("config") || {};
+  const D = model.get("traza"), archivo = model.get("archivo");
+  if (D && D.pasos) return dibujaTraza(el, C, D);
+  if (!archivo) { el.textContent = "Falta la traza: ejecuta herramientas/trazar.m sobre este programa."; return; }
+  el.innerHTML = '<p style="font:500 13px/1.4 sans-serif;color:#6B6B6B;margin:0;padding:12px 0">Cargando el visualizador…</p>';
+  return fetch(new URL("../" + archivo, import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(t => { el.innerHTML = ""; return dibujaTraza(el, C, t); })
+    .catch(() => { el.textContent = "No se ha podido cargar el visualizador (" + archivo + ")."; });
+}
+
+function dibujaTraza(el, C, D) {
+  el.innerHTML = "<style>" + ESTILOS + ESTILOS_M + '</style><div class="tz">' + PLANTILLA + "</div>";
+  const q = s => el.querySelector(s);
+  const P = D.pasos, L = D.codigo.split("\n"), cols = C.columnas || [];
+  const ocultas = new Set(C.ocultar || []);
+  let k = 0, timer = null;
+
+  q(".tz-tit").textContent = C.titulo || "";
+  q(".tz-etq").textContent = C.etiqueta || "";
+  q(".tz-idea").textContent = C.idea || "";
+  if (!C.idea) q(".tz-idea").style.display = "none";
+  q(".tz-codigo").innerHTML = L.map((l, i) => '<span class="ln" data-n="' + (i + 1) + '"><span class="fl">▶</span><span class="no">' + (i + 1) + '</span><span class="tx">' + (colorea(l) || " ") + "</span></span>").join("");
+  if (!cols.length) q(".tz-tabla-bloque").style.display = "none";
+  q(".tz-tabla").querySelector("thead").innerHTML = "<tr><th>línea</th>" + cols.map(c => "<th>" + esc(c) + "</th>").join("") + "</tr>";
+  q(".tz-tabla-sub").textContent = "una fila por línea";
+  q(".tz-nota").textContent = "Cada fila es el estado justo después de ejecutar esa línea.";
+
+  const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const nombres = (est, orden) => (orden || Object.keys(est)).filter(n => est[n] && !ocultas.has(n));
+
+  // la primera vez que aparece cada clase en la traza, se explica qué es
+  const primera = {};
+  P.forEach((p, i) => Object.values(p.estado || {}).forEach(v => { if (!(v.c in primera)) primera[v.c] = i; }));
+  function quees(v) {
+    const dicho = CLASES[v.c] && primera[v.c] === k ? ": " + CLASES[v.c] : "";
+    if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v));
+    if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v));
+    if (v.c === "logical" && esEscalar(v)) return "un valor " + code("logical") + " que vale " + code(v.v[0]) + (v.v[0] === "1" ? ", verdadero" : ", falso");
+    if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (guardado entero: " + code(v.v[0]) + ")" : "") + dicho;
+    return "un " + code(v.c) + " de tamaño " + tamTxt(v);
+  }
+
+  function narra(p, a) {
+    if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
+    const lt = sinCom(L[p.linea - 1] || "");
+    if (p.tipo === "error") return "MATLAB se detiene en la línea " + p.linea + " con un <b>error</b>: " + esc(p.error) + " Lo que queda debajo no se ejecuta.";
+    const ant = a.estado || {}, est = p.estado;
+    const nuevas = nombres(est, p.orden).filter(n => !ant[n]);
+    const cambian = nombres(est, p.orden).filter(n => ant[n] && !igual(ant[n], est[n]));
+    const asig = lt.match(/^([A-Za-z]\w*)\s*=(?!=)/);
+    const muestra = (p.salida || "").length > (a.salida || "").length;
+    const calla = /;\s*$/.test(lt);
+    let txt = "";
+    if (asig) {
+      const n = asig[1], v = est[n], b = ant[n];
+      if (!b) txt = "Se crea " + code(n) + ": " + quees(v) + ".";
+      else if (!igual(b, v)) txt = code(n) + " valía " + code(corto(b)) + " y ahora vale " + code(corto(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
+      else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
+    } else if (nuevas.includes("ans") || cambian.includes("ans")) {
+      txt = "La línea no da nombre al resultado, así que MATLAB lo guarda en " + code("ans") + " (de <i>answer</i>): " + quees(est.ans) + ".";
+    } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
+      txt = "Escribir solo el nombre de una variable enseña su valor. La memoria no cambia.";
+    } else if (nuevas.length || cambian.length) {
+      txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
+    } else txt = "Se ejecuta la línea " + p.linea + ".";
+    if (muestra && !calla) txt += " Como la línea no termina en punto y coma, MATLAB enseña el resultado en la ventana de comandos.";
+    else if (calla && asig) txt += " El punto y coma del final calla la ventana de comandos.";
+    return txt;
+  }
+
+  function celdas(v, a) {
+    const vals = v.vc || v.v || [];
+    const cambia = i => a && a.tam && igual(a.tam, v.tam) && (a.v || [])[i] !== (v.v || [])[i];
+    if (v.tam.length === 2 && v.tam[0] === 1) {          // un vector fila: casillas numeradas desde 1
+      return '<div class="fila-cas' + (v.c === "logical" ? " bool" : "") + '">' + vals.map((x, i) =>
+        '<span class="cas' + (v.c === "logical" ? (x === "1" ? " si" : " no") : "") + (cambia(i) ? " cambia" : "") + '"><span class="v" title="' + esc((v.v || [])[i] || x) + '">' + esc(x) + '</span><span class="idx">(' + (i + 1) + ")</span></span>").join("") +
+        (v.mas ? '<span class="cas mas"><span class="v">… y ' + (v.mas - vals.length) + " más</span></span>" : "") + "</div>";
+    }
+    if (v.tam.length === 2) {                             // una matriz: filas y columnas, con sus índices
+      const [nf, nc] = v.tam;
+      let h = '<div class="rejilla"><table class="mat"><thead><tr><th></th>' + Array.from({ length: nc }, (_, j) => "<th>(:, " + (j + 1) + ")</th>").join("") + "</tr></thead><tbody>";
+      for (let i = 0; i < nf; i++) {
+        h += "<tr><th>(" + (i + 1) + ", :)</th>";
+        for (let j = 0; j < nc; j++) { const x = i + j * nf; h += '<td class="' + (cambia(x) ? "cambia" : "") + '">' + esc(vals[x] ?? "") + "</td>"; }
+        h += "</tr>";
+      }
+      return h + "</tbody></table></div>";
+    }
+    return '<div class="otro">' + esc(v.texto) + "</div>";
+  }
+
+  function valor(v, a) {
+    if (v.c === "char" && v.tam[0] <= 1) return '<span class="escalar">' + esc(corto(v)) + "</span>";
+    if (v.c === "string" && esEscalar(v)) return '<span class="escalar">' + esc(corto(v)) + "</span>";
+    if ((v.vc || v.c === "string") && esEscalar(v))
+      return '<span class="escalar" title="' + esc(v.v[0]) + '">' + esc(corto(v)) + "</span>" + (masCifras(v) ? '<span class="exacto">guardado: ' + code(v.v[0]) + "</span>" : "");
+    if (v.vc && numel(v) === 0) return '<div class="otro">[] — vacío</div>';
+    if (v.vc || v.c === "string") return celdas(v, a);
+    return '<div class="otro">' + esc(v.texto) + "</div>";
+  }
+
+  function memoria(p, prev) {
+    const est = p.estado || {}, ant = prev && prev.estado;
+    const ns = nombres(est, p.orden);
+    let html = ns.length ? "" : '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
+    for (const n of ns) {
+      const v = est[n], a = ant && ant[n];
+      const cambio = ant && (!a || !igual(a, v));
+      html += '<div class="vec' + (cambio ? " cambia" : "") + '"><div class="vec-cab"><span class="nom">' + esc(n) + '</span><span class="tipo" title="' + esc(CLASES[v.c] || v.c) + '">' + esc(v.c) + '</span><span class="tam">' + tamTxt(v) + "</span></div>" + valor(v, a) + "</div>";
+    }
+    if (p.tipo === "error") html += '<div class="tz-error"><b>Error de MATLAB</b><br><span class="txt">' + esc(p.error) + "</span></div>";
+    return html;
+  }
+
+  function pinta() {
+    const p = P[k], prev = P[Math.max(0, k - 1)];
+    el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error"));
+    if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
+    q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
+    q(".tz-narr").innerHTML = narra(p, prev);
+    q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
+    const con = q(".tz-consola");
+    con.textContent = (p.salida || "").replace(/^\n+/, "");
+    if (p.tipo === "error") { const s = document.createElement("span"); s.className = "err"; s.textContent = (con.textContent ? "\n" : "") + p.error; con.appendChild(s); }
+    q(".tz-cuenta").textContent = "paso " + k + " de " + (P.length - 1);
+    q(".tz-ant").disabled = k === 0; q(".tz-sig").disabled = k === P.length - 1;
+    const filas = P.slice(1, k + 1).filter(x => x.tipo === "linea");
+    q(".tz-tabla").querySelector("tbody").innerHTML = filas.map((f, i) => '<tr class="' + (i === filas.length - 1 && P[k].tipo === "linea" ? "nueva" : "") + '"><td>' + f.linea + "</td>" +
+      cols.map(c => "<td>" + esc(f.estado[c] ? corto(f.estado[c]) : "") + "</td>").join("") + "</tr>").join("");
+  }
+
+  const para = () => { if (timer) { clearInterval(timer); timer = null; q(".tz-play").textContent = "Reproducir"; } };
+  q(".tz-sig").addEventListener("click", () => { para(); if (k < P.length - 1) { k++; pinta(); } });
+  q(".tz-ant").addEventListener("click", () => { para(); if (k > 0) { k--; pinta(); } });
+  q(".tz-reset").addEventListener("click", () => { para(); k = 0; pinta(); });
+  q(".tz-play").addEventListener("click", () => {
+    if (timer) return para();
+    if (k === P.length - 1) k = 0;
+    q(".tz-play").textContent = "Pausa";
+    timer = setInterval(() => { if (k >= P.length - 1) return para(); k++; pinta(); }, 1100);
+  });
+  // Proyectar: a pantalla completa con letra grande; teclado o mando de presentaciones (Av Pág / Re Pág)
+  const raiz = q(".tz"), proy = q(".tz-proy");
+  raiz.tabIndex = -1;
+  const proyectando = () => ((raiz.getRootNode().fullscreenElement || document.fullscreenElement) === raiz);
+  if (!document.fullscreenEnabled || !raiz.requestFullscreen) proy.remove();
+  else proy.addEventListener("click", () => { if (proyectando()) document.exitFullscreen(); else raiz.requestFullscreen().then(() => raiz.focus()).catch(() => {}); });
+  const alCambiarPantalla = () => { const on = proyectando(); proy.setAttribute("aria-pressed", on ? "true" : "false"); proy.textContent = on ? "Salir de la proyección" : "Proyectar"; };
+  document.addEventListener("fullscreenchange", alCambiarPantalla);
+  raiz.addEventListener("keydown", e => {
+    if (e.target.matches && e.target.matches("input, textarea, select")) return;
+    const acciones = { ArrowRight: ".tz-sig", PageDown: ".tz-sig", ArrowLeft: ".tz-ant", PageUp: ".tz-ant", Home: ".tz-reset", p: ".tz-play", P: ".tz-play", f: ".tz-proy", F: ".tz-proy" };
+    const b = acciones[e.key] && q(acciones[e.key]);
+    if (b && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); b.click(); }
+  });
+  pinta();
+  return () => { para(); document.removeEventListener("fullscreenchange", alCambiarPantalla); };
+}
+
+export default { render };

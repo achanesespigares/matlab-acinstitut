@@ -1,0 +1,57 @@
+function d = describe__(x)
+% DESCRIBE__  Un valor para el visualizador: su clase (c), su tamaño (tam), sus elementos exactos
+% en orden de columnas (v), cómo los enseña la ventana de comandos uno a uno (vc) y cómo enseña
+% disp el valor entero (texto).
+MAX = 200;
+d = struct('c', class(x), 'tam', size(x));
+n = min(numel(x), MAX);
+if isnumeric(x) || islogical(x)
+    d.v = cell(1, n); d.vc = cell(1, n);
+    for i = 1:n
+        d.v{i} = exacto(x(i));
+        d.vc{i} = corto(x(i));
+    end
+elseif ischar(x)
+    d.v = cellstr(x)';
+elseif isstring(x)
+    d.v = cell(1, n);
+    for i = 1:n
+        if ismissing(x(i)), d.v{i} = '<missing>'; else, d.v{i} = char(x(i)); end
+    end
+end
+if numel(x) > MAX, d.mas = numel(x); end
+t = evalc('disp(x)');
+t = regexprep(t, '<a [^>]*>|</a>', '');
+if numel(t) > 2000, t = [t(1:2000) '…']; end
+d.texto = t;
+end
+
+function s = corto(y)
+% Como enseña la ventana de comandos este único elemento (formato short).
+s = strtrim(regexprep(evalc('disp(y)'), '<a [^>]*>|</a>', ''));
+end
+
+function s = exacto(y)
+% El número exacto, con los dígitos justos para recuperarlo (como repr en Python).
+if islogical(y)
+    s = sprintf('%d', y);
+elseif isinteger(y)
+    s = sprintf('%d', y);
+elseif ~isreal(y)
+    im = imag(y);
+    if im < 0 || (im == 0 && 1/im < 0), sg = '-'; else, sg = '+'; end
+    s = [exacto(real(y)) sg exacto(abs(im)) 'i'];
+elseif isnan(y)
+    s = 'NaN';
+elseif isinf(y)
+    if y > 0, s = 'Inf'; else, s = '-Inf'; end
+elseif y == fix(y) && abs(y) < 1e15
+    s = sprintf('%d', y);
+    if y == 0 && 1/y < 0, s = '-0'; end
+else
+    for p = 1:17
+        s = sprintf('%.*g', p, y);
+        if cast(str2double(s), class(y)) == y, break; end
+    end
+end
+end

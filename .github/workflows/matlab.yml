@@ -1,4 +1,8 @@
-# Comprobación con MATLAB de verdad: GitHub instala MATLAB R2026b en cada push y ejecuta los programas.
+# Comprobación con MATLAB de verdad. En cada push, GitHub instala MATLAB R2026b y:
+#   1. saca de los capítulos los programas con visualizador (herramientas/extraer.py),
+#   2. los traza en MATLAB (herramientas/trazar_todo.m) y ejecuta las comprobaciones de cada capítulo,
+#   3. falla si las trazas o las comprobaciones no coinciden con las guardadas en el repositorio.
+# Las que genera MATLAB quedan como artefacto «matlab» del trabajo, para guardarlas si cambian.
 # En un repositorio público, la acción de MathWorks licencia MATLAB sola (sin token).
 name: Comprobación con MATLAB
 on:
@@ -10,10 +14,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sacar los programas de los capítulos
+        run: |
+          python3 herramientas/extraer.py
+          git add -N programas
+          git diff --stat --exit-code programas || { echo "::error::programas/ no está al día con los capítulos"; exit 1; }
       - uses: matlab-actions/setup-matlab@v3
         with:
           release: R2026b
-      - name: Prueba de humo
+      - name: Trazar y comprobar con MATLAB
         uses: matlab-actions/run-command@v3
         with:
-          command: addpath('herramientas'); humo
+          command: addpath('herramientas'); trazar_todo; comprobar_todo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matlab
+          path: |
+            datos/trazas/
+            comprobaciones/*.txt
+      - name: ¿Coincide MATLAB con lo guardado?
+        run: |
+          git add -N datos/trazas comprobaciones
+          git diff --stat --exit-code datos/trazas comprobaciones || { echo "::error::MATLAB da otra cosa: descarga el artefacto «matlab» y guárdalo"; exit 1; }
