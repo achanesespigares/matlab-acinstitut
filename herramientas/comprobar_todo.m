@@ -15,9 +15,10 @@ end
 end
 
 function ejecuta__(archivo__)
-% en su propio espacio de trabajo, con el formato de siempre
+% en su propio espacio de trabajo, con el formato de siempre. (run no sirve: el nombre del
+% archivo empieza por un número, y MATLAB no lo acepta como nombre de un programa)
 format short
-run(archivo__);
+eval(fileread(archivo__));
 format short
 end
 
