@@ -354,7 +354,11 @@ function dibujaTraza(el, C, D) {
     if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v));
     if (v.c === "logical" && esEscalar(v)) return "un valor " + code("logical") + " que vale " + code(v.v[0]) + (v.v[0] === "1" ? ", verdadero" : ", falso");
     if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
-    return "un " + code(v.c) + " de tamaño " + tamTxt(v);
+    const n = numel(v), de = " (" + code(v.c) + ", " + tamTxt(v) + ")" + (dicho ? ". Cada casilla es " + CLASES[v.c].replace(/^un /, "un ") : "");
+    if (n === 0) return "un vector vacío, sin ningún elemento" + de;
+    if (v.tam.length === 2 && v.tam[0] === 1) return "un vector fila de " + n + (n === 1 ? " elemento" : " elementos") + de;
+    if (v.tam.length === 2 && v.tam[1] === 1) return "un vector columna de " + n + (n === 1 ? " elemento" : " elementos") + de;
+    return "una matriz de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " columna" : " columnas") + de;
   }
 
   function narra(p, a) {
@@ -365,14 +369,28 @@ function dibujaTraza(el, C, D) {
     const nuevas = nombres(est, p.orden).filter(n => !ant[n]);
     const cambian = nombres(est, p.orden).filter(n => ant[n] && !igual(ant[n], est[n]));
     const asig = lt.match(/^([A-Za-z]\w*)\s*=(?!=)/);
+    const asigCas = !asig && lt.match(/^([A-Za-z]\w*)\s*\((.*)\)\s*=(?!=)\s*(.*?);?$/);
     const muestra = (p.salida || "").length > (a.salida || "").length;
     const calla = /;\s*$/.test(lt);
     let txt = "";
     if (asig) {
       const n = asig[1], v = est[n], b = ant[n];
       if (!b) txt = "Se crea " + code(n) + ": " + quees(v) + ".";
-      else if (!igual(b, v)) txt = code(n) + " valía " + code(corto(b)) + " y ahora vale " + code(corto(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
+      else if (!igual(b, v) && !esEscalar(v) && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
+      else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
+    } else if (asigCas && est[asigCas[1]]) {
+      const n = asigCas[1], v = est[n], b = ant[n], borra = /^\[\s*\]$/.test(asigCas[3]);
+      if (!b) txt = "Se crea " + code(n) + " al asignar una casilla: " + quees(v) + ".";
+      else if (borra) txt = "Asignar " + code("[]") + " a una casilla la <b>borra</b>: " + code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ", y las de detrás se corren un puesto.";
+      else if (!igual(b.tam, v.tam)) txt = code(n) + " no tenía la casilla " + code("(" + asigCas[2] + ")") + ", así que <b>crece</b>: pasa de " + tamTxt(b) + " a " + tamTxt(v) + "." + (numel(v) - numel(b) > 1 ? " Las casillas que quedan en medio se rellenan con ceros." : "");
+      else txt = "Cambia la casilla " + code(n + "(" + asigCas[2] + ")") + " de " + code(n) + "; las demás siguen igual.";
+      // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
+      const gemelas = b ? nombres(ant, a.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
+      if (gemelas.length) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
+    } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
+      const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
+      txt = "Se lee " + (/[:,]/.test(i) ? "una parte" : "la casilla " + code("(" + i + ")")) + " de " + code(n) + ": vale " + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
     } else if (nuevas.includes("ans") || cambian.includes("ans")) {
       txt = "La línea no da nombre al resultado, así que MATLAB lo guarda en " + code("ans") + " (de <i>answer</i>): " + quees(est.ans) + ".";
     } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
@@ -380,13 +398,18 @@ function dibujaTraza(el, C, D) {
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else txt = "Se ejecuta la línea " + p.linea + ".";
-    if (muestra && !calla) txt += " Como la línea no termina en punto y coma, MATLAB enseña el resultado en la ventana de comandos.";
+    if (muestra && !calla) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
     else if (calla && asig) txt += " El punto y coma del final calla la ventana de comandos.";
     return txt;
   }
 
+  // un vector corto, escrito como en MATLAB: [6.5 5 9.5]
+  const lista = v => numel(v) <= 12 && v.tam.length === 2 && (v.tam[0] === 1 || v.tam[1] === 1) && v.v
+    ? "[" + v.v.map((x, i) => x.length <= 7 ? x : (v.vc || [])[i] || x).join(v.tam[0] === 1 ? " " : "; ") + "]" : null;
+  const dice = v => esEscalar(v) ? corto(v) : lista(v) || tamTxt(v);
   function celdas(v, a) {
-    const vals = v.vc || v.v || [];
+    // en un vector, cada casilla con su número tal cual (6.5, 8) si es corto; si no, como lo enseña MATLAB (0.3000)
+    const vals = (v.vc || v.v || []).map((x, i) => v.vc && v.v[i] && v.v[i].length <= 7 && v.c !== "logical" ? v.v[i] : x);
     const cambia = i => a && a.tam && igual(a.tam, v.tam) && (a.v || [])[i] !== (v.v || [])[i];
     if (v.tam.length === 2 && v.tam[0] === 1) {          // un vector fila: casillas numeradas desde 1
       return '<div class="fila-cas' + (v.c === "logical" ? " bool" : "") + '">' + vals.map((x, i) =>
