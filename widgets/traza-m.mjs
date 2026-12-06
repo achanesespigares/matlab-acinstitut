@@ -235,7 +235,8 @@ const ESTILOS_M = `
 .tz .vec.cambia .escalar{ background:var(--suave); border-color:var(--acento); }
 .tz .exacto{ display:block; margin-top:5px; font:500 12px/1.3 var(--texto); color:var(--banda); }
 .tz .exacto code{ font:600 12px/1 var(--mono); color:var(--tinta); }
-.tz .tz-consola .err{ color:#B3261E; }
+.tz .tz-consola{ line-height:1.3; }   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
+.tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
 `;
 
 const PLANTILLA = `
@@ -352,7 +353,7 @@ function dibujaTraza(el, C, D) {
     if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v));
     if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v));
     if (v.c === "logical" && esEscalar(v)) return "un valor " + code("logical") + " que vale " + code(v.v[0]) + (v.v[0] === "1" ? ", verdadero" : ", falso");
-    if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (guardado entero: " + code(v.v[0]) + ")" : "") + dicho;
+    if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
     return "un " + code(v.c) + " de tamaño " + tamTxt(v);
   }
 
