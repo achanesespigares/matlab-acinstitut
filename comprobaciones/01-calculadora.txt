@@ -1,0 +1,458 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+     9
+
+
+ans =
+
+    3.5000
+
+
+ans =
+
+    49
+
+
+ans =
+
+     3
+
+
+ans =
+
+     1
+
+
+ans =
+
+     1
+
+
+ans =
+
+     3
+
+
+ans =
+
+    50
+
+
+ans =
+
+    20
+
+
+ans =
+
+    -4
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+     1
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+     4
+
+
+ans =
+
+     4
+
+
+ans =
+
+    2.7183
+
+
+ans =
+
+    4.6052
+
+
+ans =
+
+     2
+
+
+ans =
+
+     3
+
+
+ans =
+
+    3.1400
+
+
+ans =
+
+    3.1416
+
+
+ans =
+
+   1.2246e-16
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+   3.141592653589793
+
+
+ans =
+
+   2.718281828459045
+
+MATLAB:m_missing_operator
+Error: Unexpected 'x'. Check for missing multiplication operator.
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'char'
+
+
+ans =
+
+    'string'
+
+
+ans =
+
+    'logical'
+
+
+ans =
+
+     1     1
+
+
+ans =
+
+     1     5
+
+
+ans =
+
+    3.5000
+
+
+ans =
+
+   NaN
+
+MATLAB:UndefinedFunction
+Unrecognized function or variable 'total'.
+
+ans =
+
+    93   134
+
+
+ans =
+
+    76
+
+0.30000000000000004
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+   2.2204e-16
+
+
+ans =
+
+   Inf
+
+
+ans =
+
+  -Inf
+
+
+ans =
+
+   NaN
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  1.7977e+308
+
+
+ans =
+
+  int8
+
+   127
+
+
+ans =
+
+  int8
+
+   -128
+
+
+ans =
+
+  int32
+
+   2147483647
+
+
+ans =
+
+  int64
+
+   9223372036854775807
+
+
+ans =
+
+  int32
+
+   4
+
+
+ans =
+
+  int32
+
+   4
+
+
+ans =
+
+    'int32'
+
+
+ans =
+
+  int32
+
+   13
+
+MATLAB:mixedClasses
+Integers can only be combined with integers of the same class, or scalar doubles.
+
+ans =
+
+     2
+
+
+ans =
+
+    -1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+2.0000000000000004
+
+ans =
+
+   1.8447e+19
+
+1.8446744073709552e+19
+
+ans =
+
+  uint8
+
+   255
+
+
+v_ms =
+
+    20
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+     3
+
+
+ans =
+
+    -3
+
+
+ans =
+
+    -3
+
+
+ans =
+
+    -4
+
+
+ans =
+
+    -3
+
+
+ans =
+
+     1
+
+
+ans =
+
+     7
+
+
+ans =
+
+  int32
+
+   3
+
+
+ans =
+
+    'logical'
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     1     1
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'char'
+
+
+ans =
+
+    'string'
+
+
+ans =
+
+    'logical'
+
+
+ans =
+
+  logical
+
+   1
+
+
+x =
+
+     1
+
+
+y =
+
+    10
+

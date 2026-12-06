@@ -1,0 +1,292 @@
+{
+  "codigo": "precio = 40;\ndescuento = 0.15;\nfinal = precio * (1 - descuento)\nfinal\nprecio = 50;\nfinal",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "40"
+          ],
+          "vc": [
+            "40"
+          ],
+          "texto": "    40\n\n"
+        }
+      },
+      "orden": [
+        "precio"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "40"
+          ],
+          "vc": [
+            "40"
+          ],
+          "texto": "    40\n\n"
+        },
+        "descuento": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.15"
+          ],
+          "vc": [
+            "0.1500"
+          ],
+          "texto": "    0.1500\n\n"
+        }
+      },
+      "orden": [
+        "precio",
+        "descuento"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "40"
+          ],
+          "vc": [
+            "40"
+          ],
+          "texto": "    40\n\n"
+        },
+        "descuento": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.15"
+          ],
+          "vc": [
+            "0.1500"
+          ],
+          "texto": "    0.1500\n\n"
+        },
+        "final": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "34"
+          ],
+          "vc": [
+            "34"
+          ],
+          "texto": "    34\n\n"
+        }
+      },
+      "orden": [
+        "precio",
+        "descuento",
+        "final"
+      ],
+      "salida": "\nfinal =\n\n    34\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "40"
+          ],
+          "vc": [
+            "40"
+          ],
+          "texto": "    40\n\n"
+        },
+        "descuento": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.15"
+          ],
+          "vc": [
+            "0.1500"
+          ],
+          "texto": "    0.1500\n\n"
+        },
+        "final": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "34"
+          ],
+          "vc": [
+            "34"
+          ],
+          "texto": "    34\n\n"
+        }
+      },
+      "orden": [
+        "precio",
+        "descuento",
+        "final"
+      ],
+      "salida": "\nfinal =\n\n    34\n\n\nfinal =\n\n    34\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "50"
+          ],
+          "vc": [
+            "50"
+          ],
+          "texto": "    50\n\n"
+        },
+        "descuento": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.15"
+          ],
+          "vc": [
+            "0.1500"
+          ],
+          "texto": "    0.1500\n\n"
+        },
+        "final": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "34"
+          ],
+          "vc": [
+            "34"
+          ],
+          "texto": "    34\n\n"
+        }
+      },
+      "orden": [
+        "precio",
+        "descuento",
+        "final"
+      ],
+      "salida": "\nfinal =\n\n    34\n\n\nfinal =\n\n    34\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "precio": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "50"
+          ],
+          "vc": [
+            "50"
+          ],
+          "texto": "    50\n\n"
+        },
+        "descuento": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.15"
+          ],
+          "vc": [
+            "0.1500"
+          ],
+          "texto": "    0.1500\n\n"
+        },
+        "final": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "34"
+          ],
+          "vc": [
+            "34"
+          ],
+          "texto": "    34\n\n"
+        }
+      },
+      "orden": [
+        "precio",
+        "descuento",
+        "final"
+      ],
+      "salida": "\nfinal =\n\n    34\n\n\nfinal =\n\n    34\n\n\nfinal =\n\n    34\n\n"
+    }
+  ]
+}

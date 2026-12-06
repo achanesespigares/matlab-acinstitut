@@ -1,0 +1,316 @@
+{
+  "codigo": "a = 0.1 + 0.2\na == 0.3\nabs(a - 0.3) < 1e-12\n1 / 0\n0 / 0\nb = int8(200)\nc = int32(7) / int32(2)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Inf"
+          ],
+          "vc": [
+            "Inf"
+          ],
+          "texto": "   Inf\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n   Inf\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n   Inf\n\n\nans =\n\n   NaN\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        },
+        "b": {
+          "c": "int8",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "127"
+          ],
+          "vc": [
+            "127"
+          ],
+          "texto": "   127\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans",
+        "b"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n   Inf\n\n\nans =\n\n   NaN\n\n\nb =\n\n  int8\n\n   127\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.30000000000000004"
+          ],
+          "vc": [
+            "0.3000"
+          ],
+          "texto": "    0.3000\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        },
+        "b": {
+          "c": "int8",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "127"
+          ],
+          "vc": [
+            "127"
+          ],
+          "texto": "   127\n\n"
+        },
+        "c": {
+          "c": "int32",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "   4\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans",
+        "b",
+        "c"
+      ],
+      "salida": "\na =\n\n    0.3000\n\n\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n   Inf\n\n\nans =\n\n   NaN\n\n\nb =\n\n  int8\n\n   127\n\n\nc =\n\n  int32\n\n   4\n\n"
+    }
+  ]
+}

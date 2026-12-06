@@ -1,0 +1,579 @@
+{
+  "codigo": "edad = 17;\naltura = 1.74;\nnombre = 'Lucía';\nsaludo = \"Hola\";\nmayor = edad >= 18\nn = str2double('3.5')\nm = str2double('hola')\nnota = total + 1",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        }
+      },
+      "orden": [
+        "edad"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "saludo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Hola"
+          ],
+          "texto": "Hola\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre",
+        "saludo"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "saludo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Hola"
+          ],
+          "texto": "Hola\n"
+        },
+        "mayor": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre",
+        "saludo",
+        "mayor"
+      ],
+      "salida": "\nmayor =\n\n  logical\n\n   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "saludo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Hola"
+          ],
+          "texto": "Hola\n"
+        },
+        "mayor": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre",
+        "saludo",
+        "mayor",
+        "n"
+      ],
+      "salida": "\nmayor =\n\n  logical\n\n   0\n\n\nn =\n\n    3.5000\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "saludo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Hola"
+          ],
+          "texto": "Hola\n"
+        },
+        "mayor": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre",
+        "saludo",
+        "mayor",
+        "n",
+        "m"
+      ],
+      "salida": "\nmayor =\n\n  logical\n\n   0\n\n\nn =\n\n    3.5000\n\n\nm =\n\n   NaN\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 8,
+      "estado": {
+        "edad": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17"
+          ],
+          "vc": [
+            "17"
+          ],
+          "texto": "    17\n\n"
+        },
+        "altura": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.74"
+          ],
+          "vc": [
+            "1.7400"
+          ],
+          "texto": "    1.7400\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "saludo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Hola"
+          ],
+          "texto": "Hola\n"
+        },
+        "mayor": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        }
+      },
+      "orden": [
+        "edad",
+        "altura",
+        "nombre",
+        "saludo",
+        "mayor",
+        "n",
+        "m"
+      ],
+      "salida": "\nmayor =\n\n  logical\n\n   0\n\n\nn =\n\n    3.5000\n\n\nm =\n\n   NaN\n\n",
+      "error": "Unrecognized function or variable 'total'.",
+      "id": "MATLAB:UndefinedFunction"
+    }
+  ]
+}

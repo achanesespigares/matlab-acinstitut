@@ -30,6 +30,7 @@ Los programas del libro se pueden copiar y pegar tal cual en la ventana de coman
 No es MATLAB, y hay diferencias. Las más importantes para este libro:
 
 - Octave no tiene el tipo `string` ni las tablas (`table`), que se ven en los capítulos 6 y 9.
+- Algunas funciones admiten menos opciones: en Octave, `round(3.14159, 2)` es un error, porque su `round` solo redondea al entero.
 - En Octave, `"hola"` es un texto de la clase `char`; en MATLAB es un `string`.
 - La consola enseña los resultados con otro formato: donde MATLAB escribe `x =`, una línea en blanco y el valor, Octave escribe `x = 5` en una sola línea.
 

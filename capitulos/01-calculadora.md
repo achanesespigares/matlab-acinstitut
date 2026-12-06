@@ -53,10 +53,10 @@ MATLAB trae las funciones matemáticas habituales. Se escriben con su nombre y e
 - `sqrt(16)` da `4` y `abs(-4)` da `4`.
 - `exp(1)` da `2.7183`, el número *e*.
 - `log(100)` es el logaritmo neperiano, `4.6052`. Para otras bases están `log10(100)`, que da `2`, y `log2(8)`, que da `3`.
-- `round(3.14159, 2)` redondea a dos decimales y da `3.1400`.
+- `round(3.14159, 2)` redondea a dos decimales y da `3.1400`. (GNU Octave no admite ese segundo número: allí `round` solo redondea al entero.)
 - `pi` ya viene definido, y `sin(pi / 2)` da `1`. Las funciones trigonométricas trabajan en radianes; para grados están `sind`, `cosd` y `tand`: `sind(30)` da `0.5000`.
 
-Y una costumbre de la pizarra que MATLAB **no** admite: el producto hay que escribirlo siempre. Si `x` vale 3, `2*x + 1` da `7`, pero `2x + 1` es un error de sintaxis.
+Y una costumbre de la pizarra que MATLAB **no** admite: el producto hay que escribirlo siempre. Si `x` vale 3, `2*x + 1` da `7`, pero `2x + 1` es un error de sintaxis, y MATLAB lo explica: *Unexpected 'x'. Check for missing multiplication operator*.
 
 ### 2 · ans, el resultado sin nombre
 

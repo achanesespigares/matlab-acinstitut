@@ -1,0 +1,193 @@
+{
+  "codigo": "7 / 2\nans * 2\nx = 3;\n2 * x + 1\ny = ans - 1",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n    3.5000\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n    3.5000\n\n\nans =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "ans",
+        "x"
+      ],
+      "salida": "\nans =\n\n    3.5000\n\n\nans =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "ans",
+        "x"
+      ],
+      "salida": "\nans =\n\n    3.5000\n\n\nans =\n\n     7\n\n\nans =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "ans",
+        "x",
+        "y"
+      ],
+      "salida": "\nans =\n\n    3.5000\n\n\nans =\n\n     7\n\n\nans =\n\n     7\n\n\ny =\n\n     6\n\n"
+    }
+  ]
+}
