@@ -1,0 +1,357 @@
+{
+  "codigo": "notas = [6.5 8 4 9.5 3];\ndonde = find(notas < 5)\nprimero = find(notas > 7, 1)\n[mejor, quien] = max(notas)\nnada = find(notas > 10)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "donde": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "5"
+          ],
+          "texto": "     3     5\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "donde"
+      ],
+      "salida": "\ndonde =\n\n     3     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "donde": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "5"
+          ],
+          "texto": "     3     5\n\n"
+        },
+        "primero": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "donde",
+        "primero"
+      ],
+      "salida": "\ndonde =\n\n     3     5\n\n\nprimero =\n\n     2\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "donde": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "5"
+          ],
+          "texto": "     3     5\n\n"
+        },
+        "primero": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "mejor": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9.5"
+          ],
+          "vc": [
+            "9.5000"
+          ],
+          "texto": "    9.5000\n\n"
+        },
+        "quien": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "donde",
+        "primero",
+        "mejor",
+        "quien"
+      ],
+      "salida": "\ndonde =\n\n     3     5\n\n\nprimero =\n\n     2\n\n\nmejor =\n\n    9.5000\n\n\nquien =\n\n     4\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "donde": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "5"
+          ],
+          "texto": "     3     5\n\n"
+        },
+        "primero": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "mejor": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9.5"
+          ],
+          "vc": [
+            "9.5000"
+          ],
+          "texto": "    9.5000\n\n"
+        },
+        "quien": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        },
+        "nada": {
+          "c": "double",
+          "tam": [
+            1,
+            0
+          ],
+          "v": [],
+          "vc": [],
+          "texto": ""
+        }
+      },
+      "orden": [
+        "notas",
+        "donde",
+        "primero",
+        "mejor",
+        "quien",
+        "nada"
+      ],
+      "salida": "\ndonde =\n\n     3     5\n\n\nprimero =\n\n     2\n\n\nmejor =\n\n    9.5000\n\n\nquien =\n\n     4\n\n\nnada =\n\n  1×0 empty double row vector\n\n"
+    }
+  ]
+}

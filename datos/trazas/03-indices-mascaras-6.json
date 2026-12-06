@@ -1,0 +1,218 @@
+{
+  "codigo": "v = [10 20 30];\nm = logical([1 0 1])\nv(m)\nv([1 0 1])",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "10",
+            "20",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "20",
+            "30"
+          ],
+          "texto": "    10    20    30\n\n"
+        }
+      },
+      "orden": [
+        "v"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "10",
+            "20",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "20",
+            "30"
+          ],
+          "texto": "    10    20    30\n\n"
+        },
+        "m": {
+          "c": "logical",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vc": [
+            "1",
+            "0",
+            "1"
+          ],
+          "texto": "   1   0   1\n\n"
+        }
+      },
+      "orden": [
+        "v",
+        "m"
+      ],
+      "salida": "\nm =\n\n  1×3 logical array\n\n   1   0   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "10",
+            "20",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "20",
+            "30"
+          ],
+          "texto": "    10    20    30\n\n"
+        },
+        "m": {
+          "c": "logical",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vc": [
+            "1",
+            "0",
+            "1"
+          ],
+          "texto": "   1   0   1\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "10",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "30"
+          ],
+          "texto": "    10    30\n\n"
+        }
+      },
+      "orden": [
+        "v",
+        "m",
+        "ans"
+      ],
+      "salida": "\nm =\n\n  1×3 logical array\n\n   1   0   1\n\n\nans =\n\n    10    30\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 4,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "10",
+            "20",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "20",
+            "30"
+          ],
+          "texto": "    10    20    30\n\n"
+        },
+        "m": {
+          "c": "logical",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vc": [
+            "1",
+            "0",
+            "1"
+          ],
+          "texto": "   1   0   1\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "10",
+            "30"
+          ],
+          "vc": [
+            "10",
+            "30"
+          ],
+          "texto": "    10    30\n\n"
+        }
+      },
+      "orden": [
+        "v",
+        "m",
+        "ans"
+      ],
+      "salida": "\nm =\n\n  1×3 logical array\n\n   1   0   1\n\n\nans =\n\n    10    30\n\n",
+      "error": "Array indices must be positive integers or logical values.",
+      "id": "MATLAB:badsubscript"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "codigo": "notas = [6.5 8 4 9.5 3];\nnotable = notas >= 7 & notas < 9\nextremos = notas < 4 | notas >= 9\nnosuspenso = ~(notas < 5)\nnotas(notable)\nnotas >= 5 && notas < 7",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "notable": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "   0   1   0   0   0\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "notable"
+      ],
+      "salida": "\nnotable =\n\n  1×5 logical array\n\n   0   1   0   0   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "notable": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "   0   1   0   0   0\n\n"
+        },
+        "extremos": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "texto": "   0   0   0   1   1\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "notable",
+        "extremos"
+      ],
+      "salida": "\nnotable =\n\n  1×5 logical array\n\n   0   1   0   0   0\n\n\nextremos =\n\n  1×5 logical array\n\n   0   0   0   1   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "notable": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "   0   1   0   0   0\n\n"
+        },
+        "extremos": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "texto": "   0   0   0   1   1\n\n"
+        },
+        "nosuspenso": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   0   1   0\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "notable",
+        "extremos",
+        "nosuspenso"
+      ],
+      "salida": "\nnotable =\n\n  1×5 logical array\n\n   0   1   0   0   0\n\n\nextremos =\n\n  1×5 logical array\n\n   0   0   0   1   1\n\n\nnosuspenso =\n\n  1×5 logical array\n\n   1   1   0   1   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "notable": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "   0   1   0   0   0\n\n"
+        },
+        "extremos": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "texto": "   0   0   0   1   1\n\n"
+        },
+        "nosuspenso": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   0   1   0\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "notable",
+        "extremos",
+        "nosuspenso",
+        "ans"
+      ],
+      "salida": "\nnotable =\n\n  1×5 logical array\n\n   0   1   0   0   0\n\n\nextremos =\n\n  1×5 logical array\n\n   0   0   0   1   1\n\n\nnosuspenso =\n\n  1×5 logical array\n\n   1   1   0   1   0\n\n\nans =\n\n     8\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 6,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "6.5",
+            "8",
+            "4",
+            "9.5",
+            "3"
+          ],
+          "vc": [
+            "6.5000",
+            "8",
+            "4",
+            "9.5000",
+            "3"
+          ],
+          "texto": "    6.5000    8.0000    4.0000    9.5000    3.0000\n\n"
+        },
+        "notable": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "   0   1   0   0   0\n\n"
+        },
+        "extremos": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "texto": "   0   0   0   1   1\n\n"
+        },
+        "nosuspenso": {
+          "c": "logical",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   0   1   0\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "notable",
+        "extremos",
+        "nosuspenso",
+        "ans"
+      ],
+      "salida": "\nnotable =\n\n  1×5 logical array\n\n   0   1   0   0   0\n\n\nextremos =\n\n  1×5 logical array\n\n   0   0   0   1   1\n\n\nnosuspenso =\n\n  1×5 logical array\n\n   1   1   0   1   0\n\n\nans =\n\n     8\n\n",
+      "error": "Operands to the short-circuit AND (&&) and OR (||) operators must be convertible to logical scalars. Use the ANY or ALL functions to reduce array operands to logical scalars. For elementwise operations, use the AND (&) and OR (|) operators instead.",
+      "id": "MATLAB:nonLogicalConditional"
+    }
+  ]
+}
