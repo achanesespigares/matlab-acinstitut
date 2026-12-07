@@ -392,8 +392,11 @@ function dibujaTraza(el, C, D) {
   P.forEach((p, i) => Object.values(E(p)).concat(Object.values(p.estado || {})).forEach(v => { if (!(v.c in primera)) primera[v.c] = i; }));
   function quees(v) {
     const dicho = CLASES[v.c] && primera[v.c] === k ? ": " + CLASES[v.c] : "";
-    if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v));
-    if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v));
+    const deTexto = dicho ? " (" + CLASES[v.c] + ")" : "";
+    if (v.c === "char" && numel(v) === 0) return "un " + code("char") + " vacío, sin ningún carácter, de " + tamTxt(v) + deTexto;
+    if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v)) + deTexto;
+    if (v.c === "char" && v.tam.length === 2) return "una matriz de caracteres de " + v.tam[0] + " filas y " + v.tam[1] + " columnas, con un texto en cada fila: " + v.v.map(f => code("'" + f + "'")).join(", ") + deTexto;
+    if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v)) + deTexto;
     if (v.c === "logical" && esEscalar(v)) return "un valor " + code("logical") + " que vale " + code(v.v[0]) + (v.v[0] === "1" ? ", verdadero" : ", falso");
     if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
     const n = numel(v), de = " (" + code(v.c) + ", " + tamTxt(v) + ")" + (dicho ? ". Cada casilla es " + CLASES[v.c].replace(/^un /, "un ") : "");
@@ -493,7 +496,7 @@ function dibujaTraza(el, C, D) {
       const n = asig[1], v = est[n], b = ant[n];
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
       const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
-      if (!b && deVar) txt = queLee(lee[1], lee[2], est) + ", y se guardan en " + code(n) + ": " + code(dice(v)) + ".";
+      if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
       else if (!b) {
         txt = "Se crea " + code(n) + ": " + quees(v) + ".";
         // dentro de una función, una variable que se llama como una del programa principal es otra
@@ -514,7 +517,7 @@ function dibujaTraza(el, C, D) {
         const cambiadas = (v.v || []).map((x, i) => x !== b.v[i] ? i + 1 : 0).filter(Boolean);
         if (esMascara(asigCas[2], ant)) txt = "Se asigna a las casillas de " + code(n) + " que marca la máscara " + code(asigCas[2]) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code("(" + cambiadas[0] + ")") : "cambian las casillas " + code("(" + cambiadas.join(", ") + ")")) + ".";
         else if (cambiadas.length > 1) txt = "Cambian las casillas " + code("(" + cambiadas.join(", ") + ")") + " de " + code(n) + "; las demás siguen igual.";
-        else txt = "Cambia la casilla " + code(n + "(" + asigCas[2] + ")") + " de " + code(n) + "; las demás siguen igual.";
+        else txt = "Cambia la casilla " + code("(" + asigCas[2] + ")") + " de " + code(n) + (v.c === "char" ? ", que ahora es " + code(corto(v)) : "") + "; las demás siguen igual.";
       }
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
       const gemelas = b ? nombres(ant, va.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
