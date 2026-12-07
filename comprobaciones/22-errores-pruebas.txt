@@ -1,0 +1,316 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+    'MException'
+
+
+ans =
+
+    'MATLAB:badsubscript'
+
+
+ans =
+
+    'Index exceeds the number of array elements. Index must not exceed 3.'
+
+
+ans =
+
+     0
+
+
+r1 =
+
+     3
+
+
+ans =
+
+    'raiz:negativo'
+
+
+ans =
+
+    'No hay raíz real de -4.'
+
+
+ans =
+
+     0
+
+Salto el dato 2: 'x' no es un número.
+
+total =
+
+    11
+
+
+ans =
+
+  logical
+
+   0
+
+
+m =
+
+   NaN
+
+
+ans =
+
+  0×0 empty char array
+
+
+ans =
+
+    'media([]) da NaN, no 0'
+
+
+ans =
+
+    'MATLAB:assertion:failed'
+
+Running mediaTest
+...
+================================================================================
+Error occurred in mediaTest/SinDatos and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:assertion:failed'
+    --------------
+    Error Details:
+    --------------
+    Error using assert
+    Assertion failed.
+    
+    Error in mediaTest (line N)
+    assert(media([]) == 0)
+    ^^^^^^^^^^^^^^^^^^^^^^
+    Error in matlab.unittest.internal.executeScriptLines (line N)
+        matlab.lang.internal.executeCodeBlock('caller',scriptName,double.empty(0,2),sectionStartLineNum,sectionEndLineNum);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================================================================
+.
+Done mediaTest
+__________
+
+Failure Summary:
+
+     Name                Failed  Incomplete  Reason(s)
+    ===================================================
+     mediaTest/SinDatos    X         X       Errored.
+
+
+ans =
+
+     4
+
+
+ans =
+
+     3
+
+
+ans =
+
+     1
+
+
+ans = 
+
+  4×1 string array
+
+    "mediaTest/Enteros"
+    "mediaTest/DecimalesConTolerancia"
+    "mediaTest/UnSoloValor"
+    "mediaTest/SinDatos"
+
+
+ans = 
+
+    "mediaTest/SinDatos"
+
+
+ans =
+
+    'matlab.unittest.TestResult'
+
+
+ans =
+
+     4
+
+
+ans =
+
+    'Estadistica:vacio'
+
+
+ans =
+
+    'No hay media de un vector vacío.'
+
+Running EstadisticaTest
+...
+Done EstadisticaTest
+__________
+
+
+
+ans = 
+
+  3×1 string array
+
+    "EstadisticaTest/enteros"
+    "EstadisticaTest/decimales"
+    "EstadisticaTest/vacio"
+
+
+ans =
+
+  1×3 logical array
+
+   1   1   1
+
+Running EjercicioTest
+.
+================================================================================
+Verification failed in EjercicioTest/mal.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+             1.5         1         0.5          0.5     
+    
+    Actual Value:
+       1.500000000000000
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In CARPETA/EjercicioTest.m (EjercicioTest.mal) at 7
+================================================================================
+.
+Done EjercicioTest
+__________
+
+Failure Summary:
+
+     Name               Failed  Incomplete  Reason(s)
+    ================================================================
+     EjercicioTest/mal    X                 Failed by verification.
+
+
+ans = 
+
+  2×1 string array
+
+    "EjercicioTest/unNumero"
+    "EjercicioTest/mal"
+
+
+ans =
+
+  1×2 logical array
+
+   1   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+Actual Value: 1.500000000000000
+Expected Value: 1
+
+x =
+
+     2
+
+
+ans =
+
+    'MATLAB:innerdim'
+
+
+ans =
+
+    'MATLAB:UndefinedFunction'
+
+
+ans =
+
+    'MATLAB:sizeDimensionsMustMatch'
+
+
+ans =
+
+    40
+
+
+ans =
+
+    'pideEdad:fueraDeRango'
+
+
+ans =
+
+    'La edad 200 está fuera de [0, 130].'
+
+
+ans =
+
+   NaN
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+onCleanup: limpio al salir
+
+ans =
+
+    'Falla a mitad'
+
