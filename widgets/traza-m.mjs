@@ -663,6 +663,12 @@ function dibujaTraza(el, C, D, archivo) {
       const v = E(p)[m[1]];
       return "Empieza la <b>vuelta " + vuelta + "</b> del " + code("for") + ": " + code(m[1]) + " toma " + (vuelta === 1 ? "el primer valor" : "el valor siguiente") + " de " + code(m[2] || "") + " y vale " + code(v ? dice(v) : "") + ".";
     }
+    if (/^(persistent|global)\s/.test(lt)) {
+      const [pal2, ...ns] = lt.replace(/;$/, "").split(/\s+/), e = E(p);
+      if (pal2 === "global") return code("global") + " declara " + yLista(ns.map(code)) + " como variable <b>global</b>: la misma para todas las funciones que la declaren así.";
+      return code("persistent") + " declara " + yLista(ns.map(code)) + " como variable <b>persistente</b>: se guarda con la función, entre una llamada y la siguiente. " +
+        ns.map(n => e[n] && numel(e[n]) === 0 ? "Es la primera vez: " + code(n) + " nace vacía, " + code("[]") + "." : e[n] ? code(n) + " recupera el valor que dejó la llamada anterior: " + code(dice(e[n])) + "." : "").join(" ");
+    }
     if (lt === "else") return "Ninguna de las condiciones de arriba se ha cumplido, así que se ejecuta la rama del " + code("else") + ".";
     if (lt === "otherwise") return "El valor no coincide con ningún " + code("case") + ", así que se ejecuta la rama " + code("otherwise") + ".";
     if (pal === "case") return "El valor del " + code("switch") + " coincide con este " + code("case") + ": se ejecuta su rama, y solo la suya.";
