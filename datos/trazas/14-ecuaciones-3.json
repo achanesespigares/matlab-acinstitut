@@ -1,0 +1,115 @@
+{
+  "codigo": "g = @(x) cos(x) - x;\nfplot(g, [0 2])\nyline(0)\nr = fzero(g, [0 1])",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)cos(x)-x"
+          ],
+          "texto": "    @(x)cos(x)-x\n\n"
+        }
+      },
+      "orden": [
+        "g"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)cos(x)-x"
+          ],
+          "texto": "    @(x)cos(x)-x\n\n"
+        }
+      },
+      "orden": [
+        "g"
+      ],
+      "salida": "",
+      "figura": "14-ecuaciones-3-3.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)cos(x)-x"
+          ],
+          "texto": "    @(x)cos(x)-x\n\n"
+        }
+      },
+      "orden": [
+        "g"
+      ],
+      "salida": "",
+      "figura": "14-ecuaciones-3-4.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)cos(x)-x"
+          ],
+          "texto": "    @(x)cos(x)-x\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.7390851332151606"
+          ],
+          "vc": [
+            "0.7391"
+          ],
+          "texto": "    0.7391\n\n"
+        }
+      },
+      "orden": [
+        "g",
+        "r"
+      ],
+      "salida": "\nr =\n\n    0.7391\n\n",
+      "figura": "14-ecuaciones-3-4.png"
+    }
+  ]
+}

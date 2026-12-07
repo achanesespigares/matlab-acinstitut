@@ -68,7 +68,7 @@ r2 = fzero(f, -1)
 {"archivo":"datos/trazas/14-ecuaciones-2.json","config":{"etiqueta":"fzero","idea":"fzero busca un x donde f vale 0, empezando cerca del número que se le da. Desde 1 encuentra √2; desde −1, −√2: cada punto de partida lleva a su cero.","titulo":"Buscar donde f vale 0"}}
 ```
 
-`fzero(f, 1)` busca un cero de `f` empezando cerca de 1, y encuentra 1.4142, que es √2. `f(r)` no da 0 exacto, sino un número diminuto: es la huella de que `r` es una aproximación con 16 cifras, no √2 de verdad, que tiene infinitas.
+`fzero(f, 1)` busca un cero de `f` empezando cerca de 1, y encuentra 1.4142, que es √2: el mismo número, cifra a cifra, que da `sqrt(2)`. Aun así, `f(r)` no da 0, sino 4.4409e-16. √2 tiene infinitas cifras y un `double` guarda unas 16, así que ningún `double` elevado al cuadrado da 2 justo. El cero que se encuentra es el mejor posible, pero no es exacto.
 
 x² − 2 tiene **dos** ceros, √2 y −√2. Desde −1, `fzero` encuentra el otro. Es la primera lección de buscar: el punto de partida decide qué se encuentra.
 
@@ -170,7 +170,7 @@ raiz = (a + b) / 2
 
 La tabla de traza enseña cómo se cierra el intervalo alrededor de √2 = 1.41421…: en cada vuelta, la mitad. Tras 7 vueltas mide 1/128, menos de 0.01, y el punto medio, 1.4180, tiene ya dos decimales buenos.
 
-Para llegar a 10⁻¹⁰ harían falta 34 vueltas, porque 2³⁴ pasa de diez mil millones. `fzero` llega mucho antes, porque combina la bisección, que no falla nunca, con métodos más rápidos que aprovechan la forma de la curva (el algoritmo de Brent y Dekker). La bisección es la red de seguridad; los otros, la velocidad.
+Para llegar a 10⁻¹⁰ harían falta 34 vueltas, porque 2³⁴ pasa de diez mil millones. `fzero`, con el mismo intervalo `[1 2]`, llega a las 16 cifras en 7 vueltas y 9 evaluaciones de la función: lo dice su cuarta salida, `[x, fx, flag, info] = fzero(f, [1 2])`, en `info.iterations` e `info.funcCount`. Su secreto lo dice `info.algorithm`: *bisection, interpolation*. Combina la bisección, que no falla nunca, con la **interpolación**, que aprovecha la forma de la curva para saltar mucho más cerca del cero (es el algoritmo de Dekker, con las mejoras de Brent). La bisección es la red de seguridad; la interpolación, la velocidad.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -221,13 +221,13 @@ Aquí la incógnita era siempre un **número**: un radio, un punto donde la func
 
 ## Solucionario
 
-1. `fzero(@(x) exp(x) - 3, 1)` da 1.0986, igual que `log(3)`. La diferencia entre los dos está en la cifra 16, o es cero.
+1. `fzero(@(x) exp(x) - 3, 1)` da 1.0986, y es exactamente el mismo `double` que `log(3)`: la resta de los dos da 0.
 
 2. `f(1)` es 3, y `f(3)` es 7.
 
 3. `[3; 2]`, en columna. Con la fórmula: x = (5 ± √(25 − 24)) / 2 = (5 ± 1) / 2, es decir, 3 y 2.
 
-4. x² + 1 es siempre positiva: no tiene ningún cero real. `fzero` busca un cambio de signo cada vez más lejos, no lo encuentra, y devuelve `NaN` con el mensaje ⟦E4⟧
+4. x² + 1 es siempre positiva: no tiene ningún cero real. `fzero` busca un cambio de signo cada vez más lejos, no lo encuentra, y se rinde cuando los números se le van al infinito: escribe *Exiting fzero: aborting search for an interval containing a sign change because NaN or Inf function value encountered during search*, dice en qué punto ha llegado a `Inf` (−1.7162e+154) y devuelve `NaN`. No es un error que pare el programa: hay que mirar el resultado.
 
 5. `fminbnd(@sin, 0, 2*pi)` da 4.7124, que es 3π/2. `@sin` es la forma corta de pasar una función que ya existe, sin escribir `@(x) sin(x)`.
 
@@ -235,7 +235,7 @@ Aquí la incógnita era siempre un **número**: un radio, un punto donde la func
 
 ::::{div}
 :class: afondo
-7. Desde 2, `fminsearch` llega a x = 1.1309, donde h vale −1.0702. Desde −2, llega a x = −1.3008, donde vale −3.5139: ese es el mínimo de verdad, el **global**. El primero es un mínimo **local**: el fondo de un valle, pero no del más hondo. Ningún buscador garantiza el global; por eso se prueba desde varios puntos.
+7. Desde 2, `fminsearch` llega a x = 1.1309, donde h vale −1.0702. Desde −2, llega a x = −1.3009, donde vale −3.5139: ese es el mínimo de verdad, el **global**. El primero es un mínimo **local**: el fondo de un valle, pero no del más hondo. Ningún buscador garantiza el global; por eso se prueba desde varios puntos.
 
-8. Con f′(x) = 2x, la vuelta es `x = x - (x^2 - 2) / (2*x)`. Desde 1: 1.5, 1.41667, 1.414215686…, y ⟦E8⟧. El número de cifras buenas se duplica, más o menos, en cada vuelta: es mucho más rápido que la bisección, que gana una cifra cada tres vueltas y pico.
+8. Con f′(x) = 2x, la vuelta es `x = x - (x^2 - 2) / (2*x)`. Desde 1: 1.5; 1.416666…; 1.414215686…; 1.414213562374690, y en la quinta vuelta 1.414213562373095, que es `sqrt(2)` con todas sus cifras: **5 vueltas**. Los errores son 0.086, 0.0025, 2·10⁻⁶, 1.6·10⁻¹² y 0: el número de cifras buenas se duplica, más o menos, en cada vuelta: es mucho más rápido que la bisección, que gana una cifra cada tres vueltas y pico.
 ::::

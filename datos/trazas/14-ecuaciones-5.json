@@ -1,0 +1,175 @@
+{
+  "codigo": "A = @(r) 2*pi*r.^2 + 2000 ./ r;\nfplot(A, [2 12])\n[r, Amin] = fminbnd(A, 2, 12)\nh = 1000 / (pi * r^2)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "A": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(r)2*pi*r.^2+2000./r"
+          ],
+          "texto": "    @(r)2*pi*r.^2+2000./r\n\n"
+        }
+      },
+      "orden": [
+        "A"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "A": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(r)2*pi*r.^2+2000./r"
+          ],
+          "texto": "    @(r)2*pi*r.^2+2000./r\n\n"
+        }
+      },
+      "orden": [
+        "A"
+      ],
+      "salida": "",
+      "figura": "14-ecuaciones-5-3.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "A": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(r)2*pi*r.^2+2000./r"
+          ],
+          "texto": "    @(r)2*pi*r.^2+2000./r\n\n"
+        },
+        "Amin": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "553.5810445948712"
+          ],
+          "vc": [
+            "553.5810"
+          ],
+          "texto": "  553.5810\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5.419270093178908"
+          ],
+          "vc": [
+            "5.4193"
+          ],
+          "texto": "    5.4193\n\n"
+        }
+      },
+      "orden": [
+        "A",
+        "Amin",
+        "r"
+      ],
+      "salida": "\nr =\n\n    5.4193\n\n\nAmin =\n\n  553.5810\n\n",
+      "figura": "14-ecuaciones-5-4.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "A": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(r)2*pi*r.^2+2000./r"
+          ],
+          "texto": "    @(r)2*pi*r.^2+2000./r\n\n"
+        },
+        "Amin": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "553.5810445948712"
+          ],
+          "vc": [
+            "553.5810"
+          ],
+          "texto": "  553.5810\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5.419270093178908"
+          ],
+          "vc": [
+            "5.4193"
+          ],
+          "texto": "    5.4193\n\n"
+        },
+        "h": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10.838483835739366"
+          ],
+          "vc": [
+            "10.8385"
+          ],
+          "texto": "   10.8385\n\n"
+        }
+      },
+      "orden": [
+        "A",
+        "Amin",
+        "r",
+        "h"
+      ],
+      "salida": "\nr =\n\n    5.4193\n\n\nAmin =\n\n  553.5810\n\n\nh =\n\n   10.8385\n\n",
+      "figura": "14-ecuaciones-5-4.png"
+    }
+  ]
+}

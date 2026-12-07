@@ -1,0 +1,125 @@
+{
+  "codigo": "f = @(x) x.^2 - 2;\ny = f(3)\nv = f([1 2 3])",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        }
+      },
+      "orden": [
+        "f"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        }
+      },
+      "orden": [
+        "f",
+        "y"
+      ],
+      "salida": "\ny =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "-1",
+            "2",
+            "7"
+          ],
+          "vc": [
+            "-1",
+            "2",
+            "7"
+          ],
+          "texto": "    -1     2     7\n\n"
+        }
+      },
+      "orden": [
+        "f",
+        "y",
+        "v"
+      ],
+      "salida": "\ny =\n\n     7\n\n\nv =\n\n    -1     2     7\n\n"
+    }
+  ]
+}

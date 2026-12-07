@@ -1,0 +1,187 @@
+{
+  "codigo": "f = @(x) x.^2 - 2;\nr = fzero(f, 1)\ncomprueba = f(r)\nr2 = fzero(f, -1)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        }
+      },
+      "orden": [
+        "f"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.4142135623730951"
+          ],
+          "vc": [
+            "1.4142"
+          ],
+          "texto": "    1.4142\n\n"
+        }
+      },
+      "orden": [
+        "f",
+        "r"
+      ],
+      "salida": "\nr =\n\n    1.4142\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.4142135623730951"
+          ],
+          "vc": [
+            "1.4142"
+          ],
+          "texto": "    1.4142\n\n"
+        },
+        "comprueba": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4.440892098500626e-16"
+          ],
+          "vc": [
+            "4.4409e-16"
+          ],
+          "texto": "   4.4409e-16\n\n"
+        }
+      },
+      "orden": [
+        "f",
+        "r",
+        "comprueba"
+      ],
+      "salida": "\nr =\n\n    1.4142\n\n\ncomprueba =\n\n   4.4409e-16\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2-2"
+          ],
+          "texto": "    @(x)x.^2-2\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1.4142135623730951"
+          ],
+          "vc": [
+            "1.4142"
+          ],
+          "texto": "    1.4142\n\n"
+        },
+        "comprueba": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4.440892098500626e-16"
+          ],
+          "vc": [
+            "4.4409e-16"
+          ],
+          "texto": "   4.4409e-16\n\n"
+        },
+        "r2": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "-1.4142135623730951"
+          ],
+          "vc": [
+            "-1.4142"
+          ],
+          "texto": "   -1.4142\n\n"
+        }
+      },
+      "orden": [
+        "f",
+        "r",
+        "comprueba",
+        "r2"
+      ],
+      "salida": "\nr =\n\n    1.4142\n\n\ncomprueba =\n\n   4.4409e-16\n\n\nr2 =\n\n   -1.4142\n\n"
+    }
+  ]
+}
