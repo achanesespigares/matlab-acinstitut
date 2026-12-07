@@ -1,0 +1,360 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+a =
+
+     3
+
+
+ans =
+
+    'MATLAB:badsubscript'
+
+
+ans =
+
+    'Index exceeds the number of array elements. Index must not exceed 1.'
+
+
+m =
+
+     9
+
+
+s =
+
+    10
+
+
+ans =
+
+    'MATLAB:badsubscript'
+
+
+ans =
+
+    'Index exceeds the number of array elements. Index must not exceed 1.'
+
+
+ans =
+
+     6
+
+
+ans =
+
+    '/tmp/'
+
+
+ans =
+
+     1
+
+
+ans =
+
+     5
+
+
+ans =
+
+     5
+
+
+ans =
+
+     2
+
+
+ans =
+
+     0
+
+
+ans =
+
+  logical
+
+   1
+
+~ la ruta tiene 662 carpetas
+
+ans = 
+
+    "BASE/prestado23"
+
+
+ans =
+
+     9
+
+
+ans = 
+
+  7×1 string array
+
+    "BASE/prestado23/mean.m"
+    "MATLABROOT/toolbox/matlab/datafun/mean.m"
+    "MATLABROOT/toolbox/matlab/datatypes/datetime/@datetime/mean.m"
+    "MATLABROOT/toolbox/matlab/datatypes/duration/@duration/mean.m"
+    "MATLABROOT/toolbox/matlab/datatypes/tabular/@tabular/mean.m"
+    "MATLABROOT/toolbox/matlab/bigdata/@tall/mean.m"
+    "MATLABROOT/toolbox/matlab/timeseries/@timeseries/mean.m"
+
+BASE/prestado23/mean.m
+MATLABROOT/toolbox/matlab/datafun/mean.m                       % Shadowed
+MATLABROOT/toolbox/matlab/datatypes/datetime/@datetime/mean.m  % datetime method
+MATLABROOT/toolbox/matlab/datatypes/duration/@duration/mean.m  % duration method
+MATLABROOT/toolbox/matlab/datatypes/tabular/@tabular/mean.m    % tabular method
+MATLABROOT/toolbox/matlab/bigdata/@tall/mean.m                 % tall method
+MATLABROOT/toolbox/matlab/timeseries/@timeseries/mean.m        % timeseries method
+
+
+ans =
+
+     4
+
+
+ans =
+
+     4
+
+
+ans =
+
+     9
+
+
+ans =
+
+     4
+
+
+ans =
+
+     0
+
+
+ans =
+
+     2
+
+
+ans =
+
+    49
+
+
+ans =
+
+     0
+
+Warning: Function max has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.
+
+ans =
+
+     2
+
+
+ans =
+
+     2
+
+Warning: Namespace directories not allowed in MATLAB path:
+/tmp/tp8879cb78_303f_4e46_a505_19953e9308e0/mis_cosas/+geo
+
+ans = 
+
+    "Namespace directories not allowed in MATLAB path: BASE/mis_cosas/+geo"
+
+
+idaviso =
+
+    'MATLAB:mpath:packageDirectoriesNotAllowedOnPath'
+
+
+ans =
+
+    'MATLAB:undefinedVarOrClass'
+
+
+ans =
+
+    'Unable to resolve the name 'geo.area'.'
+
+
+ans =
+
+   12.5664
+
+
+ans =
+
+    12
+
+
+ans = 
+
+    "BASE/mis_cosas/+geo/area.m"
+
+
+ans =
+
+   12.5664
+
+
+ans =
+
+   12.5664
+
+
+ans =
+
+    'Unable to resolve the name 'conv.kmAMillas'.'
+
+
+ans =
+
+   26.2188
+
+
+ans =
+
+   26.2188
+
+
+ans =
+
+    31
+
+
+ans =
+
+     0
+
+
+ans =
+
+    'MATLAB:UndefinedFunction'
+
+
+ans =
+
+    'Undefined function 'ayuda' for input arguments of type 'double'.'
+
+
+ans =
+
+    'matlab.mpm.Package'
+
+
+ans = 
+
+    "Saludos"
+
+
+ans = 
+
+    "1.0.0"
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+{
+    "name": "Saludos",
+    "version": "1.0.0",
+    "id": "UUID",
+    "formerNames": [],
+    "displayName": "Saludos",
+    "summary": "",
+    "tags": [],
+    "readme": "",
+    "provider": {
+        "name": "",
+        "organization": "",
+        "email": "",
+        "url": ""
+    },
+    "folders": [],
+    "dependencies": [],
+    "releaseCompatibility": "",
+    "supportedPlatforms": [
+        {
+            "platform": "any",
+            "architectures": [
+                "any"
+            ]
+        }
+    ],
+    "schemaVersion": "1.2.0"
+}
+
+ans = 
+
+    "Hola, Ana."
+
+
+ans = 
+
+    "BASE/Saludos/saluda.m"
+
+
+ans =
+
+  logical
+
+   1
+
+
+The following packages will be uninstalled:
+    Saludos@1.0.0
+
+Uninstallation complete.
+
+ans =
+
+     0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     0
+
+
+ans =
+
+    'matlab.project.Project'
+
+
+ans = 
+
+    "Mirar"
+
+
+ans =
+
+    15
+
+
+ans =
+
+     0
+

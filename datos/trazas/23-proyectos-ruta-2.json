@@ -1,0 +1,294 @@
+{
+  "codigo": "v = [1 2 9];\nm = mean(v)\n\nfunction r = mean(x)\n    r = median(x);\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "2",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "9"
+          ],
+          "texto": "     1     2     9\n\n"
+        }
+      },
+      "orden": [
+        "v"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 4,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "2",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "9"
+          ],
+          "texto": "     1     2     9\n\n"
+        }
+      },
+      "orden": [
+        "v"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "mean",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "1",
+                "2",
+                "9"
+              ],
+              "vc": [
+                "1",
+                "2",
+                "9"
+              ],
+              "texto": "     1     2     9\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "2",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "9"
+          ],
+          "texto": "     1     2     9\n\n"
+        }
+      },
+      "orden": [
+        "v"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "mean",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "1",
+                "2",
+                "9"
+              ],
+              "vc": [
+                "1",
+                "2",
+                "9"
+              ],
+              "texto": "     1     2     9\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 6,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "2",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "9"
+          ],
+          "texto": "     1     2     9\n\n"
+        }
+      },
+      "orden": [
+        "v"
+      ],
+      "salida": "",
+      "salidas": [
+        "r"
+      ],
+      "marcos": [
+        {
+          "nombre": "mean",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "1",
+                "2",
+                "9"
+              ],
+              "vc": [
+                "1",
+                "2",
+                "9"
+              ],
+              "texto": "     1     2     9\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "v": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "2",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "9"
+          ],
+          "texto": "     1     2     9\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "v",
+        "m"
+      ],
+      "salida": "\nm =\n\n     2\n\n"
+    }
+  ]
+}

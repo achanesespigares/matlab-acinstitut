@@ -1,0 +1,493 @@
+{
+  "codigo": "carpeta = fullfile(tempdir, \"mirar23\");\nmkdir(carpeta);\nwritelines([\"function y = doble(x)\", \"y = 2*x;\", \"end\"], fullfile(carpeta, \"doble.m\"))\nantes = exist(\"doble\")\naddpath(carpeta)\nahora = exist(\"doble\")\nd = doble(21)\nrmpath(carpeta)\ndespues = exist(\"doble\")\nrmdir(carpeta, \"s\")",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        }
+      },
+      "orden": [
+        "carpeta"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        }
+      },
+      "orden": [
+        "carpeta"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        }
+      },
+      "orden": [
+        "carpeta"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes"
+      ],
+      "salida": "\nantes =\n\n     0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes"
+      ],
+      "salida": "\nantes =\n\n     0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "ahora": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes",
+        "ahora"
+      ],
+      "salida": "\nantes =\n\n     0\n\n\nahora =\n\n     2\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "ahora": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes",
+        "ahora",
+        "d"
+      ],
+      "salida": "\nantes =\n\n     0\n\n\nahora =\n\n     2\n\n\nd =\n\n    42\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "ahora": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes",
+        "ahora",
+        "d"
+      ],
+      "salida": "\nantes =\n\n     0\n\n\nahora =\n\n     2\n\n\nd =\n\n    42\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 9,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "ahora": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        },
+        "despues": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes",
+        "ahora",
+        "d",
+        "despues"
+      ],
+      "salida": "\nantes =\n\n     0\n\n\nahora =\n\n     2\n\n\nd =\n\n    42\n\n\ndespues =\n\n     0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "carpeta": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "/tmp/mirar23"
+          ],
+          "texto": "/tmp/mirar23\n"
+        },
+        "antes": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "ahora": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        },
+        "despues": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "carpeta",
+        "antes",
+        "ahora",
+        "d",
+        "despues"
+      ],
+      "salida": "\nantes =\n\n     0\n\n\nahora =\n\n     2\n\n\nd =\n\n    42\n\n\ndespues =\n\n     0\n\n"
+    }
+  ]
+}

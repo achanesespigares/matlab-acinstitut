@@ -49,6 +49,15 @@ addpath(guiones)
 try, max([1 2]), catch e, e.identifier, e.message, end
 rmpath(guiones)
 max([1 2])
+% ¿y una función max.m en la ruta, o el script en la carpeta actual?
+funcs = fullfile(base, "funcs"); mkdir(funcs);
+writelines(["function r = max(x)", "r = -1;", "end"], fullfile(funcs, "max.m"))
+addpath(funcs)
+max([1 2])
+rmpath(funcs)
+antes = cd(guiones);
+try, max([1 2]), catch e, e.identifier, e.message, end
+cd(antes);
 % 5 · espacios de nombres
 raiz = fullfile(base, "mis_cosas");
 mkdir(fullfile(raiz, "+geo")); mkdir(fullfile(raiz, "+campo"));

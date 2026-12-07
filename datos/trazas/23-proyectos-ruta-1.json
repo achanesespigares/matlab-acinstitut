@@ -1,0 +1,377 @@
+{
+  "codigo": "max = 3;\na = max(1)\ntry\n    m = max([4 9 2])\ncatch e\n    disp(e.message)\nend\nclear max\nm = max([4 9 2])",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "max": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "max"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "max": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "max",
+        "a"
+      ],
+      "salida": "\na =\n\n     3\n\n"
+    },
+    {
+      "tipo": "captura",
+      "linea": 5,
+      "estado": {
+        "max": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                19
+              ],
+              "v": [
+                "MATLAB:badsubscript"
+              ],
+              "texto": "MATLAB:badsubscript\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                68
+              ],
+              "v": [
+                "Index exceeds the number of array elements. Index must not exceed 1."
+              ],
+              "texto": "Index exceeds the number of array elements. Index must not exceed 1.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: MATLAB:badsubscript\n  Index exceeds the number of array elements. Index must not exceed 1.\n"
+        }
+      },
+      "orden": [
+        "max",
+        "a",
+        "e"
+      ],
+      "salida": "\na =\n\n     3\n\n",
+      "desde": 4,
+      "en": "",
+      "error": "Index exceeds the number of array elements. Index must not exceed 1.",
+      "id": "MATLAB:badsubscript"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "max": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                19
+              ],
+              "v": [
+                "MATLAB:badsubscript"
+              ],
+              "texto": "MATLAB:badsubscript\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                68
+              ],
+              "v": [
+                "Index exceeds the number of array elements. Index must not exceed 1."
+              ],
+              "texto": "Index exceeds the number of array elements. Index must not exceed 1.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: MATLAB:badsubscript\n  Index exceeds the number of array elements. Index must not exceed 1.\n"
+        }
+      },
+      "orden": [
+        "max",
+        "a",
+        "e"
+      ],
+      "salida": "\na =\n\n     3\n\nIndex exceeds the number of array elements. Index must not exceed 1.\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                19
+              ],
+              "v": [
+                "MATLAB:badsubscript"
+              ],
+              "texto": "MATLAB:badsubscript\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                68
+              ],
+              "v": [
+                "Index exceeds the number of array elements. Index must not exceed 1."
+              ],
+              "texto": "Index exceeds the number of array elements. Index must not exceed 1.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: MATLAB:badsubscript\n  Index exceeds the number of array elements. Index must not exceed 1.\n"
+        }
+      },
+      "orden": [
+        "a",
+        "e"
+      ],
+      "salida": "\na =\n\n     3\n\nIndex exceeds the number of array elements. Index must not exceed 1.\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 9,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                19
+              ],
+              "v": [
+                "MATLAB:badsubscript"
+              ],
+              "texto": "MATLAB:badsubscript\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                68
+              ],
+              "v": [
+                "Index exceeds the number of array elements. Index must not exceed 1."
+              ],
+              "texto": "Index exceeds the number of array elements. Index must not exceed 1.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: MATLAB:badsubscript\n  Index exceeds the number of array elements. Index must not exceed 1.\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9"
+          ],
+          "vc": [
+            "9"
+          ],
+          "texto": "     9\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "e",
+        "m"
+      ],
+      "salida": "\na =\n\n     3\n\nIndex exceeds the number of array elements. Index must not exceed 1.\n\nm =\n\n     9\n\n"
+    }
+  ]
+}
