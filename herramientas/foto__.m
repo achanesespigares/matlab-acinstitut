@@ -16,17 +16,17 @@ end
 % ámbitos: así se ve que la variable de una función y la de fuera son el mismo objeto (capítulo 19)
 for i = 1:numel(orden)
     x = valores{strcmp(nombres, orden{i})};
-    if isscalar(x) && isa(x, 'handle') && ~isa(x, 'matlab.graphics.Graphics')
+    if (isscalar(x) || isa(x, 'containers.Map')) && isa(x, 'handle') && ~isa(x, 'matlab.graphics.Graphics')
         est.(orden{i}).hid = registra__(x);
     end
 end
 % dos variables con el mismo objeto handle: la segunda apunta al nombre de la primera (mismo)
 for i = 2:numel(orden)
     x = valores{strcmp(nombres, orden{i})};
-    if ~(isa(x, 'handle') && isscalar(x)), continue, end
+    if ~(isa(x, 'handle') && (isscalar(x) || isa(x, 'containers.Map'))), continue, end
     for j = 1:i - 1
         y = valores{strcmp(nombres, orden{j})};
-        if isa(y, 'handle') && isscalar(y) && strcmp(class(x), class(y)) && igual__(x, y)
+        if isa(y, 'handle') && (isscalar(y) || isa(y, 'containers.Map')) && strcmp(class(x), class(y)) && igual__(x, y)
             est.(orden{i}).mismo = orden{j};
             break
         end

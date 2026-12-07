@@ -54,7 +54,9 @@ elseif isscalar(x) && isa(x, 'matlab.graphics.Graphics') && nivel <= 2
     d.objeto = 1;
     d.handle = 1;
     d.grafico = 1;
-elseif isscalar(x) && isa(x, 'containers.Map')
+elseif isa(x, 'containers.Map')
+    % (size de un Map da el número de claves: se dice 1×1, como un objeto)
+    d.tam = [1 1];
     % un containers.Map (un handle): sus claves como campos y el valor de cada una
     k = keys(x);
     d.campos = cellfun(@(c) char(string(c)), k, 'UniformOutput', false);
