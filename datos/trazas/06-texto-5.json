@@ -1,0 +1,346 @@
+{
+  "codigo": "nota = 7.25;\nfrase = \"Tu nota es \" + nota\nc = ['Tu nota es ' num2str(nota)]\nt = sprintf('Tu nota es %.3f', nota)\nx = str2double(\"3.5\")\ny = str2double(\"3,5\")",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        }
+      },
+      "orden": [
+        "nota"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        },
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "frase"
+      ],
+      "salida": "\nfrase = \n\n    \"Tu nota es 7.25\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        },
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "c": {
+          "c": "char",
+          "tam": [
+            1,
+            15
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "frase",
+        "c"
+      ],
+      "salida": "\nfrase = \n\n    \"Tu nota es 7.25\"\n\n\nc =\n\n    'Tu nota es 7.25'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        },
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "c": {
+          "c": "char",
+          "tam": [
+            1,
+            15
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "t": {
+          "c": "char",
+          "tam": [
+            1,
+            16
+          ],
+          "v": [
+            "Tu nota es 7.250"
+          ],
+          "texto": "Tu nota es 7.250\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "frase",
+        "c",
+        "t"
+      ],
+      "salida": "\nfrase = \n\n    \"Tu nota es 7.25\"\n\n\nc =\n\n    'Tu nota es 7.25'\n\n\nt =\n\n    'Tu nota es 7.250'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        },
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "c": {
+          "c": "char",
+          "tam": [
+            1,
+            15
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "t": {
+          "c": "char",
+          "tam": [
+            1,
+            16
+          ],
+          "v": [
+            "Tu nota es 7.250"
+          ],
+          "texto": "Tu nota es 7.250\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "frase",
+        "c",
+        "t",
+        "x"
+      ],
+      "salida": "\nfrase = \n\n    \"Tu nota es 7.25\"\n\n\nc =\n\n    'Tu nota es 7.25'\n\n\nt =\n\n    'Tu nota es 7.250'\n\n\nx =\n\n    3.5000\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        },
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "c": {
+          "c": "char",
+          "tam": [
+            1,
+            15
+          ],
+          "v": [
+            "Tu nota es 7.25"
+          ],
+          "texto": "Tu nota es 7.25\n"
+        },
+        "t": {
+          "c": "char",
+          "tam": [
+            1,
+            16
+          ],
+          "v": [
+            "Tu nota es 7.250"
+          ],
+          "texto": "Tu nota es 7.250\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3.5"
+          ],
+          "vc": [
+            "3.5000"
+          ],
+          "texto": "    3.5000\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "35"
+          ],
+          "vc": [
+            "35"
+          ],
+          "texto": "    35\n\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "frase",
+        "c",
+        "t",
+        "x",
+        "y"
+      ],
+      "salida": "\nfrase = \n\n    \"Tu nota es 7.25\"\n\n\nc =\n\n    'Tu nota es 7.25'\n\n\nt =\n\n    'Tu nota es 7.250'\n\n\nx =\n\n    3.5000\n\n\ny =\n\n    35\n\n"
+    }
+  ]
+}

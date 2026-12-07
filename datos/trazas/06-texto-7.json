@@ -1,0 +1,341 @@
+{
+  "codigo": "c = 'ab' + 1\ns = \"ab\" + 1\nvacio_c = ''\nvacio_s = \"\"\nm = ['uno'; 'dos']\nr = ['uno'; 'tres']",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        }
+      },
+      "orden": [
+        "c"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        },
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "ab1"
+          ],
+          "texto": "ab1\n"
+        }
+      },
+      "orden": [
+        "c",
+        "s"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n\ns = \n\n    \"ab1\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        },
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "ab1"
+          ],
+          "texto": "ab1\n"
+        },
+        "vacio_c": {
+          "c": "char",
+          "tam": [
+            0,
+            0
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        }
+      },
+      "orden": [
+        "c",
+        "s",
+        "vacio_c"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n\ns = \n\n    \"ab1\"\n\n\nvacio_c =\n\n  0×0 empty char array\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        },
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "ab1"
+          ],
+          "texto": "ab1\n"
+        },
+        "vacio_c": {
+          "c": "char",
+          "tam": [
+            0,
+            0
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        },
+        "vacio_s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        }
+      },
+      "orden": [
+        "c",
+        "s",
+        "vacio_c",
+        "vacio_s"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n\ns = \n\n    \"ab1\"\n\n\nvacio_c =\n\n  0×0 empty char array\n\n\nvacio_s = \n\n    \"\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        },
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "ab1"
+          ],
+          "texto": "ab1\n"
+        },
+        "vacio_c": {
+          "c": "char",
+          "tam": [
+            0,
+            0
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        },
+        "vacio_s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        },
+        "m": {
+          "c": "char",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "uno",
+            "dos"
+          ],
+          "texto": "uno\ndos\n"
+        }
+      },
+      "orden": [
+        "c",
+        "s",
+        "vacio_c",
+        "vacio_s",
+        "m"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n\ns = \n\n    \"ab1\"\n\n\nvacio_c =\n\n  0×0 empty char array\n\n\nvacio_s = \n\n    \"\"\n\n\nm =\n\n  2×3 char array\n\n    'uno'\n    'dos'\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 6,
+      "estado": {
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "98",
+            "99"
+          ],
+          "vc": [
+            "98",
+            "99"
+          ],
+          "texto": "    98    99\n\n"
+        },
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "ab1"
+          ],
+          "texto": "ab1\n"
+        },
+        "vacio_c": {
+          "c": "char",
+          "tam": [
+            0,
+            0
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        },
+        "vacio_s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            ""
+          ],
+          "texto": ""
+        },
+        "m": {
+          "c": "char",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "uno",
+            "dos"
+          ],
+          "texto": "uno\ndos\n"
+        }
+      },
+      "orden": [
+        "c",
+        "s",
+        "vacio_c",
+        "vacio_s",
+        "m"
+      ],
+      "salida": "\nc =\n\n    98    99\n\n\ns = \n\n    \"ab1\"\n\n\nvacio_c =\n\n  0×0 empty char array\n\n\nvacio_s = \n\n    \"\"\n\n\nm =\n\n  2×3 char array\n\n    'uno'\n    'dos'\n\n",
+      "error": "Dimensions of arrays being concatenated are not consistent.",
+      "id": "MATLAB:catenate:dimensionMismatch"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "codigo": "nombre = 'Lucía';\nn = numel(nombre)\ninicial = nombre(1)\nal_reves = nombre(end:-1:1)\ncodigos = double(nombre)\nnombre(1) = 'l'",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        }
+      },
+      "orden": [
+        "nombre"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "n"
+      ],
+      "salida": "\nn =\n\n     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "inicial": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "L"
+          ],
+          "texto": "L\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "n",
+        "inicial"
+      ],
+      "salida": "\nn =\n\n     5\n\n\ninicial =\n\n    'L'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "inicial": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "L"
+          ],
+          "texto": "L\n"
+        },
+        "al_reves": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "aícuL"
+          ],
+          "texto": "aícuL\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "n",
+        "inicial",
+        "al_reves"
+      ],
+      "salida": "\nn =\n\n     5\n\n\ninicial =\n\n    'L'\n\n\nal_reves =\n\n    'aícuL'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "Lucía"
+          ],
+          "texto": "Lucía\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "inicial": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "L"
+          ],
+          "texto": "L\n"
+        },
+        "al_reves": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "aícuL"
+          ],
+          "texto": "aícuL\n"
+        },
+        "codigos": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "76",
+            "117",
+            "99",
+            "237",
+            "97"
+          ],
+          "vc": [
+            "76",
+            "117",
+            "99",
+            "237",
+            "97"
+          ],
+          "texto": "    76   117    99   237    97\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "n",
+        "inicial",
+        "al_reves",
+        "codigos"
+      ],
+      "salida": "\nn =\n\n     5\n\n\ninicial =\n\n    'L'\n\n\nal_reves =\n\n    'aícuL'\n\n\ncodigos =\n\n    76   117    99   237    97\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "lucía"
+          ],
+          "texto": "lucía\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "inicial": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "L"
+          ],
+          "texto": "L\n"
+        },
+        "al_reves": {
+          "c": "char",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "aícuL"
+          ],
+          "texto": "aícuL\n"
+        },
+        "codigos": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "76",
+            "117",
+            "99",
+            "237",
+            "97"
+          ],
+          "vc": [
+            "76",
+            "117",
+            "99",
+            "237",
+            "97"
+          ],
+          "texto": "    76   117    99   237    97\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "n",
+        "inicial",
+        "al_reves",
+        "codigos"
+      ],
+      "salida": "\nn =\n\n     5\n\n\ninicial =\n\n    'L'\n\n\nal_reves =\n\n    'aícuL'\n\n\ncodigos =\n\n    76   117    99   237    97\n\n\nnombre =\n\n    'lucía'\n\n"
+    }
+  ]
+}

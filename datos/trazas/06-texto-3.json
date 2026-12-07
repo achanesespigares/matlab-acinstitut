@@ -1,0 +1,337 @@
+{
+  "codigo": "s = \"sol\";\nt = \"luna\";\njuntos = s + \" y \" + t\nn = strlength(juntos)\nnumel(juntos)\niguales = s == t",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        }
+      },
+      "orden": [
+        "s"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "t": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        }
+      },
+      "orden": [
+        "s",
+        "t"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "t": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        }
+      },
+      "orden": [
+        "s",
+        "t",
+        "juntos"
+      ],
+      "salida": "\njuntos = \n\n    \"sol y luna\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "t": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "s",
+        "t",
+        "juntos",
+        "n"
+      ],
+      "salida": "\njuntos = \n\n    \"sol y luna\"\n\n\nn =\n\n    10\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "t": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "s",
+        "t",
+        "juntos",
+        "n",
+        "ans"
+      ],
+      "salida": "\njuntos = \n\n    \"sol y luna\"\n\n\nn =\n\n    10\n\n\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "s": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "t": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "iguales": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "s",
+        "t",
+        "juntos",
+        "n",
+        "ans",
+        "iguales"
+      ],
+      "salida": "\njuntos = \n\n    \"sol y luna\"\n\n\nn =\n\n    10\n\n\nans =\n\n     1\n\n\niguales =\n\n  logical\n\n   0\n\n"
+    }
+  ]
+}

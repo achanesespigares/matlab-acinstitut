@@ -1,0 +1,376 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+     5
+
+
+ans =
+
+     1     5
+
+
+ans =
+
+    'char'
+
+
+ans =
+
+     1     1
+
+
+ans =
+
+    'aícuL'
+
+
+ans =
+
+    76   117    99   237    97
+
+
+nombre =
+
+    'lucía'
+
+
+ans =
+
+     1     1
+
+
+ans =
+
+     1     3
+
+
+ans =
+
+     1     1
+
+
+juntos =
+
+    'sol y luna'
+
+
+ans =
+
+     1    10
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+    'logical'
+
+
+ans =
+
+  1×3 logical array
+
+   1   0   1
+
+MATLAB:sizeDimensionsMustMatch
+Arrays have incompatible sizes for this operation.
+Arrays have incompatible sizes for this operation.
+
+j = 
+
+    "sol y luna"
+
+
+ans =
+
+    10
+
+
+ans =
+
+     1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+     3
+
+
+ans =
+
+     3
+
+
+ans =
+
+     1     3
+
+
+ans = 
+
+    "martes"
+
+
+ans =
+
+     5     6     9
+
+
+ans = 
+
+  1×2 string array
+
+    "lunes"    "martes"
+
+
+ans = 
+
+  1×3 string array
+
+    "LUNES"    "MARTES"    "MIÉRCOLES"
+
+
+ans = 
+
+    "Tu nota es 7.25"
+
+
+ans =
+
+    'Tu nota es 7.25'
+
+
+ans =
+
+    'Tu nota es 7.250'
+
+
+ans =
+
+    '7.2'
+
+
+ans =
+
+    3.5000
+
+
+ans =
+
+    35
+
+
+ans =
+
+        1000
+
+
+ans =
+
+   NaN
+
+
+p = 
+
+  4×1 string array
+
+    "el"
+    "gato"
+    "come"
+    "pescado"
+
+
+ans =
+
+     4     1
+
+
+ans =
+
+    'string'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans = 
+
+    "el perro come pescado"
+
+
+ans = 
+
+    "pescado come gato el"
+
+
+ans =
+
+    'cell'
+
+
+ans =
+
+    98    99
+
+
+ans =
+
+    'double'
+
+
+ans = 
+
+    "ab1"
+
+
+ans =
+
+     0     0
+
+
+ans =
+
+     1     1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+     0
+
+
+m =
+
+  2×3 char array
+
+    'uno'
+    'dos'
+
+
+ans =
+
+     2     3
+
+MATLAB:catenate:dimensionMismatch
+Dimensions of arrays being concatenated are not consistent.
+
+ans =
+
+    'AL'
+
+
+x1 =
+
+    'abcd'
+
+
+ans =
+
+     1     4
+
+
+x2 = 
+
+  1×2 string array
+
+    "ab"    "cd"
+
+
+ans =
+
+     1     2
+
+
+ans =
+
+    'string'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+     5
+
+
+ans =
+
+    'El 25 % de 80 es 20'
+
+
+nl =
+
+    10
+
+
+il =
+
+     3
+
+
+ans = 
+
+    "murciélago"
+
+
+ans =
+
+    54
+
+
+ans = 
+
+    "51"
+
+
+ans =
+
+     6
+
+
+ans =
+
+    53
+

@@ -1,0 +1,355 @@
+{
+  "codigo": "frase = \"el gato come pescado\";\npalabras = split(frase)\nn = numel(palabras)\ntiene = contains(frase, \"gato\")\nnueva = replace(frase, \"gato\", \"perro\")\notra = join(flip(palabras), \" \")",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        }
+      },
+      "orden": [
+        "frase"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        },
+        "palabras": {
+          "c": "string",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "el",
+            "gato",
+            "come",
+            "pescado"
+          ],
+          "texto": "    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+        }
+      },
+      "orden": [
+        "frase",
+        "palabras"
+      ],
+      "salida": "\npalabras = \n\n  4×1 string array\n\n    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        },
+        "palabras": {
+          "c": "string",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "el",
+            "gato",
+            "come",
+            "pescado"
+          ],
+          "texto": "    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        }
+      },
+      "orden": [
+        "frase",
+        "palabras",
+        "n"
+      ],
+      "salida": "\npalabras = \n\n  4×1 string array\n\n    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n\nn =\n\n     4\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        },
+        "palabras": {
+          "c": "string",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "el",
+            "gato",
+            "come",
+            "pescado"
+          ],
+          "texto": "    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        },
+        "tiene": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        }
+      },
+      "orden": [
+        "frase",
+        "palabras",
+        "n",
+        "tiene"
+      ],
+      "salida": "\npalabras = \n\n  4×1 string array\n\n    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n\nn =\n\n     4\n\n\ntiene =\n\n  logical\n\n   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        },
+        "palabras": {
+          "c": "string",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "el",
+            "gato",
+            "come",
+            "pescado"
+          ],
+          "texto": "    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        },
+        "tiene": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        },
+        "nueva": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el perro come pescado"
+          ],
+          "texto": "el perro come pescado\n"
+        }
+      },
+      "orden": [
+        "frase",
+        "palabras",
+        "n",
+        "tiene",
+        "nueva"
+      ],
+      "salida": "\npalabras = \n\n  4×1 string array\n\n    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n\nn =\n\n     4\n\n\ntiene =\n\n  logical\n\n   1\n\n\nnueva = \n\n    \"el perro come pescado\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "frase": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el gato come pescado"
+          ],
+          "texto": "el gato come pescado\n"
+        },
+        "palabras": {
+          "c": "string",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "el",
+            "gato",
+            "come",
+            "pescado"
+          ],
+          "texto": "    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        },
+        "tiene": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        },
+        "nueva": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "el perro come pescado"
+          ],
+          "texto": "el perro come pescado\n"
+        },
+        "otra": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "pescado come gato el"
+          ],
+          "texto": "pescado come gato el\n"
+        }
+      },
+      "orden": [
+        "frase",
+        "palabras",
+        "n",
+        "tiene",
+        "nueva",
+        "otra"
+      ],
+      "salida": "\npalabras = \n\n  4×1 string array\n\n    \"el\"\n    \"gato\"\n    \"come\"\n    \"pescado\"\n\n\nn =\n\n     4\n\n\ntiene =\n\n  logical\n\n   1\n\n\nnueva = \n\n    \"el perro come pescado\"\n\n\notra = \n\n    \"pescado come gato el\"\n\n"
+    }
+  ]
+}

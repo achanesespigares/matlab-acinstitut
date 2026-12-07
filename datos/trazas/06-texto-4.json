@@ -1,0 +1,273 @@
+{
+  "codigo": "dias = [\"lunes\" \"martes\" \"miércoles\"];\nsegundo = dias(2)\nlargos = strlength(dias)\ncortos = dias(strlength(dias) <= 6)\ngrandes = upper(dias)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "dias": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "lunes",
+            "martes",
+            "miércoles"
+          ],
+          "texto": "    \"lunes\"    \"martes\"    \"miércoles\"\n\n"
+        }
+      },
+      "orden": [
+        "dias"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "dias": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "lunes",
+            "martes",
+            "miércoles"
+          ],
+          "texto": "    \"lunes\"    \"martes\"    \"miércoles\"\n\n"
+        },
+        "segundo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "martes"
+          ],
+          "texto": "martes\n"
+        }
+      },
+      "orden": [
+        "dias",
+        "segundo"
+      ],
+      "salida": "\nsegundo = \n\n    \"martes\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "dias": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "lunes",
+            "martes",
+            "miércoles"
+          ],
+          "texto": "    \"lunes\"    \"martes\"    \"miércoles\"\n\n"
+        },
+        "segundo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "martes"
+          ],
+          "texto": "martes\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "5",
+            "6",
+            "9"
+          ],
+          "vc": [
+            "5",
+            "6",
+            "9"
+          ],
+          "texto": "     5     6     9\n\n"
+        }
+      },
+      "orden": [
+        "dias",
+        "segundo",
+        "largos"
+      ],
+      "salida": "\nsegundo = \n\n    \"martes\"\n\n\nlargos =\n\n     5     6     9\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "dias": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "lunes",
+            "martes",
+            "miércoles"
+          ],
+          "texto": "    \"lunes\"    \"martes\"    \"miércoles\"\n\n"
+        },
+        "segundo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "martes"
+          ],
+          "texto": "martes\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "5",
+            "6",
+            "9"
+          ],
+          "vc": [
+            "5",
+            "6",
+            "9"
+          ],
+          "texto": "     5     6     9\n\n"
+        },
+        "cortos": {
+          "c": "string",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "lunes",
+            "martes"
+          ],
+          "texto": "    \"lunes\"    \"martes\"\n\n"
+        }
+      },
+      "orden": [
+        "dias",
+        "segundo",
+        "largos",
+        "cortos"
+      ],
+      "salida": "\nsegundo = \n\n    \"martes\"\n\n\nlargos =\n\n     5     6     9\n\n\ncortos = \n\n  1×2 string array\n\n    \"lunes\"    \"martes\"\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "dias": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "lunes",
+            "martes",
+            "miércoles"
+          ],
+          "texto": "    \"lunes\"    \"martes\"    \"miércoles\"\n\n"
+        },
+        "segundo": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "martes"
+          ],
+          "texto": "martes\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "5",
+            "6",
+            "9"
+          ],
+          "vc": [
+            "5",
+            "6",
+            "9"
+          ],
+          "texto": "     5     6     9\n\n"
+        },
+        "cortos": {
+          "c": "string",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "lunes",
+            "martes"
+          ],
+          "texto": "    \"lunes\"    \"martes\"\n\n"
+        },
+        "grandes": {
+          "c": "string",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "LUNES",
+            "MARTES",
+            "MIÉRCOLES"
+          ],
+          "texto": "    \"LUNES\"    \"MARTES\"    \"MIÉRCOLES\"\n\n"
+        }
+      },
+      "orden": [
+        "dias",
+        "segundo",
+        "largos",
+        "cortos",
+        "grandes"
+      ],
+      "salida": "\nsegundo = \n\n    \"martes\"\n\n\nlargos =\n\n     5     6     9\n\n\ncortos = \n\n  1×2 string array\n\n    \"lunes\"    \"martes\"\n\n\ngrandes = \n\n  1×3 string array\n\n    \"LUNES\"    \"MARTES\"    \"MIÉRCOLES\"\n\n"
+    }
+  ]
+}

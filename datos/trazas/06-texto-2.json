@@ -1,0 +1,332 @@
+{
+  "codigo": "a = 'sol';\nb = 'luna';\njuntos = [a ' y ' b]\niguales = strcmp(a, b)\nletra = a == 'sal'\na == b",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "b": {
+          "c": "char",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "b": {
+          "c": "char",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "char",
+          "tam": [
+            1,
+            10
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b",
+        "juntos"
+      ],
+      "salida": "\njuntos =\n\n    'sol y luna'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "b": {
+          "c": "char",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "char",
+          "tam": [
+            1,
+            10
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "iguales": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b",
+        "juntos",
+        "iguales"
+      ],
+      "salida": "\njuntos =\n\n    'sol y luna'\n\n\niguales =\n\n  logical\n\n   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "b": {
+          "c": "char",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "char",
+          "tam": [
+            1,
+            10
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "iguales": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        },
+        "letra": {
+          "c": "logical",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vc": [
+            "1",
+            "0",
+            "1"
+          ],
+          "texto": "   1   0   1\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b",
+        "juntos",
+        "iguales",
+        "letra"
+      ],
+      "salida": "\njuntos =\n\n    'sol y luna'\n\n\niguales =\n\n  logical\n\n   0\n\n\nletra =\n\n  1×3 logical array\n\n   1   0   1\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 6,
+      "estado": {
+        "a": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "sol"
+          ],
+          "texto": "sol\n"
+        },
+        "b": {
+          "c": "char",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "luna"
+          ],
+          "texto": "luna\n"
+        },
+        "juntos": {
+          "c": "char",
+          "tam": [
+            1,
+            10
+          ],
+          "v": [
+            "sol y luna"
+          ],
+          "texto": "sol y luna\n"
+        },
+        "iguales": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        },
+        "letra": {
+          "c": "logical",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vc": [
+            "1",
+            "0",
+            "1"
+          ],
+          "texto": "   1   0   1\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b",
+        "juntos",
+        "iguales",
+        "letra"
+      ],
+      "salida": "\njuntos =\n\n    'sol y luna'\n\n\niguales =\n\n  logical\n\n   0\n\n\nletra =\n\n  1×3 logical array\n\n   1   0   1\n\n",
+      "error": "Arrays have incompatible sizes for this operation.",
+      "id": "MATLAB:sizeDimensionsMustMatch"
+    }
+  ]
+}

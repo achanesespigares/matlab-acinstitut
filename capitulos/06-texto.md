@@ -153,7 +153,7 @@ otra = join(flip(palabras), " ")
 
 `split` corta la frase por los espacios y da **cuatro** palabras, en un vector **columna**, de 4×1. `contains` pregunta si aparece un trozo de texto y da 1, `replace` cambia `"gato"` por `"perro"`, y `join` pega otra vez las piezas con el separador que se le dé. Con `flip`, las palabras dadas la vuelta forman `"pescado come gato el"`.
 
-Estas funciones también aceptan un `char`, pero devuelven `string` cuando el resultado son varios textos: un `char` no puede guardar cuatro palabras de largos distintos.
+Estas funciones también aceptan un `char`, pero entonces el resultado cambia de forma. `split('el gato come pescado')`, con comillas simples, no puede devolver un vector de `char`, porque un `char` no guarda cuatro palabras de largos distintos: devuelve las piezas en una **celda**, la clase del capítulo *Celdas y estructuras*. Es otra razón para trabajar con `string`.
 
 ::::{div}
 :class: afondo
