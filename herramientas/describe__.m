@@ -12,7 +12,13 @@ if isnumeric(x) || islogical(x)
         d.vc{i} = corto(x(i));
     end
 elseif ischar(x)
-    d.v = cellstr(x)';
+    % cada fila tal cual (cellstr quitaría los espacios del final)
+    if size(x, 1) == 0
+        d.v = {''};
+    else
+        d.v = cell(1, size(x, 1));
+        for i = 1:size(x, 1), d.v{i} = x(i, :); end
+    end
 elseif isstring(x)
     d.v = cell(1, n);
     for i = 1:n

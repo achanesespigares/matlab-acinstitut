@@ -236,6 +236,9 @@ const ESTILOS_M = `
 .tz .exacto{ display:block; margin-top:5px; font:500 12px/1.3 var(--texto); color:var(--banda); }
 .tz .exacto code{ font:600 12px/1 var(--mono); color:var(--tinta); }
 .tz .tz-consola{ line-height:1.3; }
+.tz .fila-cas.letras .cas .v{ min-width:30px; padding:0 4px; justify-content:center; }   /* un char: una casilla por carácter */
+.tz .cas .v .esp{ color:var(--filete); }                                                /* un espacio, como ␣ */
+.tz table.mat.letras td{ min-width:24px; text-align:center; }
 .tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
 `;
@@ -541,11 +544,11 @@ function dibujaTraza(el, C, D) {
   }
   // un vector corto, escrito como en MATLAB: [6.5 5 9.5]
   const lista = v => numel(v) <= 12 && v.tam.length === 2 && (v.tam[0] === 1 || v.tam[1] === 1) && v.v
-    ? "[" + v.v.map((x, i) => x.length <= 7 ? x : (v.vc || [])[i] || x).join(v.tam[0] === 1 ? " " : "; ") + "]" : null;
+    ? "[" + v.v.map((x, i) => v.c === "string" ? (x === "<missing>" ? x : '"' + x + '"') : x.length <= 7 ? x : (v.vc || [])[i] || x).join(v.tam[0] === 1 ? " " : "; ") + "]" : null;
   const dice = v => esEscalar(v) || (v.c === "char" && v.tam[0] === 1) ? corto(v) : lista(v) || tamTxt(v);
   function celdas(v, a) {
     // en un vector, cada casilla con su número tal cual (6.5, 8) si es corto; si no, como lo enseña MATLAB (0.3000)
-    const vals = (v.vc || v.v || []).map((x, i) => v.vc && v.v[i] && v.v[i].length <= 7 && v.c !== "logical" ? v.v[i] : x);
+    const vals = (v.vc || v.v || []).map((x, i) => v.c === "string" ? (x === "<missing>" ? x : '"' + x + '"') : v.vc && v.v[i] && v.v[i].length <= 7 && v.c !== "logical" ? v.v[i] : x);
     const cambia = i => a && a.tam && igual(a.tam, v.tam) && (a.v || [])[i] !== (v.v || [])[i];
     if (v.tam.length === 2 && v.tam[0] === 1) {          // un vector fila: casillas numeradas desde 1
       return '<div class="fila-cas' + (v.c === "logical" ? " bool" : "") + '">' + vals.map((x, i) =>
@@ -565,8 +568,23 @@ function dibujaTraza(el, C, D) {
     return '<div class="otro">' + esc(v.texto) + "</div>";
   }
 
+  // Un char es una fila de caracteres: una casilla por carácter, con su número debajo; varias filas, una rejilla
+  function letras(v, a) {
+    const [nf, nc] = v.tam, filas = v.v || [];
+    if (nf === 0 || nc === 0) return '<div class="otro">' + (nf === 0 && nc === 0 ? "'' — vacío, 0×0" : "'' — vacío, " + tamTxt(v)) + "</div>";
+    if (nc > 40) return '<span class="escalar">' + esc(corto(v)) + "</span>";
+    const letra = ch => ch === " " ? '<span class="esp">␣</span>' : esc(ch);
+    const antes = a && a.c === "char" && igual(a.tam, v.tam) ? a.v || [] : null;
+    const cambia = (i, j) => antes && (antes[i] || "")[j] !== (filas[i] || "")[j];
+    if (nf === 1) return '<div class="fila-cas letras">' + [...filas[0]].map((ch, j) =>
+      '<span class="cas' + (cambia(0, j) ? " cambia" : "") + '"><span class="v">' + letra(ch) + '</span><span class="idx">(' + (j + 1) + ")</span></span>").join("") + "</div>";
+    let h = '<div class="rejilla"><table class="mat letras"><thead><tr><th></th>' + Array.from({ length: nc }, (_, j) => "<th>(:, " + (j + 1) + ")</th>").join("") + "</tr></thead><tbody>";
+    filas.forEach((f, i) => { h += "<tr><th>(" + (i + 1) + ", :)</th>" + [...f].map((ch, j) => '<td class="' + (cambia(i, j) ? "cambia" : "") + '">' + letra(ch) + "</td>").join("") + "</tr>"; });
+    return h + "</tbody></table></div>";
+  }
+
   function valor(v, a) {
-    if (v.c === "char" && v.tam[0] <= 1) return '<span class="escalar">' + esc(corto(v)) + "</span>";
+    if (v.c === "char") return letras(v, a);
     if (v.c === "string" && esEscalar(v)) return '<span class="escalar">' + esc(corto(v)) + "</span>";
     if ((v.vc || v.c === "string") && esEscalar(v))
       return '<span class="escalar" title="' + esc(v.v[0]) + '">' + esc(corto(v)) + "</span>" + (masCifras(v) ? '<span class="exacto">guardado: ' + code(v.v[0]) + "</span>" : "");
