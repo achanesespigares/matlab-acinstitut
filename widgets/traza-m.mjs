@@ -366,7 +366,7 @@ function dibujaTraza(el, C, D) {
   const P = D.pasos, L = D.codigo.split("\n"), cols = C.columnas || [];
   // la ventana de comandos marca algunos nombres en negrita (<strong>, en un dictionary): se quitan
   const limpia = x => { if (x && typeof x === "object") { if (typeof x.texto === "string") x.texto = x.texto.replace(/<\/?strong>/g, ""); Object.values(x).forEach(limpia); } };
-  P.forEach(p => { if (p.salida) p.salida = p.salida.replace(/<\/?strong>/g, ""); limpia(p.estado); limpia(p.marcos); limpia(p.valor); });
+  P.forEach(p => { if (p.salida) p.salida = p.salida.replace(/<\/?strong>/g, ""); if (p.error) p.error = p.error.replace(/<a [^>]*>|<\/a>/g, ""); limpia(p.estado); limpia(p.marcos); limpia(p.valor); });
   const ocultas = new Set(C.ocultar || []);
   let k = 0, timer = null;
 
@@ -485,7 +485,9 @@ function dibujaTraza(el, C, D) {
       const m = marcoDe(p);
       return "MATLAB se detiene en la línea " + p.linea + (m ? ", dentro de la función " + code(m.nombre) + " (llamada desde la línea " + m.desde + ")," : "") + " con un <b>error</b>: " + esc(p.error) +
         (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.") +
-        (/^MATLAB:validat/.test(p.id || "") ? " Es el bloque " + code("arguments") + " de la función: ha comprobado los argumentos antes de dejarla empezar." : "");
+        (/^MATLAB:validat/.test(p.id || "") && /^Error setting property/.test(p.error) ? " Es la regla de la propiedad, la del bloque " + code("properties") + " de la clase: MATLAB la comprueba en el momento de asignar, y no deja cambiar el valor."
+          : /^MATLAB:validat/.test(p.id || "") ? " Es el bloque " + code("arguments") + " de la función: ha comprobado los argumentos antes de dejarla empezar."
+          : p.id && !/^(MATLAB|Octave):/.test(p.id) ? " El error no es de MATLAB: lo lanza el propio programa, con " + code("error") + ", y su identificador es " + code(p.id) + "." : "");
     }
     if (p.tipo === "llamada") {
       const m = marcoDe(p), args = (m.orden || []).filter(n => m.vars[n]);
@@ -607,6 +609,10 @@ function dibujaTraza(el, C, D) {
         const m = lt.split("=")[1].replace(";", "").trim();
         txt = v.handle && v.mismo === m ? "Se crea " + code(n) + ", pero <b>no es una copia</b>: con un objeto " + code("handle") + ", " + code(n + " = " + m) + " le da otro nombre al mismo objeto. Lo que se le haga desde " + code(m) + " se verá desde " + code(n) + ", y al revés."
           : "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
+      }
+      else if (!b && v.objeto && /=\s*[A-Za-z]\w*\s*[-+*]\s*[A-Za-z]\w*\s*;?$/.test(lt)) {
+        const op = lt.match(/=\s*([A-Za-z]\w*)\s*([-+*])\s*([A-Za-z]\w*)/), nom = { "+": "plus", "-": "minus", "*": "mtimes" }[op[2]];
+        txt = code(op[1] + " " + op[2] + " " + op[3]) + " llama al método " + code(nom) + " de la clase " + code(v.c) + ", que dice cómo se hace esa operación con sus objetos. El resultado se guarda en " + code(n) + ": " + quees(v) + ".";
       }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
