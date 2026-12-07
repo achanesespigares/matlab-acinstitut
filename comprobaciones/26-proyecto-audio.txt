@@ -1,0 +1,334 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+       16000           1
+
+
+fs =
+
+        8000
+
+
+ans =
+
+     2
+
+
+ans =
+
+    0.7904
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+    16
+
+
+ans =
+
+     1
+
+
+ans = 
+
+    "Audio"
+
+
+ans =
+
+        8001
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+        4000
+
+
+fuertes =
+
+    50   150   262   330   392   523
+
+
+ans =
+
+    0.2004
+
+
+ans =
+
+    0.0996
+
+
+ans =
+
+    0.0715
+
+
+w0 =
+
+    0.0393
+
+
+b =
+
+    1.0000   -1.9985    1.0000
+
+
+a =
+
+    1.0000   -1.9785    0.9801
+
+
+ans =
+
+   1.4096e-13
+
+
+ans =
+
+    1.0074
+
+
+ans =
+
+    0.6158
+
+
+ans =
+
+    0.6178
+
+
+ans =
+
+    0.9480
+
+
+ans =
+
+   0.9992 + 0.0393i
+   0.9992 - 0.0393i
+
+
+ans =
+
+    0.9900
+    0.9900
+
+
+ans =
+
+    'MATLAB:validators:mustBeInRange'
+
+
+ans =
+
+    'Invalid argument at position 3. Value must be greater than or equal to 0, and less than 1.'
+
+
+snr0 =
+
+    2.6376
+
+
+snr1 =
+
+   10.7784
+
+
+snr2 =
+
+   14.0907
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+    0.0012
+
+
+ans =
+
+   6.0998e-04
+
+
+ans =
+
+    0.1581
+
+
+ans =
+
+    0.0505
+
+
+ans =
+
+    0.0444
+
+
+ans =
+
+    1.1370
+
+
+ans =
+
+    6.7785
+
+
+b60 =
+
+    1.0000   -1.9978    1.0000
+
+
+a60 =
+
+    1.0000   -1.9778    0.9801
+
+
+ans =
+
+      132300
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+     2
+
+r = 0.950: ancho 118.0 Hz, ganancia a 40 Hz 0.129
+   zumbido que queda: primeros 0,1 s 0.0100, último 0,1 s 0.000000
+r = 0.990: ancho 25.5 Hz, ganancia a 40 Hz 0.616
+   zumbido que queda: primeros 0,1 s 0.0345, último 0,1 s 0.000000
+r = 0.999: ancho 2.5 Hz, ganancia a 40 Hz 0.993
+   zumbido que queda: primeros 0,1 s 0.0999, último 0,1 s 0.000000
+
+ans =
+
+   25.4648
+
+
+ans =
+
+  127.3240
+
+Setting up ProjectFixture
+Done setting up ProjectFixture: Project 'Audio' is already loaded. Setup is not required.
+__________
+
+Running AudioTest
+....
+Done AudioTest
+__________
+
+Tearing down ProjectFixture
+Done tearing down ProjectFixture: Teardown is not required.
+__________
+
+
+ans =
+
+     4
+
+
+ans =
+
+     4
+
+
+ans = 
+
+  4×1 string array
+
+    "AudioTest/laRanuraQuitaSuFrecuencia"
+    "AudioTest/laRanuraDejaLasNotas"
+    "AudioTest/elPasaBajosNoCambiaElTamanio"
+    "AudioTest/limpiarMejoraLaGrabacion"
+
+# Filtrar una señal de audio
+
+Una melodía de cuatro notas, grabada con el zumbido de la red eléctrica y siseo. Le quitamos las dos cosas y medimos cuánto mejora.
+
+```matlab
+[x, fs] = audioread("datos/grabacion.wav");
+melodia = audioread("datos/melodia.wav");
+```
+
+# El espectro
+```matlab
+[f, A] = espectro(x, fs);
+plot(f, A)
+xlim([0 1000])
+xlabel("frecuencia (Hz)")
+```
+
+![figure_0.png](informe_media/figure_0.png)
+
+# Limpiar
+```matlab
+y = limpiaAudio(x, fs);
+antes = snrDb(melodia, x)
+```
+
+```matlabTextOutput
+antes = 2.6376
+```
+
+```matlab
+despues = snrDb(melodia, y)
+```
+
+```matlabTextOutput
+despues = 14.0907
+```
+
+```matlab
+audiowrite("datos/filtrada.wav", y, fs)
+```
+
+# Escuchar
+
+Para oírlo: `sound(x, fs)` y, después, `sound(y, fs)`.
+
+ans =
+
+  logical
+
+   1
+

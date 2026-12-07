@@ -73,7 +73,7 @@ xlabel("tiempo (s)")
 {"archivo":"datos/trazas/26-proyecto-audio-1.json","carpeta":"datos/proyectos/audio","config":{"etiqueta":"audioread","idea":"Un sonido grabado es una lista de números: la presión del aire, medida muchas veces por segundo. audioread los da entre −1 y 1, con la frecuencia de muestreo, fs.","titulo":"Un sonido es un vector"}}
 ```
 
-Un sonido es una onda de presión en el aire. El micrófono la mide muchas veces por segundo, y cada medida es una **muestra**. `audioread` lee el archivo y devuelve dos cosas: el vector de muestras, `x`, con valores entre −1 y 1, y la **frecuencia de muestreo**, `fs`: ⟦fs⟧ muestras por segundo. Con ⟦n⟧ muestras, la grabación dura ⟦duracion⟧ segundos.
+Un sonido es una onda de presión en el aire. El micrófono la mide muchas veces por segundo, y cada medida es una **muestra**. `audioread` lee el archivo y devuelve dos cosas: el vector de muestras, `x`, con valores entre −1 y 1, y la **frecuencia de muestreo**, `fs`: 8000 muestras por segundo. Con 16 000 muestras, la grabación dura 2 segundos. El valor más grande, `pico`, es 0.7904: no llega a 1, así que nada se ha recortado al guardar.
 
 Vista de lejos, la gráfica es una mancha. Se distinguen los cuatro tramos de las notas, cada uno de medio segundo, que crecen y se apagan; pero el zumbido y el siseo lo llenan todo. A simple vista, en el tiempo, no hay forma de separarlos.
 
@@ -109,7 +109,11 @@ xlabel("frecuencia (Hz)")
 {"archivo":"datos/trazas/26-proyecto-audio-2.json","carpeta":"datos/proyectos/audio","config":{"etiqueta":"fft · islocalmax","idea":"En el espectro, cada onda de la grabación es un pico: el zumbido en 50 y 150 Hz, las cuatro notas más arriba. El siseo no hace picos: es un suelo bajo repartido por todas las frecuencias.","titulo":"La grabación, frecuencia a frecuencia"}}
 ```
 
-⟦texto del espectro⟧
+`f` va de 0 a 4000 Hz, de medio en medio hercio: 8001 frecuencias. Más allá de 4000, la mitad de `fs`, no se puede ver nada: con 8000 muestras por segundo, una onda más rápida no se distingue de otra más lenta.
+
+El espectro tiene seis picos, `fuertes`: 50 y 150 Hz, el zumbido, y 262, 330, 392 y 523 Hz, las cuatro notas. En 50 Hz la amplitud es 0.2004, y en 150, 0.0996: el 0,2 y el 0,1 con que se fabricó el zumbido. La primera nota da solo 0.0715, aunque se grabó con 0,45: suena medio segundo de los dos, y crece y se apaga.
+
+El siseo no hace picos: es un suelo bajo, repartido por todas las frecuencias. `islocalmax` marca los máximos locales, y `A > 0.03` se queda con los que destacan sobre ese suelo.
 
 ### 3 · Una ranura en 50 Hz
 
@@ -134,11 +138,11 @@ g262 = abs(polyval(b, z262) / polyval(a, z262))
 {"archivo":"datos/trazas/26-proyecto-audio-3.json","config":{"etiqueta":"filtro de ranura","idea":"b está hecho para que la onda de 50 Hz se anule; a, casi igual, para devolver todo lo demás. Lo que deja pasar el filtro de una frecuencia es el cociente de los dos polinomios en un punto del círculo de radio 1.","titulo":"Lo que deja pasar el filtro"}}
 ```
 
-`w0` es la frecuencia de 50 Hz contada en radianes por muestra: cada muestra, la onda del zumbido avanza ⟦w0⟧ radianes. Con él se construyen los dos vectores.
+`w0` es la frecuencia de 50 Hz contada en radianes por muestra: cada muestra, la onda del zumbido avanza 0.0393 radianes. Con él se construyen los dos vectores.
 
 `b` está pensado para **anular** esa onda. Si a la muestra de ahora se le suma la de hace dos y se le resta 2 cos(w0) veces la de en medio, con una onda de 50 Hz da exactamente 0: es la identidad sen(θ + w0) + sen(θ − w0) = 2 cos(w0) sen θ. Pero esa misma cuenta también estropea las demás frecuencias. `a` lo arregla: es casi el mismo vector, con un 0.99 que lo separa un poco. Lejos de 50 Hz, `b` y `a` se parecen tanto que se compensan, y la señal pasa casi intacta.
 
-Cuánto deja pasar el filtro de una frecuencia se calcula con `polyval`, en un número complejo de módulo 1, `exp(1i*w)`. Para 50 Hz, `g50` es ⟦g50⟧: nada, salvo el redondeo del capítulo 21. Para la primera nota, `g262` es ⟦g262⟧: pasa entera. En el proyecto, estas cuentas son la función `ranura(f0, fs, r)`, y el 0.99 es su tercer argumento, `r`.
+Cuánto deja pasar el filtro de una frecuencia se calcula con `polyval`, en un número complejo de módulo 1, `exp(1i*w)`. Para 50 Hz, `g50` es 1.4096e-13: prácticamente nada. No da 0 exacto por el redondeo del capítulo 21. Para la primera nota, `g262` es 1.0074: pasa entera, e incluso un 0,7 % más fuerte. En el proyecto, estas cuentas son la función `ranura(f0, fs, r)`, y el 0.99 es su tercer argumento, `r`.
 
 ### 4 · Limpiar y medir
 
@@ -167,7 +171,9 @@ snr2 = snrDb(melodia, y)
 {"archivo":"datos/trazas/26-proyecto-audio-4.json","carpeta":"datos/proyectos/audio","config":{"etiqueta":"filter · ifft · dB","idea":"Primero, dos ranuras quitan el zumbido; después, el pasa bajos quita el siseo que hay por encima de las notas. snrDb mide cada paso: cuántos decibelios pesa la melodía sobre lo que sobra.","titulo":"De la grabación a la melodía"}}
 ```
 
-⟦texto de limpiar⟧
+Sin limpiar, la relación es 2.6376 dB: la melodía pesa solo 1,8 veces más que el ruido. Las dos ranuras la suben a 10.7784 dB, y el pasa bajos, a 14.0907.
+
+Quitar el zumbido es lo que más gana, 8 dB, porque era el ruido más fuerte: su valor eficaz, 0,158, es el triple que el del siseo, 0,051. En el espectro, después de las ranuras, el pico de 50 Hz baja de 0,2004 a 0,0012, y el de 150, de 0,0996 a 0,0006. El pasa bajos gana 3,3 dB más: se lleva el siseo de encima de 600 Hz, que era la mayor parte. Pero el que cae entre las notas, por debajo de 600 Hz, sigue ahí.
 
 ### 5 · Comprobarlo y contarlo
 
@@ -192,9 +198,11 @@ classdef AudioTest < matlab.unittest.TestCase
 end
 ```
 
-⟦runtests⟧
+Con el proyecto abierto, `runtests("pruebas")` ejecuta las cuatro, y pasan las cuatro.
 
-El informe es `informe.m`, un Live Script en texto plano (capítulo 24): lee la grabación, dibuja el espectro, limpia, mide y guarda el resultado en `datos/filtrada.wav`. Para escucharlo, `sound(x, fs)` y, después, `sound(y, fs)`. ⟦export del informe⟧
+Un detalle que costó un intento. Al principio, la última prueba leía `"datos/grabacion.wav"`, y dentro de `runtests` no lo encontró (`MATLAB:audiovideo:audioread:fileNotFound`), aunque la carpeta actual era la del proyecto. Por eso la prueba busca los datos junto a su propia carpeta: `mfilename("fullpath")` es el archivo de la prueba, y desde él se llega a `datos/` sin depender de dónde se ejecute.
+
+El informe es `informe.m`, un Live Script en texto plano (capítulo 24): lee la grabación, dibuja el espectro, limpia, mide y guarda el resultado en `datos/filtrada.wav`. Para escucharlo, `sound(x, fs)` y, después, `sound(y, fs)`. En GitHub, `export("informe.m", "informe.md", Format="markdown", Run=true)` lo ejecutó entero: el espectro, las dos medidas (`antes = 2.6376` y `despues = 14.0907`) y el archivo `datos/filtrada.wav`.
 
 ::::{div}
 :class: afondo
@@ -227,16 +235,24 @@ xlabel("frecuencia (Hz)")
 {"archivo":"datos/trazas/26-proyecto-audio-5.json","config":{"etiqueta":"ancho de la ranura","idea":"Con r = 0.95, la ranura es ancha: frena también 30 o 70 Hz. Con r = 0.99, es mucho más estrecha. ancho cuenta las frecuencias que pierden más de la mitad de su energía.","titulo":"Dos ranuras"}}
 ```
 
-⟦texto del ancho⟧
+`ancho` cuenta, de medio en medio hercio, las frecuencias que pierden más de la mitad de su energía. Con `r = 0.95`, la ranura tiene 118 Hz de ancho: de una onda de 40 Hz deja pasar solo el 13 %. Con 0.99, el ancho baja a 25,5 Hz, y de 40 Hz deja pasar el 62 %. Con 0.999, 2,5 Hz. El ancho es, más o menos, (1 − r)·fs/π: con 0.99, 25,5 Hz. Cuanto más cerca de 1, más fino el corte.
 
-Pero una ranura estrecha tiene un precio: tarda en ponerse en marcha. `filter` empieza sin pasado, y la ranura necesita unas cuantas vueltas de la onda para cancelarla. ⟦transitorio⟧
+Pero una ranura estrecha tiene un precio: tarda en ponerse en marcha. `filter` empieza sin pasado, y la ranura necesita unas cuantas vueltas de la onda para cancelarla. Con un zumbido de 50 Hz solo, de valor eficaz 0,141, en la primera décima de segundo quedan 0,010 con `r = 0.95`, 0,035 con 0.99 y 0,100 con 0.999. Esta última, en ese rato, casi no ha quitado nada. En la última décima, con las tres, no queda nada que se vea con seis decimales. Una ranura estrecha respeta más lo que no es zumbido, pero tarda más en arrancar. 0.99 es un término medio.
 
 Este proyecto usa solo MATLAB base. La Signal Processing Toolbox trae funciones para diseñar filtros de muchas clases y para aplicarlos sin retraso, hacia delante y hacia atrás. Pero por dentro hacen lo mismo que `ranura` y `filter`: elegir coeficientes y mezclar muestras.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
 :class: seealso
-⟦tabla tres lenguajes⟧
+| | MATLAB | Python | Julia |
+|---|---|---|---|
+| Leer un WAV | `audioread` | `scipy.io.wavfile.read` | `wavread` (WAV.jl) |
+| Transformada | `fft`, `ifft` | `numpy.fft.fft`, `ifft` | `fft`, `ifft` (FFTW.jl) |
+| Aplicar un filtro | `filter(b, a, x)` | `scipy.signal.lfilter(b, a, x)` | `filt(b, a, x)` (DSP.jl) |
+| Una ranura ya hecha | no en MATLAB base: a mano, como `ranura` | `scipy.signal.iirnotch` | `iirnotch` (DSP.jl) |
+| Señal/ruido | 2,6376 → 10,7784 → 14,0907 dB | lo mismo | lo mismo |
+
+Comprobado aquí con Python 3.13 (NumPy 2.5, SciPy 1.18) y Julia 1.13 (DSP.jl 0.8, FFTW.jl y WAV.jl), con los mismos archivos y la misma ranura: las tres relaciones señal/ruido coinciden en cuatro decimales. En Python hay que dividir entre 32 768, porque `wavfile.read` devuelve los enteros de 16 bits tal como están en el archivo. El `iirnotch` de SciPy y el de DSP.jl no piden nuestro `r`, sino lo ancha que es la ranura, dicho de otra manera.
 :::
 
 ## Conexiones
@@ -247,7 +263,7 @@ Este proyecto usa solo MATLAB base. La Signal Processing Toolbox trae funciones 
 - **Precisión** (capítulo 21): `g50` no da 0 exacto, sino un número del tamaño del redondeo.
 - **Pruebas, proyectos y Live Scripts** (capítulos 22 a 24): un proyecto que otro puede abrir, comprobar y leer.
 
-⟦lo que el filtro no hace⟧
+Y lo que el filtro no hace. Después de limpiar, aún sobra algo: el siseo que cae por debajo de 600 Hz, entre las notas, y el zumbido del primer momento, mientras las ranuras arrancan. Para quitar ese siseo haría falta saber más de la señal: por ejemplo, que entre nota y nota no debería sonar nada. Y aquí jugábamos con ventaja: teníamos la melodía sola para medir. En una grabación de verdad no la hay, y la medida final es el oído.
 
 ## La grieta
 
@@ -276,4 +292,29 @@ Aquí la señal ya estaba grabada, y la filtramos después, entera, con todo el 
 
 ## Solucionario
 
-⟦solucionario⟧
+1. 3 · 44 100 = 132 300 muestras.
+
+2. `fs / n` = 8000 / 16 000 = 0,5 Hz. Con medio segundo, 4000 muestras, serían 2 Hz: cuanto más dura la grabación, más fino es el espectro.
+
+3. `b = [1.0000 -1.9978 1.0000]` y `a = [1.0000 -1.9778 0.9801]`. Solo cambia `w0`, y con él, el número del medio; el `0.9801`, que es r², no.
+
+4. Con 0.95, 0,129: el 13 %. Con 0.99, 0,616: el 62 %. La ranura ancha se lleva por delante todo lo que hay cerca de 50 Hz.
+
+5. 1,14 dB: peor que antes del pasa bajos (10,78). Por encima de 300 Hz están tres de las cuatro notas, 330, 392 y 523, y el filtro se las lleva. Lo que se quita de la melodía cuenta como ruido.
+
+6. 6,78 dB: peor que sin quitar el siseo (10,78). Una media de 5 muestras no corta en una frecuencia: va frenando poco a poco, y frena también la nota de 523 Hz, un 16 %. El pasa bajos con Fourier corta justo donde queremos.
+
+::::{div}
+:class: afondo
+7. En la primera décima de segundo quedan 0,100 de los 0,141 del zumbido: casi todo. En la última, nada. Una ranura muy estrecha tarda mucho en arrancar.
+
+8. `ranura` comprueba sus argumentos con un bloque `arguments` (capítulo 5), y `r = 1` no está en el rango que pide:
+
+   ```matlab
+   function laRanuraRechazaRUno(prueba)
+       prueba.verifyError(@() ranura(50, 8000, 1), "MATLAB:validators:mustBeInRange")
+   end
+   ```
+
+   El mensaje es *Invalid argument at position 3. Value must be greater than or equal to 0, and less than 1.* Con `r = 1`, `a` sería igual que `b`: se compensarían en todas las frecuencias, y el filtro no quitaría nada.
+::::
