@@ -615,6 +615,17 @@ function dibujaTraza(el, C, D, archivo) {
   }
   // un mensaje dentro de una frase: con su punto final, sin repetirlo
   const punto = t => /[.!?…]\s*$/.test(t) ? t.replace(/\s+$/, "") : t.replace(/\s+$/, "") + ".";
+  // nombres de funciones de MATLAB que se suelen tapar con una variable (capítulo 23)
+  const FUNCIONES_M = new Set(["max", "min", "sum", "mean", "length", "size", "numel", "disp", "image", "input", "sort", "find", "abs", "round", "diff", "prod", "table", "string", "char", "cell", "struct", "path", "error"]);
+  // funciones que no devuelven nada, y qué hacen (capítulo 23)
+  const QUE_HACE = {
+    addpath: lt => /"-end"|'-end'/.test(lt) ? "añade la carpeta al <b>final</b> de la ruta: MATLAB buscará allí después de en todas las demás." : "añade la carpeta al <b>principio</b> de la ruta: desde ahora, MATLAB busca allí antes que en ninguna otra.",
+    rmpath: () => "quita la carpeta de la ruta: MATLAB deja de buscar allí.",
+    mkdir: () => "crea la carpeta en el disco.",
+    rmdir: lt => /,\s*["']s["']/.test(lt) ? "borra la carpeta del disco, con todo lo que tiene dentro." : "borra la carpeta del disco (tiene que estar vacía).",
+    writelines: () => "escribe el texto en un archivo, una línea por cada elemento.",
+    cd: () => "cambia la carpeta actual.",
+  };
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
     const lt = sinCom(L[p.linea - 1] || "");
@@ -650,7 +661,9 @@ function dibujaTraza(el, C, D, archivo) {
         pasados = vacio ? 0 : cuenta + 1;
       }
       const porDefecto = pasados !== null && pasados < args.length ? args.slice(pasados) : [];
-      return "La línea " + m.desde + " llama a la función " + code(m.nombre) + ", y el programa salta a ella. MATLAB le abre un <b>espacio de trabajo propio</b>" +
+      return "La línea " + m.desde + " llama a la función " + code(m.nombre) + ", y el programa salta a ella." +
+        (FUNCIONES_M.has(m.nombre) ? " Es la función local del final del archivo, no la " + code(m.nombre) + " de MATLAB: las funciones locales se buscan antes que las de la ruta." : "") +
+        " MATLAB le abre un <b>espacio de trabajo propio</b>" +
         (args.length ? (C.compartir ? " y le pasa " : " y copia en él ") + (args.length === 1 ? "el argumento" : "los argumentos") + ": " + args.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(", ") + "."
           : ", vacío: la llamada no le pasa ningún argumento.") +
         (primeraVez && args.length && !C.compartir ? (args.length === 1 ? " Es una copia: lo que la función haga con él" : " Son copias: lo que la función haga con ellos") + " no toca las variables del programa principal." : "") +
@@ -703,7 +716,7 @@ function dibujaTraza(el, C, D, archivo) {
       const nuevo = (p.salida || "").slice((a.salida || "").length).replace(/^\n+|\n+$/g, "");
       const aArchivo = /^fprintf\s*\(\s*[A-Za-z]\w*\s*,/.test(lt);
       txt = aArchivo ? code("fprintf") + ", con el identificador " + code(lt.match(/^fprintf\s*\(\s*([A-Za-z]\w*)/)[1]) + " delante, escribe en el <b>archivo</b> abierto, no en la ventana de comandos. No crea ni cambia ninguna variable."
-        : code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) : "") + ". No crea ni cambia ninguna variable.";
+        : code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) + (/[.!?…]$/.test(nuevo) ? " " : ". ") : ". ") + "No crea ni cambia ninguna variable.";
     } else if (asigCampo && !asigCampo[2] && asigCampo[3] && (est[asigCampo[1]] || {}).c === "table") {
       const n = asigCampo[1], c = asigCampo[3], v = est[n], b = ant[n] || {}, j = (v.cols || []).indexOf(c), col = j >= 0 ? v.el[j] : null;
       const habia = (b.cols || []).includes(c), qc = code(n + "." + c);
@@ -889,8 +902,17 @@ function dibujaTraza(el, C, D, archivo) {
     } else if (/^delete\s*\(/.test(lt)) txt = code("delete") + " borra el archivo del disco. No crea ni cambia ninguna variable.";
     else if (est.ans && /^\s*ans =/m.test((p.salida || "").slice((a.salida || "").length))) txt = "La línea no da nombre al resultado, así que va a " + code("ans") + ": " + code(dice(est.ans)) + ", el mismo valor que ya tenía " + code("ans") + ".";
     else if (/^assert\s*\(/.test(lt)) txt = code("assert") + " comprueba que la condición es verdadera. Lo es, así que no dice nada, y el programa sigue.";
+    else if (/^clear\s+[A-Za-z]/.test(lt) && Object.keys(ant).some(n => !est[n])) {
+      const idas = Object.keys(ant).filter(n => !est[n]);
+      txt = code("clear") + " borra " + yLista(idas.map(code)) + " del espacio de trabajo.";
+      const tapaban = idas.filter(n => FUNCIONES_M.has(n));
+      if (tapaban.length) txt += " El nombre vuelve a ser el de la función de MATLAB: desde ahora, " + code(tapaban[0] + "(…)") + " la llama a ella.";
+    }
+    else if (/^[A-Za-z]\w*\s*\(/.test(lt) && QUE_HACE[lt.match(/^\w+/)[0]]) txt = code(lt.match(/^\w+/)[0]) + " " + QUE_HACE[lt.match(/^\w+/)[0]](lt) + " Las variables no cambian.";
     else if (/^[A-Za-z]\w*\s*\(/.test(lt)) txt = code(lt.match(/^\w+/)[0]) + " hace su trabajo sin devolver nada: no crea ni cambia ninguna variable.";
     else txt = "Se ejecuta la línea " + p.linea + ".";
+    if (asig && nuevas.includes(asig[1]) && FUNCIONES_M.has(asig[1]))
+      txt += " Ojo: " + code(asig[1]) + " es también el nombre de una función de MATLAB. Mientras exista esta variable, " + code(asig[1] + "(…)") + " es un índice, no una llamada.";
     txt += notaEntero(lt, asig ? asig[1] : (nuevas.includes("ans") || cambian.includes("ans")) ? "ans" : null, est);
     if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
     if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";

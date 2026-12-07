@@ -145,7 +145,7 @@ La `mean` de MATLAB es un archivo, `mean.m`, en una de sus carpetas de la ruta. 
 
 `which("mean")` dice qué archivo se ejecutará al escribir `mean`. Ahora es el de la carpeta `prestado23`: `mia` es verdadero. Al quitar la carpeta con `rmpath`, vuelve la de MATLAB: `c` vale 4.
 
-`which mean -all` lista todos los `mean` que hay, en el orden en que se encuentran. El primero es el que gana, y a los demás MATLAB los marca como tapados, *Shadowed*. Con la carpeta en la ruta, la lista empieza así:
+`which mean -all` lista todos los `mean` que hay, en el orden en que se encuentran. El primero es el que gana, y a la función que queda detrás MATLAB la marca como tapada, *Shadowed*. Con la carpeta en la ruta, la lista empieza así:
 
 ```text
 /tmp/prestado23/mean.m
@@ -157,7 +157,7 @@ MATLABROOT/toolbox/matlab/datatypes/datetime/@datetime/mean.m  % datetime method
 
 Si la carpeta se añade **al final** de la ruta, con `addpath(carpeta, "-end")`, la `mean` de MATLAB se encuentra antes, y es la que gana: da 4.
 
-Con las funciones internas de MATLAB, como `max` o `sum`, no pasa. Un `max.m` tuyo, sea un script o una función, no las tapa, ni en la ruta ni en la carpeta actual. MATLAB avisa al añadir la carpeta (*Function max has the same name as a MATLAB built-in*) y sigue usando la suya. Son las que, para `exist`, dan 5.
+Con las funciones internas de MATLAB, como `max` o `sum`, no pasa. Un `max.m` tuyo, sea un script o una función, no las tapa, ni en la ruta ni en la carpeta actual. MATLAB avisa al añadir la carpeta a la ruta, o al entrar en ella con `cd` (*Function max has the same name as a MATLAB built-in*), y sigue usando la suya. Son las que, para `exist`, dan 5.
 
 ### 5 · Espacios de nombres
 
