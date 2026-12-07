@@ -426,15 +426,31 @@ function dibujaTraza(el, C, D) {
     if (p.tipo === "error") {
       const m = marcoDe(p);
       return "MATLAB se detiene en la línea " + p.linea + (m ? ", dentro de la función " + code(m.nombre) + " (llamada desde la línea " + m.desde + ")," : "") + " con un <b>error</b>: " + esc(p.error) +
-        (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.");
+        (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.") +
+        (/^MATLAB:validat/.test(p.id || "") ? " Es el bloque " + code("arguments") + " de la función: ha comprobado los argumentos antes de dejarla empezar." : "");
     }
     if (p.tipo === "llamada") {
       const m = marcoDe(p), args = (m.orden || []).filter(n => m.vars[n]);
       const primeraVez = P.findIndex(x => x.tipo === "llamada") === k;
+      // cuántos argumentos lleva la llamada (los de nivel superior dentro de «nombre(…)»); los que faltan, por defecto
+      const lc = sinCom(L[m.desde - 1] || ""), ini = lc.search(new RegExp("\\b" + m.nombre + "\\s*\\("));
+      let pasados = null;
+      if (ini >= 0) {
+        let nivel = 0, cuenta = 0, vacio = true;
+        for (const ch of lc.slice(lc.indexOf("(", ini))) {
+          if ("([{".includes(ch)) { nivel++; if (nivel === 1) continue; }
+          if (")]}".includes(ch)) { nivel--; if (nivel === 0) break; }
+          if (nivel === 1 && ch === ",") cuenta++;
+          if (nivel >= 1 && !/\s/.test(ch)) vacio = false;
+        }
+        pasados = vacio ? 0 : cuenta + 1;
+      }
+      const porDefecto = pasados !== null && pasados < args.length ? args.slice(pasados) : [];
       return "La línea " + m.desde + " llama a la función " + code(m.nombre) + ", y el programa salta a ella. MATLAB le abre un <b>espacio de trabajo propio</b>" +
         (args.length ? " y copia en él " + (args.length === 1 ? "el argumento" : "los argumentos") + ": " + args.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(", ") + "."
           : ", vacío: la llamada no le pasa ningún argumento.") +
         (primeraVez && args.length ? (args.length === 1 ? " Es una copia: lo que la función haga con él" : " Son copias: lo que la función haga con ellos") + " no toca las variables del programa principal." : "") +
+        (porDefecto.length ? " La llamada no pasa " + porDefecto.map(code).join(" ni ") + ": " + (porDefecto.length === 1 ? "toma su valor" : "toman su valor") + " por defecto, el del bloque " + code("arguments") + "." : "") +
         " La línea " + m.desde + " se queda esperando el resultado.";
     }
     if (p.tipo === "devuelve") {
@@ -475,8 +491,12 @@ function dibujaTraza(el, C, D) {
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
       const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
       if (!b && deVar) txt = queLee(lee[1], lee[2], est) + ", y se guardan en " + code(n) + ": " + code(dice(v)) + ".";
-      else if (!b) txt = "Se crea " + code(n) + ": " + quees(v) + ".";
-      else if (!igual(b, v) && !esEscalar(v) && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
+      else if (!b) {
+        txt = "Se crea " + code(n) + ": " + quees(v) + ".";
+        // dentro de una función, una variable que se llama como una del programa principal es otra
+        if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
+      }
+      else if (!igual(b, v) && !esEscalar(v) && v.c !== "char" && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
       else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
     } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
@@ -522,7 +542,7 @@ function dibujaTraza(el, C, D) {
   // un vector corto, escrito como en MATLAB: [6.5 5 9.5]
   const lista = v => numel(v) <= 12 && v.tam.length === 2 && (v.tam[0] === 1 || v.tam[1] === 1) && v.v
     ? "[" + v.v.map((x, i) => x.length <= 7 ? x : (v.vc || [])[i] || x).join(v.tam[0] === 1 ? " " : "; ") + "]" : null;
-  const dice = v => esEscalar(v) ? corto(v) : lista(v) || tamTxt(v);
+  const dice = v => esEscalar(v) || (v.c === "char" && v.tam[0] === 1) ? corto(v) : lista(v) || tamTxt(v);
   function celdas(v, a) {
     // en un vector, cada casilla con su número tal cual (6.5, 8) si es corto; si no, como lo enseña MATLAB (0.3000)
     const vals = (v.vc || v.v || []).map((x, i) => v.vc && v.v[i] && v.v[i].length <= 7 && v.c !== "logical" ? v.v[i] : x);
