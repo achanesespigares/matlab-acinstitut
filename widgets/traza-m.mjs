@@ -251,6 +251,8 @@ const ESTILOS_M = `
 .tz .campo{ display:flex; flex-direction:column; gap:4px; }
 .tz .campo > .nomc{ font:600 12.5px/1.2 var(--mono); color:var(--tinta); }
 .tz .campo > .nomc::before{ content:"."; color:var(--banda); }
+.tz .mapa .campo > .nomc::before{ content:"\""; }
+.tz .mapa .campo > .nomc::after{ content:"\""; color:var(--banda); }
 .tz .campo.cambia > .nomc{ color:var(--acento); }
 .tz .fichas{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .tz .ficha.obj{ border-left-color:var(--acento); }
@@ -745,6 +747,10 @@ function dibujaTraza(el, C, D, archivo) {
           : C.compartir ? "Se crea " + code(n) + ", con el mismo valor que " + code(m) + ": " + quees(v) + ". Para MATLAB son dos variables distintas, y lo que se haga a una no se verá en la otra."
           : "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
       }
+      else if (!b && v.objeto && /=\s*copy\s*\(\s*[A-Za-z]\w*\s*\)\s*;?$/.test(lt)) {
+        const m = lt.match(/copy\s*\(\s*([A-Za-z]\w*)/)[1];
+        txt = code("copy") + " crea <b>otro objeto</b>, nuevo, con el mismo contenido que " + code(m) + ", y " + code(n) + " es un handle para él: " + quees(v) + ". Esta vez, lo que se haga a " + code(n) + " no se verá desde " + code(m) + ".";
+      }
       else if (!b && v.objeto && /=\s*[A-Za-z]\w*\s*[-+*]\s*[A-Za-z]\w*\s*;?$/.test(lt)) {
         const op = lt.match(/=\s*([A-Za-z]\w*)\s*([-+*])\s*([A-Za-z]\w*)/), nom = { "+": "plus", "-": "minus", "*": "mtimes" }[op[2]];
         txt = code(op[1] + " " + op[2] + " " + op[3]) + " llama al método " + code(nom) + " de la clase " + code(v.c) + ", que dice cómo se hace esa operación con sus objetos. El resultado se guarda en " + code(n) + ": " + quees(v) + ".";
@@ -807,14 +813,20 @@ function dibujaTraza(el, C, D, archivo) {
         const cambiadas = (v.v || []).map((x, i) => x !== b.v[i] ? i + 1 : 0).filter(Boolean);
         const enMat = cambiadas.map(k => "(" + sub(v, k) + ")");
         const res = resuelve(asigCas[2], ant);
-        if (res && cambiadas.length <= 1) {
+        if (v.mapa || v.c === "dictionary") {
+          const clave = asigCas[2].trim(), nueva = v.mapa ? !(b.campos || []).includes(clave.replace(/^["']|["']$/g, "")) : !(b.texto || "").includes(clave);
+          const mismos = Object.keys(est).filter(m => m !== n && est[m].mapa && (est[m].mismo === n || v.mismo === m));
+          txt = (nueva ? "Se añade a " + code(n) + " la clave " + code(clave) : "Cambia el valor de la clave " + code(clave) + " de " + code(n)) + (v.mapa ? ": ahora tiene " + v.campos.length + " claves." : ".") +
+            (v.mapa && mismos.length ? " Y " + yLista(mismos.map(code)) + " también: es el mismo mapa, un " + code("handle") + "." : "");
+        }
+        else if (res && cambiadas.length <= 1) {
           // índices con variables (k, k + 1, i, j): qué casilla es, con los valores de ahora
           const lin = res.nums.length === 1 ? res.nums[0] : res.nums.length === 2 ? (res.nums[1] - 1) * v.tam[0] + res.nums[0] : 0;
           const val = lin && v.v && v.v[lin - 1] !== undefined ? (v.v[lin - 1].length <= 7 ? v.v[lin - 1] : v.vc[lin - 1]) : null;
           txt = (cambiadas.length ? "Cambia la casilla " : "Se asigna a la casilla ") + code("(" + asigCas[2].trim() + ")") + " de " + code(n) + ", que es la " + code("(" + res.nums.join(", ") + ")") + " porque " + res.vars.map(([x, y]) => code(x) + " vale " + code(y)).join(" y ") +
             (val === null ? "" : cambiadas.length ? ": ahora vale " + code(val) : ": recibe " + code(val) + ", el valor que ya tenía, así que no cambia nada") + (cambiadas.length ? "; las demás siguen igual." : ".");
         }
-        else if (!cambiadas.length) txt = "Se asigna a " + code(n + "(" + asigCas[2] + ")") + " el valor que ya tenía: " + code(n) + " no cambia.";
+        else if (!cambiadas.length && v.v) txt = "Se asigna a " + code(n + "(" + asigCas[2] + ")") + " el valor que ya tenía: " + code(n) + " no cambia.";
         else if (esMascara(asigCas[2], ant)) txt = "Se asigna a las casillas de " + code(n) + " que marca la máscara " + code(asigCas[2]) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + ".";
         else if (trozo(asigCas[2]) && !trozo(asigCas[2]).una) txt = "Se asigna a " + trozo(asigCas[2]).txt + " de " + code(n) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + "; las demás siguen igual.";
         else if (trozo(asigCas[2])) txt = "Cambia " + trozo(asigCas[2]).txt + " de " + code(n) + "; las demás siguen igual.";
@@ -840,6 +852,10 @@ function dibujaTraza(el, C, D, archivo) {
       const mm = lt.match(/^([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\(/);
       if (mm && est[mm[1]] && est[mm[1]].objeto && !est[mm[1]].handle && est.ans.objeto)
         txt += " Ojo: " + code(mm[1]) + " <b>no cambia</b>. En una clase de valor, el método " + code(mm[2]) + " devuelve un objeto nuevo, y si no se guarda, el cambio se queda en " + code("ans") + ". Para que se quede en " + code(mm[1]) + ", hay que escribir " + code(mm[1] + " = " + lt.replace(/;\s*$/, "")) + ".";
+    } else if (/^delete\s*\(\s*[A-Za-z]\w*\s*\)\s*;?$/.test(lt) && cambian.length && cambian.every(n => est[n].borrado)) {
+      const obj = lt.match(/\(\s*([A-Za-z]\w*)/)[1], otros = cambian.filter(n => n !== obj);
+      txt = code("delete") + " <b>destruye</b> el objeto de " + code(obj) + ". La variable sigue en el espacio de trabajo, pero ya no lleva a ninguna parte: es un handle a un objeto borrado." +
+        (otros.length ? " " + yLista(otros.map(code)) + (otros.length === 1 ? ", que era el mismo objeto, se queda igual" : ", que eran el mismo objeto, se quedan igual") + ": un nombre sin objeto." : "");
     } else if (cambian.length && cambian.every(n => est[n].handle)) {
       // un método de un objeto handle lo cambia por dentro: se ve desde todos sus nombres
       const quien = lt.match(/^(?:([A-Za-z]\w*)\s*\(\s*([A-Za-z]\w*)|([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\()/);
@@ -855,6 +871,7 @@ function dibujaTraza(el, C, D, archivo) {
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else if (/^delete\s*\(/.test(lt)) txt = code("delete") + " borra el archivo del disco. No crea ni cambia ninguna variable.";
+    else if (/^[A-Za-z]\w*\s*\(/.test(lt) && est.ans && /^ans =/m.test((p.salida || "").trim())) txt = "La línea no da nombre al resultado, así que va a " + code("ans") + ": " + code(dice(est.ans)) + ", el mismo valor que ya tenía " + code("ans") + ".";
     else if (/^[A-Za-z]\w*\s*\(/.test(lt)) txt = code(lt.match(/^\w+/)[0]) + " hace su trabajo sin devolver nada: no crea ni cambia ninguna variable.";
     else txt = "Se ejecuta la línea " + p.linea + ".";
     if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
@@ -1007,7 +1024,7 @@ function dibujaTraza(el, C, D, archivo) {
     const ac = a && a.objeto && a.c === v.c ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
     if (v.borrado) return '<div class="ficha obj handle"><span class="clase">' + esc(v.c) + ' · handle</span><div class="campo"><span class="nomc">objeto borrado</span></div></div>';
     return (v.mismo ? '<span class="mismo">el mismo objeto que ' + esc(v.mismo) + "</span>" : "") +
-      '<div class="ficha obj' + (v.handle ? " handle" : "") + '"><span class="clase">' + esc(v.c) + (v.handle ? " · handle" : "") + "</span>" +
+      '<div class="ficha obj' + (v.handle ? " handle" : "") + (v.mapa ? " mapa" : "") + '"><span class="clase">' + esc(v.c) + (v.handle ? " · handle" : "") + "</span>" +
       (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + valor(x, b) + "</div>"; }).join("") + "</div>";
   }
   function ficha(v, a, idx, cambia) {
