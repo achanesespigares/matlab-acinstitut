@@ -1,0 +1,3171 @@
+{
+  "codigo": "datos = {\"7\", \"x\", 4};\ntotal = 0;\nfor k = 1:numel(datos)\n    try\n        total = total + numero(datos{k});\n    catch e\n        if strcmp(e.identifier, \"numero:noEsNumero\")\n            fprintf(\"Salto el dato %d: %s\\n\", k, e.message)\n        else\n            rethrow(e)\n        end\n    end\nend\ntotal\n\nfunction n = numero(d)\n    if isnumeric(d)\n        n = d;\n    else\n        n = str2double(d);\n        if isnan(n)\n            error(\"numero:noEsNumero\", \"'%s' no es un número.\", d)\n        end\n    end\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        }
+      },
+      "orden": [
+        "datos"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 16,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 17,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 19,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 20,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "vc": [
+                "7"
+              ],
+              "texto": "     7\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 21,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "vc": [
+                "7"
+              ],
+              "texto": "     7\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 25,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "salidas": [
+        "n"
+      ],
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "vc": [
+                "7"
+              ],
+              "texto": "     7\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 16,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 17,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 19,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 20,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "NaN"
+              ],
+              "vc": [
+                "NaN"
+              ],
+              "texto": "   NaN\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 21,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1,
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "NaN"
+              ],
+              "vc": [
+                "NaN"
+              ],
+              "texto": "   NaN\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "captura",
+      "linea": 6,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "",
+      "desde": 22,
+      "en": "numero",
+      "error": "'x' no es un número.",
+      "id": "numero:noEsNumero"
+    },
+    {
+      "tipo": "condicion",
+      "linea": 7,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 16,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 17,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1,
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 18,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n",
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 25,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n",
+      "salidas": [
+        "n"
+      ],
+      "marcos": [
+        {
+          "nombre": "numero",
+          "linea": 16,
+          "desde": 5,
+          "nargout": 1,
+          "vars": {
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "d",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 14,
+      "estado": {
+        "datos": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "texto": "7\n"
+            },
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "x"
+              ],
+              "texto": "x\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    {[\"7\"]}    {[\"x\"]}    {[4]}\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                17
+              ],
+              "v": [
+                "numero:noEsNumero"
+              ],
+              "texto": "numero:noEsNumero\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                20
+              ],
+              "v": [
+                "'x' no es un número."
+              ],
+              "texto": "'x' no es un número.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: numero:noEsNumero\n  'x' no es un número.\n"
+        }
+      },
+      "orden": [
+        "datos",
+        "total",
+        "k",
+        "e"
+      ],
+      "salida": "Salto el dato 2: 'x' no es un número.\n\ntotal =\n\n    11\n\n"
+    }
+  ]
+}

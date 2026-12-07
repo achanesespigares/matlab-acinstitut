@@ -1,0 +1,531 @@
+{
+  "codigo": "r1 = raiz(9)\ntry\n    r2 = raiz(-4)\ncatch e\n    disp(e.identifier)\n    disp(e.message)\nend\n\nfunction r = raiz(x)\n    if x < 0\n        error(\"raiz:negativo\", \"No hay raíz real de %g.\", x)\n    end\n    r = sqrt(x);\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 9,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 10,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 13,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 14,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "salidas": [
+        "r"
+      ],
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "r1"
+      ],
+      "salida": "\nr1 =\n\n     3\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 9,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "r1"
+      ],
+      "salida": "\nr1 =\n\n     3\n\n",
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "-4"
+              ],
+              "vc": [
+                "-4"
+              ],
+              "texto": "    -4\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 10,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "r1"
+      ],
+      "salida": "\nr1 =\n\n     3\n\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1,
+      "marcos": [
+        {
+          "nombre": "raiz",
+          "linea": 9,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "-4"
+              ],
+              "vc": [
+                "-4"
+              ],
+              "texto": "    -4\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "captura",
+      "linea": 4,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                13
+              ],
+              "v": [
+                "raiz:negativo"
+              ],
+              "texto": "raiz:negativo\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                23
+              ],
+              "v": [
+                "No hay raíz real de -4."
+              ],
+              "texto": "No hay raíz real de -4.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: raiz:negativo\n  No hay raíz real de -4.\n"
+        }
+      },
+      "orden": [
+        "r1",
+        "e"
+      ],
+      "salida": "\nr1 =\n\n     3\n\n",
+      "desde": 11,
+      "en": "raiz",
+      "error": "No hay raíz real de -4.",
+      "id": "raiz:negativo"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                13
+              ],
+              "v": [
+                "raiz:negativo"
+              ],
+              "texto": "raiz:negativo\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                23
+              ],
+              "v": [
+                "No hay raíz real de -4."
+              ],
+              "texto": "No hay raíz real de -4.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: raiz:negativo\n  No hay raíz real de -4.\n"
+        }
+      },
+      "orden": [
+        "r1",
+        "e"
+      ],
+      "salida": "\nr1 =\n\n     3\n\nraiz:negativo\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "r1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "e": {
+          "c": "MException",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "identifier",
+            "message"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                13
+              ],
+              "v": [
+                "raiz:negativo"
+              ],
+              "texto": "raiz:negativo\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                23
+              ],
+              "v": [
+                "No hay raíz real de -4."
+              ],
+              "texto": "No hay raíz real de -4.\n"
+            }
+          ],
+          "objeto": 1,
+          "excepcion": 1,
+          "texto": "  MException: raiz:negativo\n  No hay raíz real de -4.\n"
+        }
+      },
+      "orden": [
+        "r1",
+        "e"
+      ],
+      "salida": "\nr1 =\n\n     3\n\nraiz:negativo\nNo hay raíz real de -4.\n"
+    }
+  ]
+}

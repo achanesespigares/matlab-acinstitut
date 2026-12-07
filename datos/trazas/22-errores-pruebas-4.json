@@ -1,0 +1,150 @@
+{
+  "codigo": "media = @(v) sum(v) / numel(v);\nassert(media([2 4 6]) == 4)\nassert(abs(media([0.1 0.2 0.3]) - 0.2) < 1e-12)\nm = media([])\nassert(m == 0, \"media([]) da %g, no 0\", m)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "media": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(v)sum(v)/numel(v)"
+          ],
+          "texto": "    @(v)sum(v)/numel(v)\n\n"
+        }
+      },
+      "orden": [
+        "media"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "media": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(v)sum(v)/numel(v)"
+          ],
+          "texto": "    @(v)sum(v)/numel(v)\n\n"
+        }
+      },
+      "orden": [
+        "media"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "media": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(v)sum(v)/numel(v)"
+          ],
+          "texto": "    @(v)sum(v)/numel(v)\n\n"
+        }
+      },
+      "orden": [
+        "media"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "media": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(v)sum(v)/numel(v)"
+          ],
+          "texto": "    @(v)sum(v)/numel(v)\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        }
+      },
+      "orden": [
+        "media",
+        "m"
+      ],
+      "salida": "\nm =\n\n   NaN\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 5,
+      "estado": {
+        "media": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(v)sum(v)/numel(v)"
+          ],
+          "texto": "    @(v)sum(v)/numel(v)\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "NaN"
+          ],
+          "vc": [
+            "NaN"
+          ],
+          "texto": "   NaN\n\n"
+        }
+      },
+      "orden": [
+        "media",
+        "m"
+      ],
+      "salida": "\nm =\n\n   NaN\n\n",
+      "error": "media([]) da NaN, no 0",
+      "id": ""
+    }
+  ]
+}

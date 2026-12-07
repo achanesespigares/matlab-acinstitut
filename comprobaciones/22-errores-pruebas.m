@@ -32,14 +32,14 @@ fprintf(fid, '%s\n', 'media = @(v) sum(v) / numel(v);', '', '%% Enteros', 'asser
     '%% Un solo número', 'assert(media(7) == 7)', '', '%% El vector vacío', 'assert(media([]) == 0)');
 fclose(fid);
 salida = evalc('r = runtests("mediaTest");');
-tot = regexp(salida, 'Totals:\s*([^\n]*)', 'tokens', 'once'); disp(strtrim(tot{1}))
+muestra22(salida, carpeta)
 numel(r), nnz([r.Passed]), nnz([r.Failed]), string({r.Name})', string({r([r.Failed]).Name})
 class(r)
 % 6 · pruebas con una clase (las dos clases están en clases/)
 Estadistica.media([2 4 6])
 try, Estadistica.media([]), catch e, e.identifier, e.message, end
 salida = evalc('r6 = runtests("EstadisticaTest");');
-tot = regexp(salida, 'Totals:\s*([^\n]*)', 'tokens', 'once'); disp(strtrim(tot{1}))
+muestra22(salida, carpeta)
 string({r6.Name})', [r6.Passed]
 % ejercicio 7: dos métodos más
 fid = fopen('EjercicioTest.m', 'w');
@@ -48,7 +48,7 @@ fprintf(fid, '%s\n', 'classdef EjercicioTest < matlab.unittest.TestCase', 'metho
     'function mal(prueba)', 'prueba.verifyEqual(Estadistica.media([1 2]), 1)', 'end', 'end', 'end');
 fclose(fid);
 salida = evalc('r7 = runtests("EjercicioTest");');
-tot = regexp(salida, 'Totals:\s*([^\n]*)', 'tokens', 'once'); disp(strtrim(tot{1}))
+muestra22(salida, carpeta)
 string({r7.Name})', [r7.Passed]
 contains(salida, 'Actual Value'), contains(salida, '1.5'), contains(salida, 'Expected Value')
 lin = regexp(salida, '(Actual Value|Expected Value):\s*\n\s*([^\n]*)', 'tokens'); for i = 1:numel(lin), fprintf('%s: %s\n', lin{i}{1}, strtrim(lin{i}{2})), end
@@ -90,4 +90,12 @@ end
 function conLimpieza22()
     limpieza = onCleanup(@() disp("onCleanup: limpio al salir"));
     error("prueba:fallo", "Falla a mitad")
+end
+function muestra22(salida, carpeta)
+    % lo que escribe runtests, sin lo que cambia en cada ejecución (la carpeta temporal, los tiempos)
+    salida = strrep(salida, carpeta, '<carpeta>');
+    salida = regexprep(salida, '<a [^>]*>|</a>', '');
+    salida = regexprep(salida, '[\d.]+ seconds', 'N seconds');
+    salida = regexprep(salida, '\(line \d+\)', '(line N)');
+    disp(salida)
 end
