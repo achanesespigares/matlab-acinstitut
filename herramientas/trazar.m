@@ -145,9 +145,12 @@ end
 
 function fn = cabecera(t, n)
 % function [a, b] = nombre(x, y)  →  el nombre y las salidas
-tok = regexp(t, '^function\s+(?:(\[[^\]]*\]|\w+)\s*=\s*)?(\w+)', 'tokens', 'once');
-salidas = regexp(strrep(strrep(tok{1}, '[', ''), ']', ''), '\w+', 'match');
-fn = struct('nombre', tok{2}, 'linea', n, 'salidas', {salidas}, 'estado', 'cabecera', 'abiertos', 0);
+% (en dos pasos: MATLAB no da los grupos que quedan dentro de un grupo opcional)
+resto = strtrim(t(9:end));
+igual = regexp(resto, '^[^(]*?=', 'match', 'once');            % «[a, b] =» o «m =», si hay salidas
+salidas = regexp(igual, '\w+', 'match');
+nombre = regexp(resto(numel(igual) + 1:end), '\w+', 'match', 'once');
+fn = struct('nombre', nombre, 'linea', n, 'salidas', {salidas}, 'estado', 'cabecera', 'abiertos', 0);
 end
 
 function s = entrada(fn)
