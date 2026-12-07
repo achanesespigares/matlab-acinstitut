@@ -96,6 +96,7 @@ function [c, hay_funciones] = instrumenta(lineas)
 %   else / otherwise / case x  →  un paso al entrar en la rama
 %   break / continue / return  →  un paso justo antes de saltar
 %   end / switch x / try       →  sin paso
+%   catch e                    →  un paso al entrar (T__cap), con el error que se ha capturado
 % Las funciones locales (al final, como en un guion de MATLAB) se copian con dos marcas más:
 %   tras la cabecera (y tras su bloque arguments, si lo tiene)  →  T__f: se entra en la función
 %   antes de su «end» y de cada return                         →  T__fin: se sale de ella
@@ -202,6 +203,10 @@ elseif any(strcmp(t, {'break', 'continue', 'return'}))
     s = sprintf('T__a(%d); T__(%d); %s', n, n, t);
 elseif any(strcmp(t, {'end', 'try'})) || strcmp(pal, 'switch')
     s = t;
+elseif strcmp(pal, 'catch')
+    % catch e  →  un paso al entrar: T__cap cierra las llamadas de las que salió el error
+    if isempty(fn), nom = ''; else, nom = fn.nombre; end
+    s = sprintf('%s, T__cap(%d, ''%s'', ''%s'');', t, n, nom, strtrim(t(6:end)));
 elseif t(end) == ';'
     s = sprintf('T__a(%d); %s T__(%d);', n, t, n);
 else

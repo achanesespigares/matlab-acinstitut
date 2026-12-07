@@ -71,6 +71,12 @@ elseif isscalar(x) && isa(x, 'handle') && ~exist('OCTAVE_VERSION', 'builtin') &&
     d.objeto = 1;
     d.handle = 1;
     d.borrado = 1;
+elseif isa(x, 'MException') && isscalar(x)
+    % un error capturado: su identificador y su mensaje (la pila de llamadas cambia con cada ejecución)
+    d.campos = {'identifier', 'message'};
+    d.el = {describe__(x.identifier, nivel + 1), describe__(x.message, nivel + 1)};
+    d.objeto = 1;
+    d.excepcion = 1;
 elseif isobject(x) && isscalar(x) && ~isa(x, 'dictionary') && nivel <= 3 && ~isempty(properties(x))
     % un objeto de una clase: el valor de cada propiedad pública, como los campos de una estructura
     d.campos = properties(x)';
@@ -101,7 +107,7 @@ elseif isstruct(x) && nivel <= 3
     end
 end
 if numel(x) > MAX, d.mas = numel(x); end
-t = evalc('disp(x)');
+if isa(x, 'MException'), t = sprintf('  MException: %s\n  %s\n', x.identifier, x.message); else, t = evalc('disp(x)'); end
 t = regexprep(t, '<a [^>]*>|</a>', '');
 if numel(t) > 2000, t = [t(1:2000) '…']; end
 d.texto = t;

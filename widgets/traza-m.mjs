@@ -621,7 +621,14 @@ function dibujaTraza(el, C, D, archivo) {
         (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.") +
         (/^MATLAB:validat/.test(p.id || "") && /^Error setting property/.test(p.error) ? " Es la regla de la propiedad, la del bloque " + code("properties") + " de la clase: MATLAB la comprueba en el momento de asignar, y no deja cambiar el valor."
           : /^MATLAB:validat/.test(p.id || "") ? " Es el bloque " + code("arguments") + " de la función: ha comprobado los argumentos antes de dejarla empezar."
+          : /^assert\s*\(/.test(lt) ? " Es " + code("assert") + ": la condición es falsa, y lanza un error con el mensaje que se le ha dado."
           : p.id && !/^(MATLAB|Octave):/.test(p.id) ? " El error no es de MATLAB: lo lanza el propio programa, con " + code("error") + ", y su identificador es " + code(p.id) + "." : "");
+    }
+    if (p.tipo === "captura") {
+      const v = (lt.match(/^catch\s+([A-Za-z]\w*)/) || [])[1];
+      return "La línea " + p.desde + (p.en ? ", dentro de la función " + code(p.en) + "," : "") + " ha dado un <b>error</b>" + (p.error ? ": " + esc(p.error) : "") +
+        " Pero estaba dentro de un " + code("try") + ", así que MATLAB no se detiene: " + (p.en ? "abandona la llamada a " + code(p.en) + ", que no termina, y " : "deja el " + code("try") + " en esa línea y ") + "salta al " + code("catch") + "." +
+        (v ? " " + code(v) + " guarda el error: un objeto " + code("MException") + (p.id ? ", con su identificador, " + code(p.id) + "," : "") + " y su mensaje." : "");
     }
     if (p.tipo === "llamada") {
       const m = marcoDe(p), args = (m.orden || []).filter(n => m.vars[n]);
@@ -878,6 +885,7 @@ function dibujaTraza(el, C, D, archivo) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else if (/^delete\s*\(/.test(lt)) txt = code("delete") + " borra el archivo del disco. No crea ni cambia ninguna variable.";
     else if (est.ans && /^\s*ans =/m.test((p.salida || "").slice((a.salida || "").length))) txt = "La línea no da nombre al resultado, así que va a " + code("ans") + ": " + code(dice(est.ans)) + ", el mismo valor que ya tenía " + code("ans") + ".";
+    else if (/^assert\s*\(/.test(lt)) txt = code("assert") + " comprueba que la condición es verdadera. Lo es, así que no dice nada, y el programa sigue.";
     else if (/^[A-Za-z]\w*\s*\(/.test(lt)) txt = code(lt.match(/^\w+/)[0]) + " hace su trabajo sin devolver nada: no crea ni cambia ninguna variable.";
     else txt = "Se ejecuta la línea " + p.linea + ".";
     txt += notaEntero(lt, asig ? asig[1] : (nuevas.includes("ans") || cambian.includes("ans")) ? "ans" : null, est);
@@ -1283,6 +1291,7 @@ function dibujaTraza(el, C, D, archivo) {
     el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error", "espera"));
     (p.marcos || []).forEach(m => { const ln = el.querySelector('.ln[data-n="' + m.desde + '"]'); if (ln && m.desde !== p.linea) ln.classList.add("espera"); });
     if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
+    if (p.tipo === "captura" && p.desde) { const ln = el.querySelector('.ln[data-n="' + p.desde + '"]'); if (ln) ln.classList.add("error"); }
     q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
     q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k) + narraHandles(k) + narraFoto(k);
     q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
