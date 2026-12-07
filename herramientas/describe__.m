@@ -54,6 +54,21 @@ elseif isscalar(x) && isa(x, 'matlab.graphics.Graphics') && nivel <= 2
     d.objeto = 1;
     d.handle = 1;
     d.grafico = 1;
+elseif isscalar(x) && isa(x, 'containers.Map')
+    % un containers.Map (un handle): sus claves como campos y el valor de cada una
+    k = keys(x);
+    d.campos = cellfun(@(c) char(string(c)), k, 'UniformOutput', false);
+    d.el = cellfun(@(c) describe__(c, nivel + 1), values(x), 'UniformOutput', false);
+    d.objeto = 1;
+    d.handle = 1;
+    d.mapa = 1;
+elseif isscalar(x) && isa(x, 'handle') && ~exist('OCTAVE_VERSION', 'builtin') && ~isvalid(x)
+    % un objeto handle borrado con delete: el nombre sigue, el objeto ya no
+    d.campos = {};
+    d.el = {};
+    d.objeto = 1;
+    d.handle = 1;
+    d.borrado = 1;
 elseif isobject(x) && isscalar(x) && ~isa(x, 'dictionary') && nivel <= 3 && ~isempty(properties(x))
     % un objeto de una clase: el valor de cada propiedad pública, como los campos de una estructura
     d.campos = properties(x)';

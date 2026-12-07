@@ -16,7 +16,7 @@ codigo = regexprep(codigo, '\n+$', '');
 lineas = regexp(codigo, '\n', 'split');
 
 TRAZA__ = struct('pasos', {{}}, 'actual', 0, 'todos', {{}}, 'est', struct(), 'ordenp', {{}}, 'marcos', {{}}, ...
-    'nombre', nombre, 'raiz', raiz, 'figdatos', [], 'fignombre', '');
+    'nombre', nombre, 'raiz', raiz, 'figdatos', [], 'fignombre', '', 'handles', {{}});
 % las figuras: ninguna abierta al empezar, y fuera las imágenes viejas de este programa
 figuras = fullfile(raiz, 'datos', 'figuras');
 if exist(figuras, 'dir'), delete(fullfile(figuras, [nombre '-*.png'])); end

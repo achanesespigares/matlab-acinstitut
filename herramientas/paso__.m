@@ -14,6 +14,10 @@ else
     [m.vars, m.orden, m.todos] = foto__(nombres, valores, m.todos);
     TRAZA__.marcos{end} = m;
 end
+% un objeto handle puede cambiar desde otro ámbito (una función que lo recibe): se vuelve a describir
+% en todos los ámbitos, tal como está ahora
+TRAZA__.est = refresca__(TRAZA__.est);
+for i = 1:numel(TRAZA__.marcos), TRAZA__.marcos{i}.vars = refresca__(TRAZA__.marcos{i}.vars); end
 p = struct('tipo', tipo, 'linea', n, 'estado', TRAZA__.est, 'orden', {TRAZA__.ordenp}, 'salida', '');
 campos = fieldnames(extra);
 for i = 1:numel(campos)
@@ -33,4 +37,18 @@ fig = figura__(numel(TRAZA__.pasos) + 2);     % + 2: el paso 1 de la traza es el
 if ~isempty(fig), p.figura = fig; end
 TRAZA__.pasos{end + 1} = p;
 fprintf('%c%d%c', 1, numel(TRAZA__.pasos), 2);
+end
+function est = refresca__(est)
+global TRAZA__
+if ~isstruct(est), return, end
+f = fieldnames(est);
+for i = 1:numel(f)
+    d = est.(f{i});
+    if isfield(d, 'hid')
+        nuevo = describe__(TRAZA__.handles{d.hid});
+        nuevo.hid = d.hid;
+        if isfield(d, 'mismo'), nuevo.mismo = d.mismo; end
+        est.(f{i}) = nuevo;
+    end
+end
 end

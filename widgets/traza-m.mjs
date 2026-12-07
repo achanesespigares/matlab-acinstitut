@@ -446,6 +446,9 @@ function dibujaTraza(el, C, D, archivo) {
       if (v.borrado) return "un objeto gráfico de la clase " + code(v.c) + " que ya no existe: su figura se ha cerrado";
       return "un <b>objeto gráfico</b>, de la clase " + code(v.c) + ", de tipo " + code("handle") + ". Tiene decenas de propiedades; aquí se ven las que dicen cómo se dibuja: " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") + (v.mismo ? ". Es <b>el mismo objeto</b> que " + code(v.mismo) : "");
     }
+    if (v.objeto && v.borrado) return "un objeto de la clase " + code(v.c) + " que <b>ya no existe</b>: se ha borrado con " + code("delete") + ". El nombre sigue, pero ya no lleva a ninguna parte";
+    if (v.mapa) return "un " + code("containers.Map") + ", un mapa de claves y valores de tipo " + code("handle") + (v.campos.length ? ", con " + v.campos.length + (v.campos.length === 1 ? " clave: " : " claves: ") + v.campos.map((c, i) => code(c + " → " + dice(v.el[i]))).join(", ") : ", vacío") +
+      (v.mismo ? ". Es <b>el mismo mapa</b> que " + code(v.mismo) + ": no se ha copiado, son dos nombres para él" : "");
     if (v.objeto) {
       const ps = (v.campos || []).map(code), lp = ps.length > 1 ? ps.slice(0, -1).join(", ") + (/^[yi]/i.test(v.campos.slice(-1)[0]) ? " e " : " y ") + ps[ps.length - 1] : ps[0] || "";
       return "un objeto de la clase " + code(v.c) + (v.handle ? ", de tipo " + code("handle") : "") + (ps.length ? ", con " + (ps.length === 1 ? "la propiedad " : "las propiedades ") + lp + ": " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") : "") +
@@ -1002,6 +1005,7 @@ function dibujaTraza(el, C, D, archivo) {
   // otra variable es el mismo objeto, se marca
   function objeto(v, a) {
     const ac = a && a.objeto && a.c === v.c ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
+    if (v.borrado) return '<div class="ficha obj handle"><span class="clase">' + esc(v.c) + ' · handle</span><div class="campo"><span class="nomc">objeto borrado</span></div></div>';
     return (v.mismo ? '<span class="mismo">el mismo objeto que ' + esc(v.mismo) + "</span>" : "") +
       '<div class="ficha obj' + (v.handle ? " handle" : "") + '"><span class="clase">' + esc(v.c) + (v.handle ? " · handle" : "") + "</span>" +
       (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + valor(x, b) + "</div>"; }).join("") + "</div>";
@@ -1064,8 +1068,10 @@ function dibujaTraza(el, C, D, archivo) {
       const v = est[n], a = ant && ant[n];
       const cambio = ant && (!a || !igual(a, v));
       const comp = C.compartir ? companeras(k, d || 0, n).map(x => x.replace(/<[^>]+>/g, "")) : [];
+      const mf = mismosFuera(k, d || 0, n).map(x => x.replace(/<[^>]+>/g, ""));
       html += '<div class="vec' + (cambio ? " cambia" : "") + '"><div class="vec-cab"><span class="nom">' + esc(n) + '</span><span class="tipo" title="' + esc(CLASES[v.c] || v.c) + '">' + esc(v.c) + '</span><span class="tam">' + tamTxt(v) + "</span></div>" +
-        (comp.length ? '<span class="comparte">comparte memoria con ' + esc(yLista(comp)) + "</span>" : "") + valor(v, a) + "</div>";
+        (comp.length ? '<span class="comparte">comparte memoria con ' + esc(yLista(comp)) + "</span>" : "") +
+        (mf.length ? '<span class="mismo">el mismo objeto que ' + esc(yLista(mf)) + "</span>" : "") + valor(v, a) + "</div>";
     }
     return html;
   }
@@ -1170,13 +1176,39 @@ function dibujaTraza(el, C, D, archivo) {
     return txt;
   }
 
+  // Handles (capítulo 19): el mismo objeto en dos ámbitos lleva el mismo hid
+  function mismosFuera(i, d, n) {
+    const x = ambito(P[i], d)[n];
+    if (!x || x.hid === undefined) return [];
+    const M = P[i].marcos || [], out = [];
+    for (let e = 0; e <= M.length; e++) {
+      if (e === d) continue;
+      const est = ambito(P[i], e);
+      for (const m of Object.keys(est)) if (est[m] && est[m].hid === x.hid) out.push(code(m) + (e === 0 ? " (la del programa principal)" : " (la de dentro de " + code(M[e - 1].nombre) + ")"));
+    }
+    return out;
+  }
+  function narraHandles(i) {
+    if (i === 0) return "";
+    const p = P[i], a = P[i - 1], d = (p.marcos || []).length;
+    if (p.tipo === "llamada") {
+      const m = p.marcos[d - 1], h = (m.orden || []).filter(n => mismosFuera(i, d, n).length);
+      return h.length ? " Ojo: " + yLista(h.map(n => code(n) + " es un " + code("handle") + ": no es una copia, sino <b>el mismo objeto</b> que " + yLista(mismosFuera(i, d, n)))) + ". Lo que la función le haga se verá fuera." : "";
+    }
+    if (p.tipo !== "linea" || !d) return "";
+    const ahora = E(p), antes = antesDe(a, p).est;
+    const cambian = Object.keys(ahora).filter(n => antes[n] && ahora[n].hid !== undefined && !igual(ahora[n], antes[n]));
+    const fuera = [...new Set(cambian.flatMap(n => mismosFuera(i, d, n)))];
+    return fuera.length ? " Y " + yLista(fuera) + (fuera.length === 1 ? " cambia" : " cambian") + " a la vez: es el mismo objeto, no una copia." : "";
+  }
+
   function pinta() {
     const p = P[k], prev = P[Math.max(0, k - 1)];
     el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error", "espera"));
     (p.marcos || []).forEach(m => { const ln = el.querySelector('.ln[data-n="' + m.desde + '"]'); if (ln && m.desde !== p.linea) ln.classList.add("espera"); });
     if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
     q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
-    q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k);
+    q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k) + narraHandles(k);
     q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
     const con = q(".tz-consola");
     // los avisos (Warning: …) van en su color y parten la línea, como los errores; el resto, tal cual
