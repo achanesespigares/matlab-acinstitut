@@ -9,7 +9,7 @@ subtitle: Resolver sistemas de ecuaciones con un solo signo
 
 ## Punto de partida
 
-Dos entradas de cine y una palomitas cuestan 5 euros; una entrada cuesta un euro más que las palomitas. ¿Cuánto vale cada cosa? Es un sistema de dos ecuaciones con dos incógnitas, de los que se resuelven en el instituto despejando y sustituyendo. Con dos incógnitas se hace a mano. Con mil, que es lo normal en ingeniería, en física o en una red eléctrica, no.
+Dos entradas de cine y unas palomitas cuestan 5 euros; una entrada cuesta un euro más que las palomitas. ¿Cuánto vale cada cosa? Es un sistema de dos ecuaciones con dos incógnitas, de los que se resuelven en el instituto despejando y sustituyendo. Con dos incógnitas se hace a mano. Con mil, que es lo normal en ingeniería, en física o en una red eléctrica, no.
 
 ## La pregunta
 
@@ -30,7 +30,7 @@ $$
 
 Resolver el sistema es encontrar el `x` que cumple `A * x = b`. Con números sería dividir: si `3x = 6`, entonces `x = 6 / 3`. Con matrices, MATLAB tiene un operador que hace justo eso, la **barra invertida**: `x = A \ b`. Se lee «`A` divide a `b` por la izquierda», porque `A` está a la izquierda de `x` en la ecuación.
 
-La barra invertida es el corazón de MATLAB. Cleve Moler lo creó a finales de los años setenta para que sus alumnos pudieran usar LINPACK y EISPACK sin escribir Fortran, y esas dos bibliotecas eran justo de álgebra lineal: resolver sistemas y calcular autovalores.
+La barra invertida es el corazón de MATLAB. Cleve Moler creó MATLAB a finales de los años setenta para que sus alumnos pudieran usar LINPACK y EISPACK sin escribir Fortran, y esas dos bibliotecas eran justo de álgebra lineal: resolver sistemas y calcular autovalores.
 
 :::{important} Resolver, no invertir
 `A \ b` no calcula la inversa de `A`. Mira cómo es la matriz y elige el método que mejor la aprovecha: para una matriz cuadrada cualquiera, la eliminación de Gauss con intercambio de filas (la factorización LU); para una rectangular, mínimos cuadrados. Es más rápido y más exacto que `inv(A) * b`. Y si el sistema no tiene solución única, avisa.
@@ -57,7 +57,7 @@ comprueba = A * x
 
 La solución es `x = [2; 1]`: la primera incógnita vale 2 y la segunda, 1. En el cine, cada entrada cuesta 2 euros y las palomitas, 1. Y `A * x` devuelve `[5; 1]`, que es `b`: la solución cumple las dos ecuaciones.
 
-Fíjate en que `b` es un vector **columna**, como `x`. Con una fila, `A \ [5 1]` daría un error, porque `A` tiene 2 filas y la fila, 1.
+Fíjate en que `b` es un vector **columna**, como `x`. Con una fila, `A \ [5 1]` da un error, *Matrix dimensions must agree*, porque `A` tiene 2 filas y la fila, 1.
 
 ### 2 · La inversa, y por qué no hace falta
 
@@ -97,7 +97,7 @@ x = A \ [3; 6]
 {"archivo":"datos/trazas/11-algebra-lineal-3.json","config":{"etiqueta":"rank · matriz singular · aviso","idea":"Las dos ecuaciones dicen lo mismo, así que en realidad solo hay una. El rango es 1 y el determinante 0: la matriz es singular. A \\ b avisa en la ventana de comandos.","titulo":"Dos ecuaciones que son una"}}
 ```
 
-La segunda ecuación es la primera multiplicada por 2: no añade nada. El **rango** de `A`, el número de filas que de verdad son distintas, es 1, y el determinante es 0. Se dice que `A` es **singular**: no tiene inversa, y el sistema tiene infinitas soluciones, o ninguna, según sea `b`. Este, con `b = [3; 6]`, tiene infinitas: cualquier par con `x₁ + 2x₂ = 3`.
+La segunda ecuación es la primera multiplicada por 2: no añade nada. El **rango** de `A`, el número de filas que no se pueden sacar combinando las otras, es 1, y el determinante es 0. Se dice que `A` es **singular**: no tiene inversa, y el sistema tiene infinitas soluciones, o ninguna, según sea `b`. Este, con `b = [3; 6]`, tiene infinitas: cualquier par con `x₁ + 2x₂ = 3`.
 
 MATLAB lo detecta y escribe un aviso, un *warning*, en la ventana de comandos: *Matrix is singular to working precision*. Un aviso no para el programa, como haría un error, pero dice que el resultado no es de fiar. Y no lo es: `x` sale `[NaN; NaN]`, *Not a Number*, que no es ningún número. Si ves este aviso, no uses la `x`: revisa las ecuaciones.
 
