@@ -181,7 +181,7 @@ elseif strcmp(pal, 'for')
 elseif any(strcmp(t, {'else', 'otherwise'})) || strcmp(pal, 'case')
     s = sprintf('%s, T__a(%d); T__(%d);', t, n, n);
 elseif strcmp(t, 'return') && ~isempty(fn)
-    s = sprintf('T__a(%d); T__(%d); T__fin(%d, %s); return', n, n, n, celda(fn.salidas));
+    s = sprintf('T__a(%d); T__fin(%d, %s); return', n, n, celda(fn.salidas));   % un solo paso: el de salir
 elseif any(strcmp(t, {'break', 'continue', 'return'}))
     s = sprintf('T__a(%d); T__(%d); %s', n, n, t);
 elseif any(strcmp(t, {'end', 'try'})) || strcmp(pal, 'switch')
