@@ -1,0 +1,463 @@
+{
+  "codigo": "p = struct('x', 3, 'y', 4);\nd = sqrt(p.x^2 + p.y^2)\ncampo = 'y';\np.(campo) = 10\nexiste = isfield(p, 'z')\np = rmfield(p, 'x')",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    x: 3\n    y: 4\n\n"
+        }
+      },
+      "orden": [
+        "p"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    x: 3\n    y: 4\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        }
+      },
+      "orden": [
+        "p",
+        "d"
+      ],
+      "salida": "\nd =\n\n     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "texto": "    x: 3\n    y: 4\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "campo": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "y"
+          ],
+          "texto": "y\n"
+        }
+      },
+      "orden": [
+        "p",
+        "d",
+        "campo"
+      ],
+      "salida": "\nd =\n\n     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "texto": "    x: 3\n    y: 10\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "campo": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "y"
+          ],
+          "texto": "y\n"
+        }
+      },
+      "orden": [
+        "p",
+        "d",
+        "campo"
+      ],
+      "salida": "\nd =\n\n     5\n\n\np = \n\n  struct with fields:\n\n    x: 3\n    y: 10\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "texto": "    x: 3\n    y: 10\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "campo": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "y"
+          ],
+          "texto": "y\n"
+        },
+        "existe": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "p",
+        "d",
+        "campo",
+        "existe"
+      ],
+      "salida": "\nd =\n\n     5\n\n\np = \n\n  struct with fields:\n\n    x: 3\n    y: 10\n\n\nexiste =\n\n  logical\n\n   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "p": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "texto": "    y: 10\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "campo": {
+          "c": "char",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "y"
+          ],
+          "texto": "y\n"
+        },
+        "existe": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "p",
+        "d",
+        "campo",
+        "existe"
+      ],
+      "salida": "\nd =\n\n     5\n\n\np = \n\n  struct with fields:\n\n    x: 3\n    y: 10\n\n\nexiste =\n\n  logical\n\n   0\n\n\np = \n\n  struct with fields:\n\n    y: 10\n\n"
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "codigo": "ficha = {'Ana', [7 5 9], 17};\nn = numel(ficha)\nnombre = ficha{1}\ncaja = ficha(1)\nnotas = ficha{2};\nficha{4} = true",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}\n\n"
+        }
+      },
+      "orden": [
+        "ficha"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "ficha",
+        "n"
+      ],
+      "salida": "\nn =\n\n     3\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "Ana"
+          ],
+          "texto": "Ana\n"
+        }
+      },
+      "orden": [
+        "ficha",
+        "n",
+        "nombre"
+      ],
+      "salida": "\nn =\n\n     3\n\n\nnombre =\n\n    'Ana'\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "Ana"
+          ],
+          "texto": "Ana\n"
+        },
+        "caja": {
+          "c": "cell",
+          "tam": [
+            1,
+            1
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            }
+          ],
+          "texto": "    {'Ana'}\n\n"
+        }
+      },
+      "orden": [
+        "ficha",
+        "n",
+        "nombre",
+        "caja"
+      ],
+      "salida": "\nn =\n\n     3\n\n\nnombre =\n\n    'Ana'\n\n\ncaja =\n\n  1×1 cell array\n\n    {'Ana'}\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "Ana"
+          ],
+          "texto": "Ana\n"
+        },
+        "caja": {
+          "c": "cell",
+          "tam": [
+            1,
+            1
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            }
+          ],
+          "texto": "    {'Ana'}\n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "7",
+            "5",
+            "9"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9"
+          ],
+          "texto": "     7     5     9\n\n"
+        }
+      },
+      "orden": [
+        "ficha",
+        "n",
+        "nombre",
+        "caja",
+        "notas"
+      ],
+      "salida": "\nn =\n\n     3\n\n\nnombre =\n\n    'Ana'\n\n\ncaja =\n\n  1×1 cell array\n\n    {'Ana'}\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "ficha": {
+          "c": "cell",
+          "tam": [
+            1,
+            4
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            },
+            {
+              "c": "logical",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "   1\n\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {[7 5 9]}    {[17]}    {[1]}\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "nombre": {
+          "c": "char",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "Ana"
+          ],
+          "texto": "Ana\n"
+        },
+        "caja": {
+          "c": "cell",
+          "tam": [
+            1,
+            1
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            }
+          ],
+          "texto": "    {'Ana'}\n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "7",
+            "5",
+            "9"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9"
+          ],
+          "texto": "     7     5     9\n\n"
+        }
+      },
+      "orden": [
+        "ficha",
+        "n",
+        "nombre",
+        "caja",
+        "notas"
+      ],
+      "salida": "\nn =\n\n     3\n\n\nnombre =\n\n    'Ana'\n\n\ncaja =\n\n  1×1 cell array\n\n    {'Ana'}\n\n\nficha =\n\n  1×4 cell array\n\n    {'Ana'}    {[7 5 9]}    {[17]}    {[1]}\n\n"
+    }
+  ]
+}

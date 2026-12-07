@@ -1,0 +1,853 @@
+{
+  "codigo": "nombres = {'Ana', 'Luis', 'Marta'};\nlargos = zeros(1, 3);\nfor k = 1:numel(nombres)\n    largos(k) = numel(nombres{k});\nend\nlargos\notra = cellfun(@numel, nombres)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        }
+      },
+      "orden": [
+        "nombres"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "     0     0     0\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "0",
+            "0",
+            "0"
+          ],
+          "texto": "     0     0     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "3",
+            "0",
+            "0"
+          ],
+          "texto": "     3     0     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "0",
+            "0"
+          ],
+          "vc": [
+            "3",
+            "0",
+            "0"
+          ],
+          "texto": "     3     0     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "0"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "0"
+          ],
+          "texto": "     3     4     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "0"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "0"
+          ],
+          "texto": "     3     4     0\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "5"
+          ],
+          "texto": "     3     4     5\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "5"
+          ],
+          "texto": "     3     4     5\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k"
+      ],
+      "salida": "\nlargos =\n\n     3     4     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "nombres": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "Marta"
+              ],
+              "texto": "Marta\n"
+            }
+          ],
+          "texto": "    {'Ana'}    {'Luis'}    {'Marta'}\n\n"
+        },
+        "largos": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "5"
+          ],
+          "texto": "     3     4     5\n\n"
+        },
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "otra": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "3",
+            "4",
+            "5"
+          ],
+          "vc": [
+            "3",
+            "4",
+            "5"
+          ],
+          "texto": "     3     4     5\n\n"
+        }
+      },
+      "orden": [
+        "nombres",
+        "largos",
+        "k",
+        "otra"
+      ],
+      "salida": "\nlargos =\n\n     3     4     5\n\n\notra =\n\n     3     4     5\n\n"
+    }
+  ]
+}

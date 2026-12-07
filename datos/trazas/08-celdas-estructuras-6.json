@@ -1,0 +1,1278 @@
+{
+  "codigo": "punto.x = 1;\npunto.y = 2;\notro = punto;\notro.x = 100;\npunto.x\np2 = mueve(punto, 5)\n\nfunction p = mueve(p, d)\n    p.x = p.x + d;\n    p.y = p.y + d;\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "texto": "    x: 1\n\n"
+        }
+      },
+      "orden": [
+        "punto"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        }
+      },
+      "orden": [
+        "punto"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 8,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "mueve",
+          "linea": 8,
+          "desde": 6,
+          "nargout": 1,
+          "vars": {
+            "p": {
+              "c": "struct",
+              "tam": [
+                1,
+                1
+              ],
+              "campos": [
+                "x",
+                "y"
+              ],
+              "el": [
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "1"
+                  ],
+                  "vc": [
+                    "1"
+                  ],
+                  "texto": "     1\n\n"
+                },
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "2"
+                  ],
+                  "vc": [
+                    "2"
+                  ],
+                  "texto": "     2\n\n"
+                }
+              ],
+              "texto": "    x: 1\n    y: 2\n\n"
+            },
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          },
+          "orden": [
+            "p",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 9,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "mueve",
+          "linea": 8,
+          "desde": 6,
+          "nargout": 1,
+          "vars": {
+            "p": {
+              "c": "struct",
+              "tam": [
+                1,
+                1
+              ],
+              "campos": [
+                "x",
+                "y"
+              ],
+              "el": [
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "6"
+                  ],
+                  "vc": [
+                    "6"
+                  ],
+                  "texto": "     6\n\n"
+                },
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "2"
+                  ],
+                  "vc": [
+                    "2"
+                  ],
+                  "texto": "     2\n\n"
+                }
+              ],
+              "texto": "    x: 6\n    y: 2\n\n"
+            },
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          },
+          "orden": [
+            "p",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "mueve",
+          "linea": 8,
+          "desde": 6,
+          "nargout": 1,
+          "vars": {
+            "p": {
+              "c": "struct",
+              "tam": [
+                1,
+                1
+              ],
+              "campos": [
+                "x",
+                "y"
+              ],
+              "el": [
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "6"
+                  ],
+                  "vc": [
+                    "6"
+                  ],
+                  "texto": "     6\n\n"
+                },
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "7"
+                  ],
+                  "vc": [
+                    "7"
+                  ],
+                  "texto": "     7\n\n"
+                }
+              ],
+              "texto": "    x: 6\n    y: 7\n\n"
+            },
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          },
+          "orden": [
+            "p",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 11,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "salidas": [
+        "p"
+      ],
+      "marcos": [
+        {
+          "nombre": "mueve",
+          "linea": 8,
+          "desde": 6,
+          "nargout": 1,
+          "vars": {
+            "p": {
+              "c": "struct",
+              "tam": [
+                1,
+                1
+              ],
+              "campos": [
+                "x",
+                "y"
+              ],
+              "el": [
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "6"
+                  ],
+                  "vc": [
+                    "6"
+                  ],
+                  "texto": "     6\n\n"
+                },
+                {
+                  "c": "double",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "v": [
+                    "7"
+                  ],
+                  "vc": [
+                    "7"
+                  ],
+                  "texto": "     7\n\n"
+                }
+              ],
+              "texto": "    x: 6\n    y: 7\n\n"
+            },
+            "d": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          },
+          "orden": [
+            "p",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "punto": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 1\n    y: 2\n\n"
+        },
+        "otro": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    x: 100\n    y: 2\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "p2": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7"
+              ],
+              "vc": [
+                "7"
+              ],
+              "texto": "     7\n\n"
+            }
+          ],
+          "texto": "    x: 6\n    y: 7\n\n"
+        }
+      },
+      "orden": [
+        "punto",
+        "otro",
+        "ans",
+        "p2"
+      ],
+      "salida": "\nans =\n\n     1\n\n\np2 = \n\n  struct with fields:\n\n    x: 6\n    y: 7\n\n"
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "codigo": "alumno.nombre = 'Ana';\nalumno.notas = [7 5 9];\nalumno.edad = 17;\nalumno\nm = mean(alumno.notas)\nalumno.edad = alumno.edad + 1;\ncampos = fieldnames(alumno)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n\n"
+        }
+      },
+      "orden": [
+        "alumno"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n\n"
+        }
+      },
+      "orden": [
+        "alumno"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n"
+        }
+      },
+      "orden": [
+        "alumno"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n"
+        }
+      },
+      "orden": [
+        "alumno"
+      ],
+      "salida": "\nalumno = \n\n  struct with fields:\n\n    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "17"
+              ],
+              "vc": [
+                "17"
+              ],
+              "texto": "    17\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        }
+      },
+      "orden": [
+        "alumno",
+        "m"
+      ],
+      "salida": "\nalumno = \n\n  struct with fields:\n\n    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n\nm =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "18"
+              ],
+              "vc": [
+                "18"
+              ],
+              "texto": "    18\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 18\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        }
+      },
+      "orden": [
+        "alumno",
+        "m"
+      ],
+      "salida": "\nalumno = \n\n  struct with fields:\n\n    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n\nm =\n\n     7\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "alumno": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "nombre",
+            "notas",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "7",
+                "5",
+                "9"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9"
+              ],
+              "texto": "     7     5     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "18"
+              ],
+              "vc": [
+                "18"
+              ],
+              "texto": "    18\n\n"
+            }
+          ],
+          "texto": "    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 18\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "campos": {
+          "c": "cell",
+          "tam": [
+            3,
+            1
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                6
+              ],
+              "v": [
+                "nombre"
+              ],
+              "texto": "nombre\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "notas"
+              ],
+              "texto": "notas\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "edad"
+              ],
+              "texto": "edad\n"
+            }
+          ],
+          "texto": "    {'nombre'}\n    {'notas' }\n    {'edad'  }\n\n"
+        }
+      },
+      "orden": [
+        "alumno",
+        "m",
+        "campos"
+      ],
+      "salida": "\nalumno = \n\n  struct with fields:\n\n    nombre: 'Ana'\n     notas: [7 5 9]\n      edad: 17\n\n\nm =\n\n     7\n\n\ncampos =\n\n  3×1 cell array\n\n    {'nombre'}\n    {'notas' }\n    {'edad'  }\n\n"
+    }
+  ]
+}
