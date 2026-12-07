@@ -76,6 +76,8 @@ x2 = A \ b
 
 El **determinante** de `A` es −3, distinto de cero: `A` tiene inversa, y el sistema, una sola solución. `inv(A)` calcula esa inversa, y `inv(A) * b` da la misma solución que antes.
 
+O casi la misma. Fíjate en cómo las escribe MATLAB: `x2` sale `2` y `1`, y `x1`, `2.0000` y `1.0000`. Esos ceros de más delatan que `x1` no es exactamente 2 y 1. La inversa tiene tercios, y un tercio no cabe exacto en un `double`: el redondeo, diminuto, se cuela en la solución.
+
 Entonces, ¿por qué no usar siempre la inversa? Porque calcularla cuesta más trabajo que resolver el sistema, y cada operación de más añade un poco de error de redondeo. Con una matriz de 2×2 no se nota. Con una grande, sí: la documentación de `inv` recomienda la barra invertida para resolver sistemas, porque es mejor en tiempo y en exactitud.
 
 ### 3 · Cuando no hay una solución única
@@ -95,9 +97,9 @@ x = A \ [3; 6]
 {"archivo":"datos/trazas/11-algebra-lineal-3.json","config":{"etiqueta":"rank · matriz singular · aviso","idea":"Las dos ecuaciones dicen lo mismo, así que en realidad solo hay una. El rango es 1 y el determinante 0: la matriz es singular. A \\ b avisa en la ventana de comandos.","titulo":"Dos ecuaciones que son una"}}
 ```
 
-La segunda ecuación es la primera multiplicada por 2: no añade nada. El **rango** de `A`, el número de filas que de verdad son distintas, es 1, y el determinante es 0. Se dice que `A` es **singular**: no tiene inversa, y el sistema tiene infinitas soluciones, o ninguna, según sea `b`.
+La segunda ecuación es la primera multiplicada por 2: no añade nada. El **rango** de `A`, el número de filas que de verdad son distintas, es 1, y el determinante es 0. Se dice que `A` es **singular**: no tiene inversa, y el sistema tiene infinitas soluciones, o ninguna, según sea `b`. Este, con `b = [3; 6]`, tiene infinitas: cualquier par con `x₁ + 2x₂ = 3`.
 
-MATLAB lo detecta y escribe un aviso, un *warning*, en la ventana de comandos: *Matrix is singular to working precision*. Un aviso no para el programa, como haría un error, pero dice que el resultado no es de fiar. Si ves este aviso, no uses la `x`: revisa las ecuaciones.
+MATLAB lo detecta y escribe un aviso, un *warning*, en la ventana de comandos: *Matrix is singular to working precision*. Un aviso no para el programa, como haría un error, pero dice que el resultado no es de fiar. Y no lo es: `x` sale `[NaN; NaN]`, *Not a Number*, que no es ningún número. Si ves este aviso, no uses la `x`: revisa las ecuaciones.
 
 ### 4 · Más ecuaciones que incógnitas: la recta que mejor se ajusta
 
@@ -136,7 +138,7 @@ comprueba = A * V(:, 2) - lambda(2) * V(:, 2)
 
 `eig(A)` da los autovalores, 1 y 3. Con dos salidas, `[V, D] = eig(A)` da también los autovectores, uno en cada **columna** de `V`, y los autovalores en la diagonal de `D`. El segundo autovector apunta en la dirección `(1, 1)`, normalizado a longitud 1: `(0.7071, 0.7071)`. Y `A` lo multiplica por 3.
 
-`comprueba` es `A * v − 3 * v`, que debería ser cero. Sale cero o casi: algún número diminuto, de 10⁻¹⁶, puede aparecer por el redondeo, como el `0.1 + 0.2` del capítulo 1. En cálculo numérico, «cero» quiere decir «muy pequeño».
+`comprueba` es `A * v − 3 * v`, que debería ser cero. Aquí sale cero exacto, pero con otras matrices puede salir algún número diminuto, de 10⁻¹⁶, por el redondeo, como el `0.1 + 0.2` del capítulo 1. En cálculo numérico, «cero» quiere decir «muy pequeño».
 
 ### 6 · Productos, longitudes y ángulos
 
@@ -174,7 +176,7 @@ err = max(abs(x - x0))
 {"archivo":"datos/trazas/11-algebra-lineal-7.json","config":{"etiqueta":"a fondo · cond · Hilbert","idea":"La matriz de Hilbert tiene inversa, pero su número de condición es enorme. Se sabe la solución, todo unos, y aun así A \\ b la da con un error de muchos millones de veces el redondeo.","titulo":"Casi singular"}}
 ```
 
-La matriz de Hilbert, `hilb(8)`, tiene en la casilla `(i, j)` el número 1/(i + j − 1). Tiene inversa, pero su número de condición es del orden de 10¹⁰. El experimento lo hace visible: se elige una solución conocida, todo unos, se calcula su `b` y se resuelve. La `x` que sale no es exactamente todo unos: se equivoca en torno a la séptima cifra decimal, millones de veces más que el redondeo de un solo número, que es de 10⁻¹⁶.
+La matriz de Hilbert, `hilb(8)`, tiene en la casilla `(i, j)` el número 1/(i + j − 1). Tiene inversa, pero su número de condición es del orden de 10¹⁰. El experimento lo hace visible: se elige una solución conocida, todo unos, se calcula su `b` y se resuelve. La `x` que sale no es exactamente todo unos: se equivoca en 4 · 10⁻⁷, en la séptima cifra decimal, millones de veces más que el redondeo de un solo número, que es de 10⁻¹⁶.
 
 La regla práctica: con un número de condición de 10ᵏ, se pierden unas `k` cifras de las 16 que tiene un `double`. Por eso, antes de fiarte de la solución de un sistema grande, mira su `cond`.
 ::::
@@ -229,13 +231,13 @@ Julia copió la barra invertida de MATLAB, con el mismo significado. En NumPy, c
 
 ## Solucionario
 
-1. Con `A = [1 1 1; 2 -1 1; 1 2 -1]` y `b = [6; 3; 2]`, `A \ b` da `[1; 2; 3]`: `x = 1`, `y = 2`, `z = 3`. `A * [1; 2; 3]` devuelve `[6; 3; 2]`.
+1. Con `A = [1 1 1; 2 -1 1; 1 2 -1]` y `b = [6; 3; 2]`, `A \ b` da `[1; 2; 3]` (MATLAB escribe `1.0000`, `2.0000` y `3.0000`, por el redondeo): `x = 1`, `y = 2`, `z = 3`. `A * [1; 2; 3]` devuelve `[6; 3; 2]`.
 
 2. `det([1 2; 3 4])` es `-2` y el rango es `2`. Como el determinante no es cero, cualquier sistema con esa matriz tiene una sola solución.
 
 3. Rango `2`. La fila del medio es la media de las otras dos: `(1 + 7) / 2 = 4`, `(2 + 8) / 2 = 5`, `(3 + 9) / 2 = 6`. La tercera fila no añade información nueva.
 
-4. `A = [ones(5, 1) t t.^2]` y `A \ y` dan `[1; 0; 1]`: la parábola es `y = 1 + t²`, y pasa exactamente por los cinco puntos.
+4. `A = [ones(5, 1) t t.^2]` y `A \ y` dan `[1; 0; 1]`: la parábola es `y = 1 + t²`, y pasa exactamente por los cinco puntos. MATLAB escribe el cero como `-0.0000`: es un número diminuto, negativo, que sale del redondeo.
 
 5. `[1; 4; 7]`, ordenados de menor a mayor. En una matriz diagonal, los autovalores son los números de la diagonal: cada eje se estira por su número.
 
@@ -243,7 +245,7 @@ Julia copió la barra invertida de MATLAB, con el mismo significado. En NumPy, c
 
 ::::{div}
 :class: afondo
-7. `cond(hilb(12))` es del orden de 10¹⁶, tanto como las cifras de un `double`. MATLAB avisa de que la matriz está cerca de ser singular, y el error de la solución pasa a ser de un orden de magnitud cercano a la propia solución: los resultados ya no son de fiar.
+7. `cond(hilb(12))` es del orden de 10¹⁶: se pierden las 16 cifras de un `double`. MATLAB avisa, *Matrix is close to singular or badly scaled*, y el error llega a 0,36 en una solución que vale 1: el resultado ya no es de fiar.
 
-8. El de `H \ b` es más pequeño, o como mucho parecido: calcular la inversa añade operaciones y redondeos, y con una matriz mal condicionada se nota.
+8. El de `H \ b` es más pequeño: 4 · 10⁻⁷, frente a 8 · 10⁻⁷ con la inversa. Calcular la inversa añade operaciones y redondeos, y con una matriz mal condicionada se nota.
 ::::

@@ -1,0 +1,238 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+x =
+
+     2
+     1
+
+
+ans =
+
+     5
+     1
+
+MATLAB:dimagree
+Matrix dimensions must agree.
+
+d =
+
+    -3
+
+
+Ai =
+
+    0.3333    0.3333
+    0.3333   -0.6667
+
+
+x1 =
+
+    2.0000
+    1.0000
+
+
+x2 =
+
+     2
+     1
+
+
+ans =
+
+     1
+
+
+ans =
+
+     0
+
+[Warning: Matrix is singular to working precision.] 
+[> In ejecuta__', '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/comprobar_todo.m', 23)" style="font-weight:bold">comprobar_todo>ejecuta__ (line 23)
+In comprobar_todo (line 8)
+In command_d5a847fa_ef27_4dd5_ac8f_909967158031 (line 1)
+] 
+
+x =
+
+   NaN
+   NaN
+
+
+msg =
+
+    'Matrix is singular to working precision.'
+
+
+id =
+
+    'MATLAB:singularMatrix'
+
+
+c =
+
+    1.0900
+    1.9400
+
+
+residuo =
+
+    0.2864
+
+
+lambda =
+
+     1
+     3
+
+
+V =
+
+   -0.7071    0.7071
+    0.7071    0.7071
+
+
+D =
+
+     1     0
+     0     3
+
+
+comprueba =
+
+     0
+     0
+
+
+p =
+
+     1
+
+
+largo =
+
+    1.4142
+
+
+angulo =
+
+   45.0000
+
+
+w =
+
+     0     0     1
+
+
+c8 =
+
+   1.5258e+10
+
+
+err8 =
+
+   4.1883e-07
+
+
+msg =
+
+  0×0 empty char array
+
+
+id =
+
+  0×0 empty char array
+
+
+err8inv =
+
+   7.7486e-07
+
+
+s1 =
+
+    1.0000
+    2.0000
+    3.0000
+
+
+ans =
+
+     6
+     3
+     2
+
+
+ans =
+
+    -2
+
+
+ans =
+
+     2
+
+
+ans =
+
+     2
+
+
+cpar =
+
+    1.0000
+   -0.0000
+    1.0000
+
+
+ans =
+
+     1
+     4
+     7
+
+
+ans =
+
+     0
+
+
+ans =
+
+    90
+
+
+c12 =
+
+   1.7086e+16
+
+[Warning: Matrix is close to singular or badly scaled. Results may be
+inaccurate. RCOND =  2.609829e-17.] 
+[> In ejecuta__', '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/comprobar_todo.m', 23)" style="font-weight:bold">comprobar_todo>ejecuta__ (line 23)
+In comprobar_todo (line 8)
+In command_d5a847fa_ef27_4dd5_ac8f_909967158031 (line 1)
+] 
+
+err12 =
+
+    0.3561
+
+
+msg =
+
+    'Matrix is close to singular or badly scaled. Results may be inaccurate. RCOND =  2.609829e-17.'
+
+
+id =
+
+    'MATLAB:nearlySingularMatrix'
+
+
+t_barra =
+
+    0.0191
+
+
+t_inv =
+
+    0.0433
+
