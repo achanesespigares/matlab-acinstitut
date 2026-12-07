@@ -274,6 +274,7 @@ const ESTILOS_M = `
 .tz .tz-img{ display:block; width:100%; max-width:480px; height:auto; margin:0 auto; }
 .tz .tz-fig-vacia{ margin:0; padding:10px 4px; font:500 13px/1.4 var(--titulo, sans-serif); color:var(--banda); }
 .tz .tz-fig.cambia{ outline:2px solid var(--acento); outline-offset:-2px; }
+.tz .escalar.largo{ white-space:normal; overflow-wrap:anywhere; max-width:100%; }
 .tz .tz-consola .aviso{ color:#FFD180; white-space:pre-wrap; overflow-wrap:anywhere; }   /* un aviso: ámbar claro sobre negro, y parte la línea */
 `;
 
@@ -1051,12 +1052,14 @@ function dibujaTraza(el, C, D, archivo) {
   }
   // Un objeto: una ficha con el nombre de su clase y sus propiedades; si es handle, se dice, y si
   // otra variable es el mismo objeto, se marca
+  // un texto largo dentro de un objeto (el mensaje de un error): entre comillas, partido en líneas, no letra a letra
+  const textoLargo = x => x && x.c === "char" && x.tam[0] === 1 && x.tam[1] > 12 ? '<span class="escalar largo">' + esc(corto(x)) + "</span>" : "";
   function objeto(v, a) {
     const ac = a && a.objeto && a.c === v.c ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
     if (v.borrado) return '<div class="ficha obj handle"><span class="clase">' + esc(v.c) + ' · handle</span><div class="campo"><span class="nomc">objeto borrado</span></div></div>';
     return (v.mismo ? '<span class="mismo">el mismo objeto que ' + esc(v.mismo) + "</span>" : "") +
       '<div class="ficha obj' + (v.handle ? " handle" : "") + (v.mapa ? " mapa" : "") + '"><span class="clase">' + esc(v.c) + (v.handle ? " · handle" : "") + "</span>" +
-      (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + valor(x, b) + "</div>"; }).join("") + "</div>";
+      (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + textoLargo(x) || valor(x, b) + "</div>"; }).join("") + "</div>";
   }
   function ficha(v, a, idx, cambia) {
     const ac = a ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
