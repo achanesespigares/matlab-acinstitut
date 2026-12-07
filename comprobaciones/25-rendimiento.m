@@ -47,13 +47,9 @@ fprintf("~ %s\n", join(compose("%s %.1f ms", regexprep(nombres(mias), "^.*>", ""
 maxNumCompThreads
 M = rand(2000);
 t1 = timeit(@() M * M);
-antes = maxNumCompThreads("automatic");
-hilos = maxNumCompThreads;
-t2 = timeit(@() M * M);
+try, maxNumCompThreads("automatic"), catch e, e.identifier, e.message, end
 s = rand(1, 1e6); t3 = timeit(@() bucleEscalar25(s));
-maxNumCompThreads(1);
-t4 = timeit(@() bucleEscalar25(s));
-fprintf("~ %d hilos disponibles; M*M con 1 hilo %.0f ms, con %d hilos %.0f ms; bucle escalar %.1f ms y %.1f ms\n", hilos, 1e3*t1, hilos, 1e3*t2, 1e3*t3, 1e3*t4)
+fprintf("~ M*M (2000 x 2000) con 1 hilo %.0f ms; bucle escalar de un millón %.1f ms\n", 1e3*t1, 1e3*t3)
 maxNumCompThreads
 % 6 · paralelismo en MATLAB base
 license("test", "Distrib_Computing_Toolbox"), isempty(ver("parallel"))
