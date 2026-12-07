@@ -232,13 +232,27 @@ const ESTILOS_M = `
 .tz .vec-cab .tam{ font:500 11.5px/1 var(--mono); color:var(--banda); }
 .tz .escalar{ display:inline-flex; align-items:center; min-width:52px; min-height:40px; max-width:100%; box-sizing:border-box; padding:6px 10px; border:2px solid var(--tinta);
   font:600 16px/1.25 var(--mono); background:#fff; white-space:pre-wrap; overflow-wrap:anywhere; align-self:flex-start; transition:background .25s; }
-.tz .vec.cambia .escalar{ background:var(--suave); border-color:var(--acento); }
+.tz .vec.cambia > .escalar{ background:var(--suave); border-color:var(--acento); }
 .tz .exacto{ display:block; margin-top:5px; font:500 12px/1.3 var(--texto); color:var(--banda); }
 .tz .exacto code{ font:600 12px/1 var(--mono); color:var(--tinta); }
 .tz .tz-consola{ line-height:1.3; }
 .tz .fila-cas.letras .cas .v{ min-width:30px; padding:0 4px; justify-content:center; }   /* un char: una casilla por carácter */
 .tz .cas .v .esp{ color:var(--filete); }                                                /* un espacio, como ␣ */
 .tz table.mat.letras td{ min-width:24px; text-align:center; }
+/* una celda: casillas con su contenido dentro, numeradas con llaves; una estructura: una ficha de campos */
+.tz .celda{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.tz .celda.mat{ display:grid; }
+.tz .caja{ border:2px dashed var(--banda); padding:7px 8px 6px; display:flex; flex-direction:column; gap:5px; background:#fff; min-width:44px; max-width:100%; box-sizing:border-box; }
+.tz .caja.cambia{ border-color:var(--acento); background:var(--suave); }
+.tz .caja > .idx{ font:500 11.5px/1 var(--mono); color:var(--banda); align-self:center; }
+.tz .ficha{ border:2px solid var(--tinta); border-left:5px solid var(--tinta); padding:6px 9px 8px; display:flex; flex-direction:column; gap:7px; background:#fff; max-width:100%; box-sizing:border-box; }
+.tz .ficha.cambia{ border-color:var(--acento); }
+.tz .ficha > .idx{ font:500 11.5px/1 var(--mono); color:var(--banda); }
+.tz .campo{ display:flex; flex-direction:column; gap:4px; }
+.tz .campo > .nomc{ font:600 12.5px/1.2 var(--mono); color:var(--tinta); }
+.tz .campo > .nomc::before{ content:"."; color:var(--banda); }
+.tz .campo.cambia > .nomc{ color:var(--acento); }
+.tz .fichas{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
 `;
@@ -307,6 +321,8 @@ const CLASES = {
   logical: "un valor lógico: 1 es verdadero y 0 es falso",
   char: "un texto entre comillas simples: una fila de caracteres",
   string: "un texto entre comillas dobles",
+  cell: "una celda: un contenedor de casillas, y cada casilla guarda un valor de cualquier clase y tamaño",
+  struct: "una estructura: un valor con campos, cada uno con su nombre y su propio valor",
   int8: "un entero de 8 bits", int16: "un entero de 16 bits", int32: "un entero de 32 bits", int64: "un entero de 64 bits",
   uint8: "un entero sin signo de 8 bits", uint16: "un entero sin signo de 16 bits", uint32: "un entero sin signo de 32 bits", uint64: "un entero sin signo de 64 bits",
 };
@@ -393,6 +409,14 @@ function dibujaTraza(el, C, D) {
   function quees(v) {
     const dicho = CLASES[v.c] && primera[v.c] === k ? ": " + CLASES[v.c] : "";
     const deTexto = dicho ? " (" + CLASES[v.c] + ")" : "";
+    if (v.c === "cell") return numel(v) === 0 ? "una celda vacía, de " + tamTxt(v) + deTexto
+      : "una celda de " + tamTxt(v) + ", con " + numel(v) + (numel(v) === 1 ? " casilla" : " casillas") + (numel(v) <= 6 ? ", " + code(dice(v)) : "") + deTexto;
+    if (v.c === "struct") {
+      const cs = (v.campos || []).map(code), y = /^[yi]/i.test((v.campos || []).slice(-1)[0] || "") ? " e " : " y ";
+      const lc = cs.length > 1 ? cs.slice(0, -1).join(", ") + y + cs[cs.length - 1] : cs[0] || "";
+      return esEscalar(v) ? "una estructura con " + (cs.length === 1 ? "el campo " : "los campos ") + lc + deTexto
+        : "un vector de " + numel(v) + " estructuras (" + tamTxt(v) + "), todas con " + (cs.length === 1 ? "el campo " : "los campos ") + lc + deTexto;
+    }
     if (v.c === "char" && numel(v) === 0) return "un " + code("char") + " vacío, sin ningún carácter, de " + tamTxt(v) + deTexto;
     if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v)) + deTexto;
     if (v.c === "char" && v.tam.length === 2) return "una matriz de caracteres de " + v.tam[0] + " filas y " + v.tam[1] + " columnas, con un texto en cada fila: " + v.v.map(f => code("'" + f + "'")).join(", ") + deTexto;
@@ -490,25 +514,67 @@ function dibujaTraza(el, C, D) {
     const calla = /;\s*$/.test(lt);
     let txt = "";
     const escribe = /^(disp|fprintf)\s*\(/.test(lt);
+    // a.campo = …, a(k).campo = … y a.(nombre) = …
+    const asigCampo = lt.match(/^([A-Za-z]\w*)(?:\((\d+)\))?\.(?:([A-Za-z]\w*)|\(([A-Za-z]\w*)\))\s*=(?!=)/);
+    const asigLlave = !asigCampo && lt.match(/^([A-Za-z]\w*)\{(.+)\}\s*=(?!=)/);
+    const leeLlave = lt.match(/^([A-Za-z]\w*)\s*=\s*([A-Za-z]\w*)\{(.+)\}\s*;?$/);
+    const leeCampo = lt.match(/^([A-Za-z]\w*)\s*=\s*([A-Za-z]\w*)(?:\(([A-Za-z]\w*|\d+)\))?\.([A-Za-z]\w*)\s*;?$/);
+    const campoDe = (v, k, c) => { if (!v || v.c !== "struct" || !v.el) return null; const sv = k ? (esEscalar(v) ? (k === 1 ? v : null) : v.el[k - 1]) : v; if (!sv || !sv.campos) return null; const i = sv.campos.indexOf(c); return i < 0 ? null : sv.el[i]; };
     if (escribe) {
       const nuevo = (p.salida || "").slice((a.salida || "").length).replace(/^\n+|\n+$/g, "");
       txt = code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) : "") + ". No crea ni cambia ninguna variable.";
+    } else if (asigCampo && est[asigCampo[1]]) {
+      const n = asigCampo[1], k = asigCampo[2] ? +asigCampo[2] : 0, v = est[n], b = ant[n];
+      const c = asigCampo[3] || (est[asigCampo[4]] && est[asigCampo[4]].v ? est[asigCampo[4]].v[0] : asigCampo[4]);
+      const nuevo = campoDe(v, k, c), viejo = campoDe(b, k, c), quien = code(n + (k ? "(" + k + ")" : "") + "." + c);
+      const dinamico = asigCampo[4] ? " El nombre del campo sale de la variable " + code(asigCampo[4]) + ", que vale " + code(corto(est[asigCampo[4]])) + ": son los <b>campos dinámicos</b>, " + code(n + ".(" + asigCampo[4] + ")") + "." : "";
+      if (!b) txt = "Se crea " + code(n) + ", " + (k ? "un vector de estructuras de " + tamTxt(v) : "una estructura") + ", con su primer campo: " + quien + " = " + code(nuevo ? dice(nuevo) : "") + ".";
+      else if (b.c === "struct" && numel(v) > numel(b)) txt = code(n) + " crece de " + numel(b) + " a " + numel(v) + " elementos. El elemento " + code("(" + k + ")") + " es nuevo y tiene los mismos campos que los demás: " + quien + " vale " + code(nuevo ? dice(nuevo) : "") + ", y los campos que no se han asignado quedan vacíos, " + code("[]") + ".";
+      else if (b.c === "struct" && !(b.campos || []).includes(c)) txt = "Se añade a " + code(n) + " el campo " + code(c) + ": " + quien + " = " + code(nuevo ? dice(nuevo) : "") + "." + (!esEscalar(v) ? " En un vector de estructuras, todos los elementos tienen los mismos campos: los demás también lo reciben, vacío." : "");
+      else txt = "Cambia el campo " + quien + ": valía " + code(viejo ? dice(viejo) : "") + " y ahora vale " + code(nuevo ? dice(nuevo) : "") + ". Los demás campos siguen igual.";
+      txt += dinamico;
+    } else if (asigLlave && est[asigLlave[1]]) {
+      const n = asigLlave[1], v = est[n], b = ant[n], i = asigLlave[2].trim();
+      const dentro = /^\d+$/.test(i) && v.el ? v.el[+i - 1] : null, que = dentro ? code(dice(dentro)) : "el valor";
+      if (!b) txt = "Se crea " + code(n) + ", una celda, al llenar su casilla " + code("{" + i + "}") + " con " + que + ".";
+      else if (!igual(b.tam, v.tam)) txt = code(n) + " no tenía la casilla " + code("{" + i + "}") + ", así que <b>crece</b>: pasa de " + tamTxt(b) + " a " + tamTxt(v) + ", y en la casilla nueva se guarda " + que + "." + (numel(v) - numel(b) > 1 ? " Las casillas que quedan en medio se llenan con " + code("[]") + "." : "");
+      else txt = "Con llaves se cambia el <b>contenido</b> de la casilla " + code("{" + i + "}") + " de " + code(n) + ": ahora guarda " + que + ".";
+    } else if (leeLlave && ant[leeLlave[2]] && ant[leeLlave[2]].c === "cell") {
+      const v = est[leeLlave[1]];
+      txt = "Con llaves, se saca lo que hay <b>dentro</b> de la casilla " + code("{" + leeLlave[3] + "}") + " de " + code(leeLlave[2]) + ", y se guarda en " + code(leeLlave[1]) + ": " + quees(v) + ".";
+    } else if (leeCampo && ant[leeCampo[2]] && ant[leeCampo[2]].c === "struct") {
+      const v = est[leeCampo[1]], ix = leeCampo[3], kk = ix ? (/^\d+$/.test(ix) ? ix : ant[ix] ? corto(ant[ix]) : ix) : null;
+      txt = "Se lee el campo " + code(leeCampo[4]) + (kk ? " del elemento " + code("(" + kk + ")") : "") + " de " + code(leeCampo[2]) + (ix && !/^\d+$/.test(ix) ? " (" + code(ix) + " vale " + code(kk) + ")" : "") + ", y se guarda en " + code(leeCampo[1]) + ": " + code(dice(v)) + ".";
+    } else if (/^[A-Za-z]\w*\s*=\s*\[\s*[A-Za-z]\w*\.[A-Za-z]\w*\s*\]\s*;?$/.test(lt)) {
+      const [, n, s2, c] = lt.match(/^([A-Za-z]\w*)\s*=\s*\[\s*([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\]/);
+      txt = "Con un vector de estructuras, " + code(s2 + "." + c) + " da el campo " + code(c) + " de todos los elementos, uno detrás de otro, y los corchetes los juntan: " + code(n) + " es " + code(dice(est[n])) + ".";
     } else if (asig) {
       const n = asig[1], v = est[n], b = ant[n];
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
       const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
-      if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
+      if (!b && deVar && ant[lee[1]].c === "cell") txt = "Con paréntesis, se toma la casilla " + code("(" + lee[2] + ")") + " de " + code(lee[1]) + " <b>con su caja</b>: " + code(n) + " es otra celda, de " + tamTxt(v) + (v.el && v.el[0] && numel(v) === 1 ? ", que guarda " + code(dice(v.el[0])) : "") + ". Para sacar lo que hay dentro, se usan llaves: " + code(lee[1] + "{" + lee[2] + "}") + ".";
+      else if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
+      else if (!b && /^[A-Za-z]\w*\s*=\s*[A-Za-z]\w*\s*;?$/.test(lt) && ant[lt.split("=")[1].replace(";", "").trim()]) {
+        const m = lt.split("=")[1].replace(";", "").trim();
+        txt = "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
+      }
       else if (!b) {
         txt = "Se crea " + code(n) + ": " + quees(v) + ".";
         // dentro de una función, una variable que se llama como una del programa principal es otra
         if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
       }
       else if (!igual(b, v) && !esEscalar(v) && v.c !== "char" && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
+      else if (b.c === "struct" && v.c === "struct" && esEscalar(b) && esEscalar(v) && !igual(b.campos, v.campos)) {
+        const fuera = (b.campos || []).filter(c => !(v.campos || []).includes(c)), dentro = (v.campos || []).filter(c => !(b.campos || []).includes(c));
+        txt = code(n) + (fuera.length ? " pierde " + (fuera.length === 1 ? "el campo " : "los campos ") + fuera.map(code).join(", ") : "") + (fuera.length && dentro.length ? " y " : "") + (dentro.length ? " gana " + (dentro.length === 1 ? "el campo " : "los campos ") + dentro.map(code).join(", ") : "") + ": ahora es " + quees(v) + ".";
+      }
       else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
     } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
-      const ns = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(x => x && x !== "~");
-      txt = "La función devuelve " + ns.length + " resultados, y cada uno va a su nombre: " + ns.filter(m => est[m]).map(m => code(m) + " = " + code(dice(est[m]))).join(" y ") + ".";
+      const todos = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(Boolean), ns = todos.filter(x => x !== "~");
+      const tiradas = todos.map((x, i) => x === "~" ? i + 1 : 0).filter(Boolean), ord = ["", "primero", "segundo", "tercero", "cuarto"];
+      txt = "Se piden " + todos.length + " resultados" + (tiradas.length ? "; " + tiradas.map(i => "el " + (ord[i] || i + "º")).join(" y ") + (tiradas.length === 1 ? " se tira" : " se tiran") + " con " + code("~") + ", y " + (ns.length === 1 ? "el otro va" : "los demás van") + " a su nombre: " : ", y cada uno va a su nombre: ") +
+        ns.filter(m => est[m]).map(m => code(m) + " = " + code(dice(est[m]))).join(" y ") + ".";
     } else if (asigCas && est[asigCas[1]]) {
       const n = asigCas[1], v = est[n], b = ant[n], borra = /^\[\s*\]$/.test(asigCas[3]);
       if (!b) txt = "Se crea " + code(n) + " al asignar una casilla: " + quees(v) + ".";
@@ -523,7 +589,13 @@ function dibujaTraza(el, C, D) {
         else if (trozo(asigCas[2]) && !trozo(asigCas[2]).una) txt = "Se asigna a " + trozo(asigCas[2]).txt + " de " + code(n) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + "; las demás siguen igual.";
         else if (trozo(asigCas[2])) txt = "Cambia " + trozo(asigCas[2]).txt + " de " + code(n) + "; las demás siguen igual.";
         else if (cambiadas.length > 1) txt = "Cambian las casillas " + code("(" + cambiadas.join(", ") + ")") + " de " + code(n) + "; las demás siguen igual.";
-        else txt = "Cambia la casilla " + code("(" + asigCas[2] + ")") + " de " + code(n) + (v.c === "char" ? ", que ahora es " + code(corto(v)) : "") + "; las demás siguen igual.";
+        else {
+          // con una variable como índice, se dice qué casilla es: «(k), la (2)»
+          const iv = asigCas[2].trim(), varI = /^[A-Za-z]\w*$/.test(iv) && ant[iv] && esEscalar(ant[iv]) ? corto(ant[iv]) : null;
+          const k = cambiadas[0], nuevo = v.vc && k ? (v.v[k - 1].length <= 7 ? v.v[k - 1] : v.vc[k - 1]) : null;
+          txt = "Cambia la casilla " + code("(" + iv + ")") + " de " + code(n) + (varI ? ", que es la " + code("(" + varI + ")") + " porque " + code(iv) + " vale " + code(varI) : "") +
+            (v.c === "char" ? ", que ahora es " + code(corto(v)) : nuevo !== null ? ": ahora vale " + code(nuevo) : "") + "; las demás siguen igual.";
+        }
       }
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
       const gemelas = b ? nombres(ant, va.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
@@ -582,7 +654,10 @@ function dibujaTraza(el, C, D) {
   // una matriz pequeña de números, escrita como en MATLAB: [7 5 9; 6 8 4]
   const matLit = v => v.vc && v.tam.length === 2 && v.tam[0] > 1 && v.tam[1] > 1 && v.tam[0] <= 5 && v.tam[1] <= 6 && v.v
     ? "[" + Array.from({ length: v.tam[0] }, (_, i) => Array.from({ length: v.tam[1] }, (_, j) => { const k = i + j * v.tam[0]; return v.v[k].length <= 7 ? v.v[k] : v.vc[k]; }).join(" ")).join("; ") + "]" : null;
-  const dice = v => esEscalar(v) || (v.c === "char" && v.tam[0] === 1) ? corto(v) : lista(v) || matLit(v) || tamTxt(v);
+  const dice = v => v.c === "cell" ? (v.el && numel(v) <= 6 && v.el.length === numel(v) ? "{" + v.el.map(dice).join(v.tam[0] > 1 && v.tam[1] === 1 ? "; " : ", ") + "}" : "una celda de " + tamTxt(v))
+    : v.c === "struct" ? (esEscalar(v) ? "una estructura con " + (v.campos || []).length + " campos" : "un vector de " + numel(v) + " estructuras")
+    : v.vc && numel(v) === 0 ? "[]"
+    : esEscalar(v) || (v.c === "char" && v.tam[0] === 1) ? corto(v) : lista(v) || matLit(v) || tamTxt(v);
   function celdas(v, a) {
     // en un vector, cada casilla con su número tal cual (6.5, 8) si es corto; si no, como lo enseña MATLAB (0.3000)
     const vals = (v.vc || v.v || []).map((x, i) => v.c === "string" ? (x === "<missing>" ? x : '"' + x + '"') : v.vc && v.v[i] && v.v[i].length <= 7 && v.c !== "logical" ? v.v[i] : x);
@@ -620,7 +695,39 @@ function dibujaTraza(el, C, D) {
     return h + "</tbody></table></div>";
   }
 
+  // Una celda: una caja por casilla, con su contenido dentro y su número entre llaves
+  function celda(v, a) {
+    const els = v.el || [], ant = a && a.c === "cell" && igual(a.tam, v.tam) ? a.el || [] : null;
+    if (!numel(v)) return '<div class="otro">{} — una celda vacía, ' + tamTxt(v) + "</div>";
+    if (!v.el) return '<div class="otro">' + esc(v.texto) + "</div>";
+    const caja = (x, i, idx) => '<div class="caja' + (ant && !igual(ant[i], x) ? " cambia" : "") + '">' + valor(x, ant && ant[i]) + '<span class="idx">' + idx + "</span></div>";
+    if (v.tam.length === 2 && v.tam[0] > 1 && v.tam[1] > 1) {
+      let h = '<div class="celda mat" style="grid-template-columns:repeat(' + v.tam[1] + ', auto)">';
+      for (let i = 0; i < v.tam[0]; i++) for (let j = 0; j < v.tam[1]; j++) { const k = i + j * v.tam[0]; h += caja(els[k], k, "{" + (i + 1) + ", " + (j + 1) + "}"); }
+      return h + "</div>";
+    }
+    return '<div class="celda">' + els.map((x, i) => caja(x, i, "{" + (i + 1) + "}")).join("") + (v.el.length < numel(v) ? '<span class="otro">… y ' + (numel(v) - v.el.length) + " más</span>" : "") + "</div>";
+  }
+  // Una estructura: una ficha con cada campo y su valor; un vector de estructuras, una ficha por elemento
+  function estructura(v, a) {
+    if (!v.el) return '<div class="otro">' + esc(v.texto) + "</div>";
+    if (!esEscalar(v)) {
+      if (!numel(v)) return '<div class="otro">una estructura vacía, ' + tamTxt(v) + ", con los campos " + (v.campos || []).join(", ") + "</div>";
+      const ant = a && a.c === "struct" && !esEscalar(a) ? a.el || [] : a && a.c === "struct" && esEscalar(a) ? [a] : null;
+      return '<div class="fichas">' + v.el.map((x, i) => ficha(x, ant && ant[i], "(" + (i + 1) + ")", ant && !igual(ant[i], x))).join("") + "</div>";
+    }
+    return ficha(v, a && a.c === "struct" && esEscalar(a) ? a : null, "", false);
+  }
+  function ficha(v, a, idx, cambia) {
+    const ac = a ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
+    return '<div class="ficha' + (cambia ? " cambia" : "") + '">' + (idx ? '<span class="idx">' + idx + "</span>" : "") +
+      (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + valor(x, b) + "</div>"; }).join("") +
+      (!(v.campos || []).length ? '<p class="tz-vacio">Sin campos.</p>' : "") + "</div>";
+  }
+
   function valor(v, a) {
+    if (v.c === "cell") return celda(v, a);
+    if (v.c === "struct") return estructura(v, a);
     if (v.c === "char") return letras(v, a);
     if (v.c === "string" && esEscalar(v)) return '<span class="escalar">' + esc(corto(v)) + "</span>";
     if ((v.vc || v.c === "string") && esEscalar(v))

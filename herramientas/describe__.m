@@ -1,7 +1,9 @@
-function d = describe__(x)
+function d = describe__(x, nivel)
 % DESCRIBE__  Un valor para el visualizador: su clase (c), su tamaño (tam), sus elementos exactos
 % en orden de columnas (v), cómo los enseña la ventana de comandos uno a uno (vc) y cómo enseña
-% disp el valor entero (texto).
+% disp el valor entero (texto). Una celda o una estructura lleva además lo que tiene dentro (el),
+% descrito igual, hasta tres niveles; una estructura, sus campos (campos).
+if nargin < 2, nivel = 1; end
 MAX = 200;
 d = struct('c', class(x), 'tam', size(x));
 n = min(numel(x), MAX);
@@ -23,6 +25,21 @@ elseif isstring(x)
     d.v = cell(1, n);
     for i = 1:n
         if ismissing(x(i)), d.v{i} = '<missing>'; else, d.v{i} = char(x(i)); end
+    end
+elseif iscell(x) && nivel <= 3
+    % cada casilla, en orden de columnas
+    m = min(numel(x), 50);
+    d.el = cell(1, m);
+    for i = 1:m, d.el{i} = describe__(x{i}, nivel + 1); end
+elseif isstruct(x) && nivel <= 3
+    d.campos = fieldnames(x)';
+    if isscalar(x)                       % el valor de cada campo
+        d.el = cell(1, numel(d.campos));
+        for i = 1:numel(d.campos), d.el{i} = describe__(x.(d.campos{i}), nivel + 1); end
+    else                                 % cada elemento, como una estructura suelta
+        m = min(numel(x), 50);
+        d.el = cell(1, m);
+        for i = 1:m, d.el{i} = describe__(x(i), nivel + 1); end
     end
 end
 if numel(x) > MAX, d.mas = numel(x); end
