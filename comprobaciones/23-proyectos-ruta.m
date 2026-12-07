@@ -66,7 +66,7 @@ writelines(["function p = perimetro(r)", "p = 2*pi*r;", "end"], fullfile(raiz, "
 writelines(["function a = area(largo, ancho)", "a = largo*ancho;", "end"], fullfile(raiz, "+campo", "area.m"))
 % la carpeta + no va en la ruta: ¿qué pasa si se añade?
 lastwarn('');
-try, addpath(fullfile(raiz, "+geo")), catch e, e.identifier, limpia23(e.message, base), end
+disp(limpia23(evalc('addpath(fullfile(raiz, "+geo"))'), base))
 [aviso, idaviso] = lastwarn; limpia23(aviso, base), idaviso
 try, geo.area(2), catch e, e.identifier, e.message, end
 addpath(raiz)

@@ -160,8 +160,22 @@ ans =
 
      2
 
+Warning: Function max has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.
+
+ans =
+
+     2
+
+Warning: Function max has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.
+
+ans =
+
+     2
+
 Warning: Namespace directories not allowed in MATLAB path:
-/tmp/tp8879cb78_303f_4e46_a505_19953e9308e0/mis_cosas/+geo
+/tmp/tp0f4347e1_76ac_4dd3_89f1_186ffa990491/mis_cosas/+geo
 
 ans = 
 
