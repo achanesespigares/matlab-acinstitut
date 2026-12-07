@@ -268,7 +268,7 @@ const ESTILOS_M = `
 .tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
 .tz .tz-fig-cuerpo{ background:#fff; padding:8px; }
-.tz .tz-img{ display:block; width:100%; max-width:560px; height:auto; margin:0 auto; }
+.tz .tz-img{ display:block; width:100%; max-width:480px; height:auto; margin:0 auto; }
 .tz .tz-fig-vacia{ margin:0; padding:10px 4px; font:500 13px/1.4 var(--titulo, sans-serif); color:var(--banda); }
 .tz .tz-fig.cambia{ outline:2px solid var(--acento); outline-offset:-2px; }
 .tz .tz-consola .aviso{ color:#FFD180; white-space:pre-wrap; overflow-wrap:anywhere; }   /* un aviso: ámbar claro sobre negro, y parte la línea */

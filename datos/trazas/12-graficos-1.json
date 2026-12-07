@@ -224,7 +224,7 @@
         "y",
         "c"
       ],
-      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "salida": "",
       "figura": "12-graficos-1-5.png"
     },
     {
@@ -293,7 +293,7 @@
         "y",
         "c"
       ],
-      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "salida": "",
       "figura": "12-graficos-1-6.png"
     },
     {
@@ -362,7 +362,7 @@
         "y",
         "c"
       ],
-      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "salida": "",
       "figura": "12-graficos-1-7.png"
     }
   ]
