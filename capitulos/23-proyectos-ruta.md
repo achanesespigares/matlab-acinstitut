@@ -53,7 +53,7 @@ m = max([4 9 2])
 
 `max = 3` crea una variable que se llama como la función `max`. Las variables van las primeras en el orden de búsqueda, así que, desde ese momento, `max(...)` ya no es una llamada: es un índice.
 
-`max(1)` es la primera casilla de la variable, 3. No hay error ni aviso: el resultado está mal y nada lo dice. `max([4 9 2])` pide las casillas 4, 9 y 2 de una variable que tiene una sola, y el error es *⟦mensaje del índice⟧*. No dice nada de máximos.
+`max(1)` es la primera casilla de la variable, 3. No hay error ni aviso: el resultado está mal y nada lo dice. `max([4 9 2])` pide las casillas 4, 9 y 2 de una variable que tiene una sola, y el error es *Index exceeds the number of array elements. Index must not exceed 1.*. No dice nada de máximos.
 
 `clear max` borra la variable, y el nombre vuelve a ser de la función: `m` vale 9.
 
@@ -105,13 +105,13 @@ rmdir(carpeta, "s")
 {"archivo":"datos/trazas/23-proyectos-ruta-3.json","config":{"etiqueta":"addpath · rmpath · exist","idea":"La carpeta nueva no es la actual ni está en la ruta: MATLAB no ve doble.m. addpath la añade al principio de la ruta, y la función ya existe. rmpath la quita, y deja de existir.","titulo":"Una carpeta en la ruta"}}
 ```
 
-`tempdir` es la carpeta de archivos temporales del sistema; en Linux, `⟦tempdir⟧`. Dentro, el programa crea la carpeta `mirar23`, y `writelines` escribe en ella un archivo de tres líneas: una función, `doble`, como las del capítulo 5.
+`tempdir` es la carpeta de archivos temporales del sistema; en Linux, `/tmp/`. Dentro, el programa crea la carpeta `mirar23`, y `writelines` escribe en ella un archivo de tres líneas: una función, `doble`, como las del capítulo 5.
 
 `exist` dice qué es un nombre para MATLAB, con un número: 0 si no lo encuentra; 1 si es una variable; 2 si es un archivo en la carpeta actual o en la ruta; 5 si es una función interna de MATLAB. Al principio, `antes` vale 0: la carpeta nueva no es la actual ni está en la ruta, y MATLAB no ve el archivo.
 
 `addpath(carpeta)` la añade **al principio** de la ruta. Ahora `exist` da 2, y `doble(21)` da 42. `rmpath(carpeta)` la quita, y `doble` deja de existir: `despues` vuelve a ser 0. Al final, `rmdir(carpeta, "s")` borra la carpeta con lo que tiene dentro.
 
-`path` escribe la ruta entera: en GitHub, con MATLAB solo, son ⟦número de carpetas⟧ carpetas, casi todas de MATLAB. La carpeta actual (`pwd`) no está en la lista, pero se mira antes que ella: por eso, hasta ahora, tus funciones se encontraban solas.
+`path` escribe la ruta entera. En la máquina de GitHub en la que se comprueba este libro, con MATLAB solo, son 662 carpetas, casi todas de MATLAB. La carpeta actual (`pwd`) no está en la lista, pero se mira antes que ella: por eso, hasta ahora, tus funciones se encontraban solas.
 
 Lo que hace `addpath` dura hasta que cierras MATLAB. Para que dure, `savepath` guarda la ruta, para ti y para todos tus proyectos. Mejor es que cada proyecto diga qué carpetas necesita: lo veremos en la sección 6.
 
@@ -141,17 +141,23 @@ rmdir(carpeta, "s")
 
 La `mean` de MATLAB es un archivo, `mean.m`, en una de sus carpetas de la ruta. Al principio, es la única: `a` vale 4.
 
-`addpath` pone la carpeta nueva **delante** de todas. Ahora hay dos `mean.m`, y MATLAB ejecuta la primera que encuentra al recorrer la ruta: la nueva. `b` vale 9, el máximo, y nada avisa del cambio. ⟦¿Avisa addpath?⟧
+`addpath` pone la carpeta nueva **delante** de todas. Ahora hay dos `mean.m`, y MATLAB ejecuta la primera que encuentra al recorrer la ruta: la nueva. `b` vale 9, el máximo, y nada avisa del cambio.
 
 `which("mean")` dice qué archivo se ejecutará al escribir `mean`. Ahora es el de la carpeta `prestado23`: `mia` es verdadero. Al quitar la carpeta con `rmpath`, vuelve la de MATLAB: `c` vale 4.
 
 `which mean -all` lista todos los `mean` que hay, en el orden en que se encuentran. El primero es el que gana, y a los demás MATLAB los marca como tapados, *Shadowed*. Con la carpeta en la ruta, la lista empieza así:
 
 ```text
-⟦which mean -all⟧
+/tmp/prestado23/mean.m
+MATLABROOT/toolbox/matlab/datafun/mean.m                       % Shadowed
+MATLABROOT/toolbox/matlab/datatypes/datetime/@datetime/mean.m  % datetime method
 ```
 
+`MATLABROOT` es la carpeta donde está instalado MATLAB. La segunda línea es la `mean` de MATLAB, tapada. Después vienen cinco más, como la tercera, que no lo están: son métodos, la `mean` de una clase, como `datetime` o las tablas. MATLAB los usa cuando el argumento es de esa clase, como los métodos del capítulo 10.
+
 Si la carpeta se añade **al final** de la ruta, con `addpath(carpeta, "-end")`, la `mean` de MATLAB se encuentra antes, y es la que gana: da 4.
+
+Con las funciones internas de MATLAB, como `max` o `sum`, no pasa. Un `max.m` tuyo, sea un script o una función, no las tapa, ni en la ruta ni en la carpeta actual. MATLAB avisa al añadir la carpeta (*Function max has the same name as a MATLAB built-in*) y sigue usando la suya. Son las que, para `exist`, dan 5.
 
 ### 5 · Espacios de nombres
 
@@ -174,9 +180,9 @@ geo.area(2)
 campo.area(3, 4)
 ```
 
-`geo.area(2)` es el área del círculo de radio 2, ⟦geo.area(2)⟧, y `campo.area(3, 4)`, la del campo de 3 por 4, ⟦campo.area(3, 4)⟧. Las dos funciones se llaman `area`, y no chocan entre ellas, ni con `area`, la función de gráficos de MATLAB.
+`geo.area(2)` es el área del círculo de radio 2, 12.5664, y `campo.area(3, 4)`, la del campo de 3 por 4, 12. Las dos funciones se llaman `area`, y no chocan entre ellas, ni con `area`, la función de gráficos de MATLAB.
 
-En la ruta va la carpeta que **contiene** a `+geo`, no `+geo`: ⟦¿qué pasa si se añade +geo?⟧
+En la ruta va la carpeta que **contiene** a `+geo`, no `+geo`. Si se intenta añadir `+geo`, MATLAB no la añade y avisa: *Namespace directories not allowed in MATLAB path*. Y sin `mis_cosas` en la ruta, `geo.area(2)` da el error *Unable to resolve the name 'geo.area'*.
 
 Escribir `geo.` delante de cada llamada puede cansar. `import` lo evita:
 
@@ -186,7 +192,7 @@ perimetro(2)
 area(2)
 ```
 
-`import geo.*` importa todo lo que hay en `geo`: `perimetro(2)` da ⟦perimetro(2)⟧, y `area(2)` es `geo.area`, ⟦area(2) con import⟧, y no la función de gráficos. Lo importado se busca justo después de las funciones locales, antes que la carpeta actual y la ruta. Con `import geo.area`, que nombra una sola función, va todavía antes: justo después de las variables.
+`import geo.*` importa todo lo que hay en `geo`: `perimetro(2)` da 12.5664, y `area(2)` es `geo.area`, 12.5664, y no la función de gráficos. Lo importado se busca justo después de las funciones locales, antes que la carpeta actual y la ruta. Con `import geo.area`, que nombra una sola función, va todavía antes: justo después de las variables.
 
 MATLAB usa espacios de nombres para sus propias herramientas. En el capítulo anterior, `matlab.unittest.TestCase` era la clase `TestCase` del espacio `unittest`, dentro del espacio `matlab`. Hasta R2023b, estas carpetas `+` se llamaban «paquetes». [En R2024a pasaron a llamarse espacios de nombres](https://www.mathworks.com/matlabcentral/answers/2173198-are-namespaces-packages), porque la palabra «paquete» se reservó para otra cosa: la de la sección siguiente.
 
@@ -203,17 +209,33 @@ utilidades/
     └── ayuda.m       function y = ayuda(x)       y = 10*x;
 ```
 
-Con `utilidades` en la ruta, `principal(3)` da ⟦principal(3)⟧: `principal` encuentra a `ayuda` en su carpeta `private`. Pero, desde la ventana de comandos, `exist("ayuda")` da ⟦exist ayuda⟧, y `ayuda(3)` da el error ⟦id error ayuda⟧. La función existe, pero no para quien está fuera.
+Con `utilidades` en la ruta, `principal(3)` da 31: `principal` encuentra a `ayuda` en su carpeta `private`. Pero, desde la ventana de comandos, `exist("ayuda")` da 0, y `ayuda(3)` da el error `MATLAB:UndefinedFunction`: *Undefined function 'ayuda' for input arguments of type 'double'*. La función existe, pero no para quien está fuera.
 
 **Paquetes.** Desde R2024b, un paquete es una carpeta con código y un archivo que lo describe: `resources/mpackage.json`, con su nombre, su versión y los paquetes que necesita. `mpmcreate` crea uno a partir de una carpeta:
+
+```text
+Saludos/
+└── saluda.m          function s = saluda(nombre)   s = "Hola, " + nombre + ".";
+```
 
 ```matlab
 pkg = mpmcreate("Saludos", "Saludos", Version="1.0.0");
 ```
 
-⟦Qué ha pasado con mpmcreate en GitHub⟧
+`mpmcreate` escribe el archivo que describe el paquete, en una carpeta nueva, `resources`, dentro de `Saludos`. Empieza así:
 
-Para usar el paquete de otro, `mpminstall` lo copia en la carpeta de complementos de MATLAB y lo añade a la ruta, con todos los paquetes de los que depende. Puede instalarlo desde una carpeta, `mpminstall("Saludos")`, o buscarlo por su nombre y su versión, `mpminstall("Saludos@1.0.0")`. `mpmlist` lista los instalados, y `mpmuninstall` quita uno de la ruta. Desde R2026b, [los paquetes se comparten y se instalan a través de File Exchange](https://www.mathworks.com/products/new_products/release-highlights.html), la web de código de la comunidad de MATLAB.
+```json
+{
+    "name": "Saludos",
+    "version": "1.0.0",
+    "id": "…",
+    "displayName": "Saludos",
+    "dependencies": [],
+```
+
+Además, lo instala en su sitio: la carpeta `Saludos` entra en la ruta, y `saluda("Ana")` da `"Hola, Ana."`. `pkg` es un objeto de la clase `matlab.mpm.Package`, con el nombre, la versión y si está instalado: `pkg.Installed` es verdadero. Comprobado en GitHub con MATLAB R2026b. El `id` es un identificador único, distinto cada vez.
+
+Para usar el paquete de otro, `mpminstall` lo copia en la carpeta de complementos de MATLAB y lo añade a la ruta, con todos los paquetes de los que depende. Puede instalarlo desde una carpeta, `mpminstall("Saludos")`, o buscarlo por su nombre y su versión, `mpminstall("Saludos@1.0.0")`. `mpmlist` lista los instalados, y `mpmuninstall("Saludos")` lo quita de la ruta: escribe *Uninstallation complete*, y `saluda` deja de existir. Un paquete instalado en su sitio, como este, sigue en su carpeta: MATLAB no la borra. Desde R2026b, [los paquetes se comparten y se instalan a través de File Exchange](https://www.mathworks.com/products/new_products/release-highlights.html), la web de código de la comunidad de MATLAB.
 
 **Proyectos.** Un proyecto es una carpeta que sabe qué necesita: qué carpetas van en la ruta mientras está abierto, qué paquetes usa y qué se ejecuta al abrirlo y al cerrarlo. Desde R2026b, todo eso puede ir en un solo archivo de texto, [`matlab.toml`](https://www.mathworks.com/help/matlab/ref/matlab.toml.html), en la carpeta del proyecto:
 
@@ -227,7 +249,7 @@ path = ["src"]
 Saludos = ">=1.0"
 ```
 
-⟦Qué ha pasado con openProject en GitHub⟧
+`proyecto = openProject("Mirar")` abre el proyecto. Comprobado en GitHub con un `matlab.toml` como este, sin la parte `[dependencies]`, y una función `triple` en `src`: mientras el proyecto estaba abierto, `triple(5)` dio 15. Al cerrarlo, con `close(proyecto)`, `src` salió de la ruta, y `exist("triple")` volvió a dar 0.
 
 Así, quien recibe tu proyecto no tiene que saber qué carpetas añadir a la ruta ni qué instalar: abre el proyecto, y MATLAB lo prepara. Y la ruta de cada proyecto se queda en el suyo, sin mezclarse con la de los demás.
 ::::
@@ -267,7 +289,7 @@ Hasta aquí, un programa de MATLAB es código y comentarios. El texto que explic
 
 3. **Tu primera carpeta.** Escribe una función `cuadrado.m` en una carpeta nueva, añádela a la ruta, calcula `cuadrado(7)` y quítala de la ruta. ¿Qué da `exist("cuadrado")` antes, durante y después?
 
-4. **Un script con nombre de función.** Guardas un script en un archivo `max.m`, en una carpeta que está en la ruta (delante de las de MATLAB). ¿Qué pasa al escribir `max([1 2])`?
+4. **Un script con nombre de función.** Guardas un script en un archivo `max.m` y añades su carpeta al principio de la ruta. ¿Qué pasa al añadirla, y al escribir `max([1 2])`? ¿Pasaría lo mismo con un `mean.m`?
 
 5. **Delante o detrás.** Con la `mean.m` de la sección 4, ¿qué da `mean([1 2 9])` si la carpeta se añade con `addpath(carpeta, "-end")`? ¿Y si, sin añadirla a la ruta, haces `cd(carpeta)`?
 
@@ -282,9 +304,9 @@ Hasta aquí, un programa de MATLAB es código y comentarios. El texto que explic
 
 ## Solucionario
 
-1. `s` vale 10: `sum(1)` es la primera casilla de la variable `sum`. `sum([1 2 3])` da el error *⟦mensaje sum([1 2 3])⟧*: pide tres casillas de una variable que tiene una. `clear sum` borra la variable, y `sum([1 2 3])` vuelve a dar 6.
+1. `s` vale 10: `sum(1)` es la primera casilla de la variable `sum`. `sum([1 2 3])` da el error *Index exceeds the number of array elements. Index must not exceed 1.*: pide tres casillas de una variable que tiene una. `clear sum` borra la variable, y `sum([1 2 3])` vuelve a dar 6.
 
-2. `pi` da ⟦exist pi⟧ y `sum`, ⟦exist sum⟧: son funciones internas de MATLAB. `mean` da ⟦exist mean⟧, porque es un archivo, `mean.m`, en la ruta. `noExisteNada` da 0, y `x`, después de `x = 1`, da 1: es una variable.
+2. `pi` da 5 y `sum`, 5: son funciones internas de MATLAB. `mean` da 2, porque es un archivo, `mean.m`, en la ruta. `noExisteNada` da 0, y `x`, después de `x = 1`, da 1: es una variable.
 
 3. Como en la sección 3:
 
@@ -300,9 +322,9 @@ Hasta aquí, un programa de MATLAB es código y comentarios. El texto que explic
    exist("cuadrado")       % 0
    ```
 
-4. ⟦Qué pasa con el script max.m⟧ Por eso un script no debe llamarse como una función que uses: ni `max.m`, ni `plot.m`, ni `test.m`.
+4. Al añadir la carpeta, MATLAB avisa: *Function max has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.* Y `max([1 2])` sigue dando 2: `max` es una función interna, y a esas no las tapa un archivo. Con un `mean.m` sí pasaría: `mean` es un archivo de MATLAB, y el tuyo se encontraría antes, como en la sección 4. Por eso un script no debe llamarse como una función: si no tapa a la de MATLAB, MATLAB no lo ejecuta por su nombre; y si la tapa, rompe todo lo que la usa.
 
-5. Con `"-end"`, la carpeta va al final de la ruta, y la `mean` de MATLAB se encuentra antes: da ⟦mean con -end⟧. Con `cd(carpeta)`, la carpeta actual se mira antes que la ruta, y gana la `mean.m` de la carpeta: da ⟦mean con cd⟧. Al volver a la carpeta de antes, vuelve la de MATLAB.
+5. Con `"-end"`, la carpeta va al final de la ruta, y la `mean` de MATLAB se encuentra antes: da 4. Con `cd(carpeta)`, la carpeta actual se mira antes que la ruta, y gana la `mean.m` de la carpeta: da 9. Al volver a la carpeta de antes, vuelve la de MATLAB.
 
 6. Una carpeta `+conv`, dentro de una carpeta que está en la ruta, con el archivo `kmAMillas.m`:
 
@@ -312,7 +334,7 @@ Hasta aquí, un programa de MATLAB es código y comentarios. El texto que explic
    end
    ```
 
-   `conv.kmAMillas(42.195)` da ⟦millas del maratón⟧ millas. Para llamarla sin el prefijo, `import conv.kmAMillas` (o `import conv.*`) y después `kmAMillas(42.195)`.
+   `conv.kmAMillas(42.195)` da 26.2188 millas. Si creas la carpeta `+conv` desde un programa en marcha, y su carpeta ya estaba en la ruta, puede que MATLAB no la vea hasta que le pidas que vuelva a leer la ruta, con `rehash`. Para llamarla sin el prefijo, `import conv.kmAMillas` (o `import conv.*`) y después `kmAMillas(42.195)`.
 
 ::::{div}
 :class: afondo

@@ -175,7 +175,8 @@ ans =
      2
 
 Warning: Namespace directories not allowed in MATLAB path:
-/tmp/tp0f4347e1_76ac_4dd3_89f1_186ffa990491/mis_cosas/+geo
+BASE/mis_cosas/+geo
+
 
 ans = 
 
