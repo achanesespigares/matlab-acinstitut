@@ -8,4 +8,5 @@ media = mean(t)
 %%
 %[text] ## La gráfica
 plot(t, "-o")
-xlabel("Día"), ylabel("°C")
+xlabel("Día")
+ylabel("°C")

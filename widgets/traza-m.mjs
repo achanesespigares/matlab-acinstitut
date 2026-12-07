@@ -915,6 +915,9 @@ function dibujaTraza(el, C, D, archivo) {
       txt += " Ojo: " + code(asig[1]) + " es también el nombre de una función de MATLAB. Mientras exista esta variable, " + code(asig[1] + "(…)") + " es un índice, no una llamada.";
     txt += notaEntero(lt, asig ? asig[1] : (nuevas.includes("ans") || cambian.includes("ans")) ? "ans" : null, est);
     if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
+    // un control de un Live Script (capítulo 24): para MATLAB, solo un comentario detrás del valor
+    const ctrl = (L[p.linea - 1] || "").match(/%\[control:(\w+):/);
+    if (ctrl) txt += " Lo que va detrás, " + code("%[control:" + ctrl[1] + ":…]") + ", es un comentario: MATLAB no lo ejecuta. Para el Live Editor, el valor de esta línea se ve como un control (" + ({ slider: "un deslizador", dropdown: "una lista desplegable", checkbox: "una casilla", spinner: "un selector", editfield: "un campo de texto", button: "un botón" }[ctrl[1]] || ctrl[1]) + ").";
     if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
     else if (calla && asig && k === primerCalla) txt += " El punto y coma del final calla la ventana de comandos.";
     return txt;
