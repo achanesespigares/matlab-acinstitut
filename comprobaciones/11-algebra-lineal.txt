@@ -46,11 +46,7 @@ ans =
 
      0
 
-[Warning: Matrix is singular to working precision.] 
-[> In ejecuta__', '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/comprobar_todo.m', 23)" style="font-weight:bold">comprobar_todo>ejecuta__ (line 23)
-In comprobar_todo (line 8)
-In command_d5a847fa_ef27_4dd5_ac8f_909967158031 (line 1)
-] 
+Warning: Matrix is singular to working precision.
 
 x =
 
@@ -205,12 +201,8 @@ c12 =
 
    1.7086e+16
 
-[Warning: Matrix is close to singular or badly scaled. Results may be
-inaccurate. RCOND =  2.609829e-17.] 
-[> In ejecuta__', '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/comprobar_todo.m', 23)" style="font-weight:bold">comprobar_todo>ejecuta__ (line 23)
-In comprobar_todo (line 8)
-In command_d5a847fa_ef27_4dd5_ac8f_909967158031 (line 1)
-] 
+Warning: Matrix is close to singular or badly scaled. Results may be
+inaccurate. RCOND =  2.609829e-17.
 
 err12 =
 
@@ -225,5 +217,4 @@ msg =
 id =
 
     'MATLAB:nearlySingularMatrix'
-
 
