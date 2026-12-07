@@ -52,7 +52,7 @@ disp("El programa sigue")
 
 `v(5)` da el error de siempre: *Index exceeds the number of array elements*. Pero está dentro de un `try`. MATLAB no se detiene: abandona el `try` en esa línea, sin crear `x`, y salta al `catch`. Allí, `e` guarda el error.
 
-`e` es un objeto de la clase `MException`, con dos propiedades que importan. `e.identifier` es ⟦id1⟧: el nombre del error, pensado para que lo lea un programa. `e.message` es el texto que MATLAB habría escrito en rojo, pensado para las personas. Después del `end`, el programa sigue: la última línea escribe «El programa sigue».
+`e` es un objeto de la clase `MException`, con dos propiedades que importan. `e.identifier` es `'MATLAB:badsubscript'`: el nombre del error, pensado para que lo lea un programa. `e.message` es el texto que MATLAB habría escrito en rojo, pensado para las personas. Después del `end`, el programa sigue: la última línea escribe «El programa sigue».
 
 Si el `try` no da ningún error, el `catch` no se ejecuta.
 
@@ -81,7 +81,7 @@ end
 
 `raiz` comprueba su argumento antes de calcular. Con 9, devuelve 3. Con −4, llama a `error`, que lanza un error y termina la función en ese momento: no llega a `sqrt`, ni a su `end`, ni devuelve nada. Por eso `r2` no llega a crearse.
 
-`error` recibe un **identificador**, `"raiz:negativo"`, y un mensaje, que puede llevar huecos como los de `fprintf`: `%g` se cambia por el valor de `x`, y el mensaje queda ⟦msg2⟧. El identificador tiene dos partes separadas por dos puntos: de dónde viene el error y qué ha pasado. Es el que MATLAB pone a sus propios errores, como `MATLAB:badsubscript`.
+`error` recibe un **identificador**, `"raiz:negativo"`, y un mensaje, que puede llevar huecos como los de `fprintf`: `%g` se cambia por el valor de `x`, y el mensaje queda «No hay raíz real de -4.». El identificador tiene dos partes separadas por dos puntos: de dónde viene el error y qué ha pasado. Es el que MATLAB pone a sus propios errores, como `MATLAB:badsubscript`.
 
 El error sale de la función y sube a quien la llamó, el programa principal, donde lo espera el `catch`. Sin el `try`, habría detenido el programa entero, como en el capítulo 10.
 
@@ -125,7 +125,7 @@ end
 
 `numero` convierte un dato en número: el `4` ya lo es, y `"7"` se convierte con `str2double`. Con `"x"` da `NaN`, y la función lanza su error, `numero:noEsNumero`.
 
-El `catch` no lo trata todo igual: primero mira el identificador. Si es el de un dato que no es un número, escribe un aviso y el bucle sigue con el siguiente dato. Al final, `total` vale ⟦total⟧: el 7 y el 4.
+El `catch` no lo trata todo igual: primero mira el identificador. Si es el de un dato que no es un número, escribe un aviso y el bucle sigue con el siguiente dato. Al final, `total` vale `11`: el 7 y el 4.
 
 Si fuera **otro** error, uno que no esperamos, `rethrow(e)` lo vuelve a lanzar tal cual, y el programa se detiene. Es la diferencia entre tratar un error y esconderlo. Un `catch` que lo captura todo y no dice nada hace que un fallo de verdad pase desapercibido.
 
@@ -149,7 +149,9 @@ assert(m == 0, "media([]) da %g, no 0", m)
 
 `assert` es la prueba más sencilla: comprueba que una condición es verdadera. Si lo es, no dice nada, y el programa sigue. La segunda usa una tolerancia, como en el capítulo anterior: la media de 0.1, 0.2 y 0.3 no da exactamente 0.2.
 
-La media de un vector vacío es 0/0: `m` es ⟦m4⟧. Y `NaN == 0` es falso, así que la última comprobación falla: `assert` lanza un error con el mensaje que le hemos dado, y el programa se detiene en esa línea.
+La media de un vector vacío es 0/0: `m` es `NaN`. Y `NaN == 0` es falso, así que la última comprobación falla: `assert` lanza un error con el mensaje que le hemos dado, y el programa se detiene en esa línea.
+
+Un detalle: un `assert` con mensaje propio lanza un error **sin identificador** (`e.identifier` es un texto vacío); sin mensaje, su identificador es `MATLAB:assertion:failed`.
 
 ¿Es un fallo de `media`, o de la prueba? Depende de lo que decidamos que debe hacer `media([])`: dar `NaN`, dar 0, o dar un error claro. Escribir la prueba obliga a decidirlo. Es una de sus virtudes: las preguntas incómodas salen antes de que las encuentre otro.
 
@@ -164,19 +166,19 @@ media = @(v) sum(v) / numel(v);
 %% Enteros
 assert(media([2 4 6]) == 4)
 
-%% Decimales, con tolerancia
+%% Decimales con tolerancia
 assert(abs(media([0.1 0.2 0.3]) - 0.2) < 1e-12)
 
-%% Un solo número
+%% Un solo valor
 assert(media(7) == 7)
 
-%% El vector vacío
+%% Sin datos
 assert(media([]) == 0)
 ```
 
-Lo que va antes de la primera sección se ejecuta antes de cada prueba. Después, `resultados = runtests("mediaTest")` ejecuta las cuatro, cada una por separado: que una falle no impide que se ejecuten las demás. Al terminar, MATLAB escribe un resumen: ⟦resumen5⟧.
+Lo que va antes de la primera sección se ejecuta antes de cada prueba. Después, `resultados = runtests("mediaTest")` ejecuta las cuatro, cada una por separado: que una falle no impide que se ejecuten las demás. Mientras tanto, MATLAB escribe un punto por cada prueba, el detalle de cada fallo y, al final, un resumen con las que no han pasado (*Failure Summary*). El nombre de cada prueba sale del título de su sección, sin espacios: `mediaTest/Enteros`, `mediaTest/DecimalesConTolerancia`… (MATLAB cambia por `_` las letras con acento, así que conviene titularlas sin ellas).
 
-`resultados` es un vector con un elemento por prueba: su nombre, si ha pasado (`Passed`), si ha fallado (`Failed`) y cuánto ha tardado. `table(resultados)` los enseña como una tabla. La que falla es la del vector vacío, ⟦falla5⟧, la misma que en la sección anterior.
+`resultados` es un vector con un elemento por prueba: su nombre, si ha pasado (`Passed`), si ha fallado (`Failed`) y cuánto ha tardado. `table(resultados)` los enseña como una tabla. Aquí pasan 3 de 4. La que no pasa es `mediaTest/SinDatos`, la misma comprobación que fallaba en la sección anterior; el resumen la marca como *Errored*, porque en un script de pruebas un `assert` que falla es un error.
 
 El orden de trabajo de un profesional es este: antes de cambiar una función, ejecutar sus pruebas; después de cambiarla, ejecutarlas otra vez. Si alguna que pasaba ahora falla, el cambio ha roto algo, y lo sabes en segundos, no semanas después.
 
@@ -219,7 +221,7 @@ end
 
 `verifyEqual(real, esperado)` compara dos valores, y con `"AbsTol"` (o `"RelTol"`) admite una tolerancia: es la comparación del capítulo anterior, ya hecha. `verifyError` comprueba lo contrario de lo habitual: que la función **sí** dé un error, y precisamente el que tiene ese identificador. Por eso los identificadores importan: con ellos, una prueba distingue el error que esperabas de cualquier otro.
 
-`runtests("EstadisticaTest")` ejecuta los tres métodos, y los tres pasan: ⟦resumen6⟧. Si una comparación falla, el informe dice qué valor salió, cuál se esperaba y en cuánto se pasa de la tolerancia. Y `runtests`, sin nada entre los paréntesis, ejecuta todas las pruebas de la carpeta actual: así se comprueba un proyecto entero con una sola orden.
+`runtests("EstadisticaTest")` ejecuta los tres métodos, y los tres pasan: MATLAB escribe tres puntos y ningún resumen de fallos. Si una comparación falla, el informe dice qué valor salió, cuál se esperaba y en cuánto se pasa de la tolerancia. Y `runtests`, sin nada entre los paréntesis, ejecuta todas las pruebas de la carpeta actual: así se comprueba un proyecto entero con una sola orden.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -275,7 +277,7 @@ Comprobado aquí con Python 3.13, pytest y Julia 1.13. La gran diferencia es có
 
 1. Escribe `x = 2`. Si el `try` no da ningún error, el `catch` no se ejecuta.
 
-2. ⟦ids⟧
+2. `[1 2] * [3 4]` da `MATLAB:innerdim` (las dimensiones no encajan para multiplicar matrices); `undefinedFunction(3)`, `MATLAB:UndefinedFunction`; y `ones(2, 3) + ones(3, 2)`, `MATLAB:sizeDimensionsMustMatch` (los tamaños no son compatibles). Con `try, [1 2] * [3 4], catch e, disp(e.identifier), end`, uno a uno.
 
 3. Una solución:
 
@@ -292,13 +294,13 @@ Comprobado aquí con Python 3.13, pytest y Julia 1.13. La gran diferencia es có
 
 4. Captura **cualquier** error, sin mirar cuál ni avisar: un dato mal escrito, un fallo de `calcula`, una variable que no existe… Todos acaban en un 0 que parece un resultado. Mejor capturar solo el error que se sabe tratar, por su identificador, y dejar que los demás detengan el programa (`rethrow`); o, como mínimo, avisar con `warning`.
 
-5. Cualquiera de las tres se puede defender, si se escribe en la prueba. Dar 0 (`media = @(v) sum(v) / max(numel(v), 1)`) esconde que no había datos. Dar `NaN` es lo que hace `mean([])` en MATLAB: ⟦meanvacio⟧. Dar un error claro, como `Estadistica.media`, obliga a quien llama a pensar en el caso vacío. Lo que no vale es no decidirlo.
+5. Cualquiera de las tres se puede defender, si se escribe en la prueba. Dar 0 (`media = @(v) sum(v) / max(numel(v), 1)`) esconde que no había datos. Dar `NaN` es lo que hace `mean([])` en MATLAB: `NaN`. Dar un error claro, como `Estadistica.media`, obliga a quien llama a pensar en el caso vacío. Lo que no vale es no decidirlo.
 
 6. No pasa: `0.1 + 0.2` no es exactamente 0.3. Con una tolerancia, `assert(abs(0.1 + 0.2 - 0.3) < 1e-12)`, o con `assert(isapprox(0.1 + 0.2, 0.3))`.
 
 ::::{div}
 :class: afondo
-7. ⟦s7⟧
+7. `unNumero` pasa y `mal` no. El informe dice *Verification failed in EstadisticaTest/mal* y lo explica con una tabla: el valor real (*Actual*) es 1.5, el esperado (*Expected*), 1, y el error, 0.5. Al final, el resumen marca `mal` como *Failed by verification*: no es un error del programa, sino una comprobación que no se cumple.
 
 8. `onCleanup` crea un objeto que, al desaparecer, ejecuta la función que se le ha dado. Las variables de una función desaparecen al salir de ella, termine bien o con un error. Así que `fclose(fid)` se ejecuta siempre, pase lo que pase. Es lo que en Python y Julia hace `finally`.
 ::::

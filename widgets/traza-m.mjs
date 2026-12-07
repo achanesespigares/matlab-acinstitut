@@ -612,12 +612,14 @@ function dibujaTraza(el, C, D, archivo) {
     if (semilla === null) return " Son números <b>pseudoaleatorios</b>: salen de una fórmula, a partir de una semilla.";
     return previos ? " La sucesión sigue donde la dejó la llamada anterior, así que estos números son otros." : " Son los primeros de la sucesión que empieza en la semilla de la línea " + semilla + ": con esa semilla, saldrán siempre estos mismos.";
   }
+  // un mensaje dentro de una frase: con su punto final, sin repetirlo
+  const punto = t => /[.!?…]\s*$/.test(t) ? t.replace(/\s+$/, "") : t.replace(/\s+$/, "") + ".";
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
     const lt = sinCom(L[p.linea - 1] || "");
     if (p.tipo === "error") {
       const m = marcoDe(p);
-      return "MATLAB se detiene en la línea " + p.linea + (m ? ", dentro de la función " + code(m.nombre) + " (llamada desde la línea " + m.desde + ")," : "") + " con un <b>error</b>: " + esc(p.error) +
+      return "MATLAB se detiene en la línea " + p.linea + (m ? ", dentro de la función " + code(m.nombre) + " (llamada desde la línea " + m.desde + ")," : "") + " con un <b>error</b>: " + esc(punto(p.error)) +
         (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.") +
         (/^MATLAB:validat/.test(p.id || "") && /^Error setting property/.test(p.error) ? " Es la regla de la propiedad, la del bloque " + code("properties") + " de la clase: MATLAB la comprueba en el momento de asignar, y no deja cambiar el valor."
           : /^MATLAB:validat/.test(p.id || "") ? " Es el bloque " + code("arguments") + " de la función: ha comprobado los argumentos antes de dejarla empezar."
@@ -626,7 +628,7 @@ function dibujaTraza(el, C, D, archivo) {
     }
     if (p.tipo === "captura") {
       const v = (lt.match(/^catch\s+([A-Za-z]\w*)/) || [])[1];
-      return "La línea " + p.desde + (p.en ? ", dentro de la función " + code(p.en) + "," : "") + " ha dado un <b>error</b>" + (p.error ? ": " + esc(p.error) : "") +
+      return "La línea " + p.desde + (p.en ? ", dentro de la función " + code(p.en) + "," : "") + " ha dado un <b>error</b>" + (p.error ? ": " + esc(punto(p.error)) : ".") +
         " Pero estaba dentro de un " + code("try") + ", así que MATLAB no se detiene: " + (p.en ? "abandona la llamada a " + code(p.en) + ", que no termina, y " : "deja el " + code("try") + " en esa línea y ") + "salta al " + code("catch") + "." +
         (v ? " " + code(v) + " guarda el error: un objeto " + code("MException") + (p.id ? ", con su identificador, " + code(p.id) + "," : "") + " y su mensaje." : "");
     }

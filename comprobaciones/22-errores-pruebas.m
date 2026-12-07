@@ -24,12 +24,13 @@ assert(media([2 4 6]) == 4), assert(abs(media([0.1 0.2 0.3]) - 0.2) < 1e-12)
 media([0.1 0.2 0.3]) == 0.2
 m = media([])
 try, assert(m == 0, "media([]) da %g, no 0", m), catch e, e.identifier, e.message, end
+try, assert(m == 0), catch e, e.identifier, end
 % 5 · pruebas en un script
 carpeta = tempname; mkdir(carpeta); antes = cd(carpeta);
 fid = fopen('mediaTest.m', 'w');
 fprintf(fid, '%s\n', 'media = @(v) sum(v) / numel(v);', '', '%% Enteros', 'assert(media([2 4 6]) == 4)', '', ...
-    '%% Decimales, con tolerancia', 'assert(abs(media([0.1 0.2 0.3]) - 0.2) < 1e-12)', '', ...
-    '%% Un solo número', 'assert(media(7) == 7)', '', '%% El vector vacío', 'assert(media([]) == 0)');
+    '%% Decimales con tolerancia', 'assert(abs(media([0.1 0.2 0.3]) - 0.2) < 1e-12)', '', ...
+    '%% Un solo valor', 'assert(media(7) == 7)', '', '%% Sin datos', 'assert(media([]) == 0)');
 fclose(fid);
 salida = evalc('r = runtests("mediaTest");');
 muestra22(salida, carpeta)
@@ -93,8 +94,8 @@ function conLimpieza22()
 end
 function muestra22(salida, carpeta)
     % lo que escribe runtests, sin lo que cambia en cada ejecución (la carpeta temporal, los tiempos)
-    salida = strrep(salida, carpeta, '<carpeta>');
-    salida = regexprep(salida, '<a [^>]*>|</a>', '');
+    salida = regexprep(salida, '<a [^>]*>|</a>|</?strong>', '');
+    salida = strrep(salida, carpeta, 'CARPETA');
     salida = regexprep(salida, '[\d.]+ seconds', 'N seconds');
     salida = regexprep(salida, '\(line \d+\)', '(line N)');
     disp(salida)
