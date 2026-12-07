@@ -1,0 +1,346 @@
+{
+  "codigo": "grupo = [\"A\"; \"B\"; \"A\"; \"B\"; \"A\"];\nnota = [7; 5; 9; 6; 8];\nT = table(grupo, nota);\nR = groupsummary(T, \"grupo\", \"mean\", \"nota\")",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "grupo": {
+          "c": "string",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "A",
+            "B",
+            "A",
+            "B",
+            "A"
+          ],
+          "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+        }
+      },
+      "orden": [
+        "grupo"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "grupo": {
+          "c": "string",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "A",
+            "B",
+            "A",
+            "B",
+            "A"
+          ],
+          "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "texto": "     7\n     5\n     9\n     6\n     8\n\n"
+        }
+      },
+      "orden": [
+        "grupo",
+        "nota"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "grupo": {
+          "c": "string",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "A",
+            "B",
+            "A",
+            "B",
+            "A"
+          ],
+          "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "texto": "     7\n     5\n     9\n     6\n     8\n\n"
+        },
+        "T": {
+          "c": "table",
+          "tam": [
+            5,
+            2
+          ],
+          "cols": [
+            "grupo",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                5,
+                1
+              ],
+              "v": [
+                "A",
+                "B",
+                "A",
+                "B",
+                "A"
+              ],
+              "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                5,
+                1
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "6",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "6",
+                "8"
+              ],
+              "texto": "     7\n     5\n     9\n     6\n     8\n\n"
+            }
+          ],
+          "texto": "    <strong>grupo</strong>    <strong>nota</strong>\n    <strong>_____</strong>    <strong>____</strong>\n\n     \"A\"      7  \n     \"B\"      5  \n     \"A\"      9  \n     \"B\"      6  \n     \"A\"      8  \n\n"
+        }
+      },
+      "orden": [
+        "grupo",
+        "nota",
+        "T"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "grupo": {
+          "c": "string",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "A",
+            "B",
+            "A",
+            "B",
+            "A"
+          ],
+          "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            5,
+            1
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8"
+          ],
+          "texto": "     7\n     5\n     9\n     6\n     8\n\n"
+        },
+        "T": {
+          "c": "table",
+          "tam": [
+            5,
+            2
+          ],
+          "cols": [
+            "grupo",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                5,
+                1
+              ],
+              "v": [
+                "A",
+                "B",
+                "A",
+                "B",
+                "A"
+              ],
+              "texto": "    \"A\"\n    \"B\"\n    \"A\"\n    \"B\"\n    \"A\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                5,
+                1
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "6",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "6",
+                "8"
+              ],
+              "texto": "     7\n     5\n     9\n     6\n     8\n\n"
+            }
+          ],
+          "texto": "    <strong>grupo</strong>    <strong>nota</strong>\n    <strong>_____</strong>    <strong>____</strong>\n\n     \"A\"      7  \n     \"B\"      5  \n     \"A\"      9  \n     \"B\"      6  \n     \"A\"      8  \n\n"
+        },
+        "R": {
+          "c": "table",
+          "tam": [
+            2,
+            3
+          ],
+          "cols": [
+            "grupo",
+            "GroupCount",
+            "mean_nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                2,
+                1
+              ],
+              "v": [
+                "A",
+                "B"
+              ],
+              "texto": "    \"A\"\n    \"B\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                2,
+                1
+              ],
+              "v": [
+                "3",
+                "2"
+              ],
+              "vc": [
+                "3",
+                "2"
+              ],
+              "texto": "     3\n     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                2,
+                1
+              ],
+              "v": [
+                "8",
+                "5.5"
+              ],
+              "vc": [
+                "8",
+                "5.5000"
+              ],
+              "texto": "    8.0000\n    5.5000\n\n"
+            }
+          ],
+          "texto": "    <strong>grupo</strong>    <strong>GroupCount</strong>    <strong>mean_nota</strong>\n    <strong>_____</strong>    <strong>__________</strong>    <strong>_________</strong>\n\n     \"A\"         3              8   \n     \"B\"         2            5.5   \n\n"
+        }
+      },
+      "orden": [
+        "grupo",
+        "nota",
+        "T",
+        "R"
+      ],
+      "salida": "\nR =\n\n  2×3 table\n\n    <strong>grupo</strong>    <strong>GroupCount</strong>    <strong>mean_nota</strong>\n    <strong>_____</strong>    <strong>__________</strong>    <strong>_________</strong>\n\n     \"A\"         3              8   \n     \"B\"         2            5.5   \n\n"
+    }
+  ]
+}

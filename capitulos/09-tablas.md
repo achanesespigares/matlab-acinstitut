@@ -164,7 +164,7 @@ A.notas
 
 `join` junta dos tablas por la columna que tienen en común, `nombre`. En `B`, los alumnos están en otro orden, pero da igual: `join` empareja cada fila de `A` con la de `B` que tiene el mismo nombre. Es lo que en las bases de datos se llama un *join*.
 
-`C{:, ["nota" "edad"]}`, con llaves y dos columnas, saca su contenido como una **matriz** de 2×2. Es la forma de pasar de una tabla a los cálculos de los capítulos anteriores, como el álgebra lineal. Solo funciona si las columnas son de clases que encajan: con un `string` y un `double`, daría un error.
+`C{:, ["nota" "edad"]}`, con llaves y dos columnas, saca su contenido como una **matriz** de 2×2. Es la forma de pasar de una tabla a los cálculos de los capítulos anteriores, como el álgebra lineal. Las columnas tienen que poder juntarse en una matriz. Con un `string` y un `double`, como `C{:, ["nombre" "nota"]}`, MATLAB no da un error: convierte los números en texto y devuelve una matriz de `string`, que ya no sirve para calcular.
 
 Y la última línea tiene una errata, `notas` en lugar de `nota`. MATLAB no adivina: da un error que dice que esa tabla no tiene una variable con ese nombre.
 ::::

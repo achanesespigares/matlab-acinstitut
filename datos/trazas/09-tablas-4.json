@@ -1,0 +1,385 @@
+{
+  "codigo": "T = table([\"Ana\"; \"Luis\"; \"Marta\"], [7; 9; 6], [8; 6; 9], 'VariableNames', [\"nombre\" \"ex1\" \"ex2\"]);\nT.media = (T.ex1 + T.ex2) / 2\nT.aprobado = T.media >= 7\nT.ex2 = []",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            3
+          ],
+          "cols": [
+            "nombre",
+            "ex1",
+            "ex2"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "8",
+                "6",
+                "9"
+              ],
+              "vc": [
+                "8",
+                "6",
+                "9"
+              ],
+              "texto": "     8\n     6\n     9\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>\n\n    \"Ana\"       7      8 \n    \"Luis\"      9      6 \n    \"Marta\"     6      9 \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            4
+          ],
+          "cols": [
+            "nombre",
+            "ex1",
+            "ex2",
+            "media"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "8",
+                "6",
+                "9"
+              ],
+              "vc": [
+                "8",
+                "6",
+                "9"
+              ],
+              "texto": "     8\n     6\n     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7.5",
+                "7.5",
+                "7.5"
+              ],
+              "vc": [
+                "7.5000",
+                "7.5000",
+                "7.5000"
+              ],
+              "texto": "    7.5000\n    7.5000\n    7.5000\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>\n\n    \"Ana\"       7      8      7.5 \n    \"Luis\"      9      6      7.5 \n    \"Marta\"     6      9      7.5 \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": "\nT =\n\n  3×4 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>\n\n    \"Ana\"       7      8      7.5 \n    \"Luis\"      9      6      7.5 \n    \"Marta\"     6      9      7.5 \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            5
+          ],
+          "cols": [
+            "nombre",
+            "ex1",
+            "ex2",
+            "media",
+            "aprobado"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "8",
+                "6",
+                "9"
+              ],
+              "vc": [
+                "8",
+                "6",
+                "9"
+              ],
+              "texto": "     8\n     6\n     9\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7.5",
+                "7.5",
+                "7.5"
+              ],
+              "vc": [
+                "7.5000",
+                "7.5000",
+                "7.5000"
+              ],
+              "texto": "    7.5000\n    7.5000\n    7.5000\n\n"
+            },
+            {
+              "c": "logical",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "1",
+                "1",
+                "1"
+              ],
+              "vc": [
+                "1",
+                "1",
+                "1"
+              ],
+              "texto": "   1\n   1\n   1\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>    <strong>aprobado</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>    <strong>________</strong>\n\n    \"Ana\"       7      8      7.5      true   \n    \"Luis\"      9      6      7.5      true   \n    \"Marta\"     6      9      7.5      true   \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": "\nT =\n\n  3×4 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>\n\n    \"Ana\"       7      8      7.5 \n    \"Luis\"      9      6      7.5 \n    \"Marta\"     6      9      7.5 \n\n\nT =\n\n  3×5 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>    <strong>aprobado</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>    <strong>________</strong>\n\n    \"Ana\"       7      8      7.5      true   \n    \"Luis\"      9      6      7.5      true   \n    \"Marta\"     6      9      7.5      true   \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            4
+          ],
+          "cols": [
+            "nombre",
+            "ex1",
+            "media",
+            "aprobado"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7.5",
+                "7.5",
+                "7.5"
+              ],
+              "vc": [
+                "7.5000",
+                "7.5000",
+                "7.5000"
+              ],
+              "texto": "    7.5000\n    7.5000\n    7.5000\n\n"
+            },
+            {
+              "c": "logical",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "1",
+                "1",
+                "1"
+              ],
+              "vc": [
+                "1",
+                "1",
+                "1"
+              ],
+              "texto": "   1\n   1\n   1\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>ex1</strong>    <strong>media</strong>    <strong>aprobado</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>_____</strong>    <strong>________</strong>\n\n    \"Ana\"       7      7.5      true   \n    \"Luis\"      9      7.5      true   \n    \"Marta\"     6      7.5      true   \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": "\nT =\n\n  3×4 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>\n\n    \"Ana\"       7      8      7.5 \n    \"Luis\"      9      6      7.5 \n    \"Marta\"     6      9      7.5 \n\n\nT =\n\n  3×5 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>ex2</strong>    <strong>media</strong>    <strong>aprobado</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>___</strong>    <strong>_____</strong>    <strong>________</strong>\n\n    \"Ana\"       7      8      7.5      true   \n    \"Luis\"      9      6      7.5      true   \n    \"Marta\"     6      9      7.5      true   \n\n\nT =\n\n  3×4 table\n\n    <strong>nombre</strong>     <strong>ex1</strong>    <strong>media</strong>    <strong>aprobado</strong>\n    <strong>_______</strong>    <strong>___</strong>    <strong>_____</strong>    <strong>________</strong>\n\n    \"Ana\"       7      7.5      true   \n    \"Luis\"      9      7.5      true   \n    \"Marta\"     6      7.5      true   \n\n"
+    }
+  ]
+}

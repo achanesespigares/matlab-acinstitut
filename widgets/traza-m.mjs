@@ -540,7 +540,9 @@ function dibujaTraza(el, C, D) {
     const campoDe = (v, k, c) => { if (!v || v.c !== "struct" || !v.el) return null; const sv = k ? (esEscalar(v) ? (k === 1 ? v : null) : v.el[k - 1]) : v; if (!sv || !sv.campos) return null; const i = sv.campos.indexOf(c); return i < 0 ? null : sv.el[i]; };
     if (escribe) {
       const nuevo = (p.salida || "").slice((a.salida || "").length).replace(/^\n+|\n+$/g, "");
-      txt = code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) : "") + ". No crea ni cambia ninguna variable.";
+      const aArchivo = /^fprintf\s*\(\s*[A-Za-z]\w*\s*,/.test(lt);
+      txt = aArchivo ? code("fprintf") + ", con el identificador " + code(lt.match(/^fprintf\s*\(\s*([A-Za-z]\w*)/)[1]) + " delante, escribe en el <b>archivo</b> abierto, no en la ventana de comandos. No crea ni cambia ninguna variable."
+        : code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) : "") + ". No crea ni cambia ninguna variable.";
     } else if (asigCampo && !asigCampo[2] && asigCampo[3] && (est[asigCampo[1]] || {}).c === "table") {
       const n = asigCampo[1], c = asigCampo[3], v = est[n], b = ant[n] || {}, j = (v.cols || []).indexOf(c), col = j >= 0 ? v.el[j] : null;
       const habia = (b.cols || []).includes(c), qc = code(n + "." + c);
@@ -590,6 +592,7 @@ function dibujaTraza(el, C, D) {
         const m = lt.split("=")[1].replace(";", "").trim();
         txt = "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
       }
+      else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
         txt = "Se crea " + code(n) + ": " + quees(v) + ".";
         // dentro de una función, una variable que se llama como una del programa principal es otra
@@ -635,13 +638,17 @@ function dibujaTraza(el, C, D) {
     } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
       const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
       txt = queLee(n, i, est) + ": " + (esEscalar(est.ans) ? "vale " : "") + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
+    } else if (/^fclose\s*\(/.test(lt)) {
+      txt = code("fclose") + " cierra el archivo y lo deja guardado en el disco. Devuelve un 0 si todo ha ido bien, y como la línea no le da nombre, va a " + code("ans") + ".";
     } else if (nuevas.includes("ans") || cambian.includes("ans")) {
       txt = "La línea no da nombre al resultado, así que MATLAB lo guarda en " + code("ans") + " (de <i>answer</i>): " + quees(est.ans) + ".";
     } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
       txt = "Escribir solo el nombre de una variable enseña su valor. La memoria no cambia.";
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
-    } else txt = "Se ejecuta la línea " + p.linea + ".";
+    } else if (/^delete\s*\(/.test(lt)) txt = code("delete") + " borra el archivo del disco. No crea ni cambia ninguna variable.";
+    else if (/^[A-Za-z]\w*\s*\(/.test(lt)) txt = code(lt.match(/^\w+/)[0]) + " hace su trabajo sin devolver nada: no crea ni cambia ninguna variable.";
+    else txt = "Se ejecuta la línea " + p.linea + ".";
     if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
     if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
     else if (calla && asig && k === primerCalla) txt += " El punto y coma del final calla la ventana de comandos.";
@@ -661,11 +668,15 @@ function dibujaTraza(el, C, D) {
     return corte < 0 ? null : [i.slice(0, corte).trim(), i.slice(corte + 1).trim()];
   }
   const unNum = x => /^(\d+|end(\s*-\s*\d+)?)$/.test(x);
+  const unNombre = x => /^"[^"]*"$/.test(x), variosNombres = x => /^\[\s*("[^"]*"\s*)+\]$/.test(x);
   // qué trozo de una matriz nombran «r, c»
   function trozo(i) {
     const d = dosIndices(i); if (!d) return null;
     const [r, c] = d;
     if (r === ":" && unNum(c)) return { una: false, txt: "la columna " + code(c) + " entera" };
+    if (unNum(r) && unNombre(c)) return { una: true, txt: "la casilla de la fila " + code(r) + " en la columna " + code(c) };
+    if (r === ":" && unNombre(c)) return { una: false, txt: "la columna " + code(c) + " entera" };
+    if (r === ":" && variosNombres(c)) return { una: false, txt: "las columnas " + code(c) + " enteras" };
     if (c === ":" && /[<>]|==|~=/.test(r)) return { una: false, txt: "las filas donde " + code(r) + " es verdadera" };
     if (unNum(r) && c === ":") return { una: false, txt: "la fila " + code(r) + " entera" };
     if (unNum(r) && unNum(c)) return { una: true, txt: "la casilla de la fila " + code(r) + " y la columna " + code(c) };
@@ -676,6 +687,7 @@ function dibujaTraza(el, C, D) {
   function queLee(n, i, est) {
     if (i.trim() === ":") return "Se leen todas las casillas de " + code(n) + ", columna tras columna, puestas en una sola columna";
     const t = trozo(i);
+    if (t && /^las filas donde /.test(t.txt)) return "Se leen las filas de " + code(n) + t.txt.slice("las filas".length);
     if (t) return (/^las /.test(t.txt) ? "Se leen " : "Se lee ") + t.txt + " de " + code(n);
     if (esMascara(i, est)) return "Se eligen con una <b>máscara</b> las casillas de " + code(n) + " donde " + code(i) + " vale 1";
     if (/^(\d+|end(\s*-\s*\d+)?)$/.test(i.trim())) return "Se lee la casilla " + code("(" + i + ")") + " de " + code(n);
@@ -766,6 +778,7 @@ function dibujaTraza(el, C, D) {
     if (col.c === "string") return col.v && col.v[i] !== undefined ? (col.v[i] === "<missing>" ? "<missing>" : '"' + col.v[i] + '"') : "";
     if (col.c === "cell") return col.el && col.el[i] ? (col.el[i].c === "char" ? "{'" + (col.el[i].v[0] || "") + "'}" : "{" + dice(col.el[i]) + "}") : "";
     if (col.c === "char") return col.v && col.v[i] !== undefined ? "'" + col.v[i] + "'" : "";
+    if (col.c === "logical" && col.tam[1] === 1) return col.v && col.v[i] !== undefined ? (col.v[i] === "1" ? "true" : "false") : "";   // como en la ventana de comandos
     if (col.vc && col.tam[1] > 1) {        // una variable con varias columnas: la fila entera
       const f = col.tam[0]; return Array.from({ length: col.tam[1] }, (_, j) => col.v[i + j * f]).join("  ");
     }

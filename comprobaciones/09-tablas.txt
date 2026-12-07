@@ -1,0 +1,208 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+     3     3
+
+
+ans =
+
+  1×3 cell array
+
+    {'nombre'}    {'nota'}    {'edad'}
+
+
+ans =
+
+    'cell'
+
+
+ans =
+
+     1     2
+
+
+ans =
+
+     3     1
+
+
+ans =
+
+    7.3333
+
+
+ans =
+
+    'table'
+
+
+ans =
+
+     1     2
+
+
+ans =
+
+     9
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'table'
+
+
+ans =
+
+    'string'
+
+
+ans = 
+
+    "Ana"
+
+
+ans =
+
+     3
+
+
+ans =
+
+  4×2 table
+
+    <strong>nombre</strong>     <strong>nota</strong>
+    <strong>_______</strong>    <strong>____</strong>
+
+    "Luis"      9  
+    "Ana"       7  
+    "Pablo"     6  
+    "Marta"     4  
+
+
+ans =
+
+     1
+
+
+ans =
+
+  4×2 table
+
+    <strong>nombre</strong>     <strong>nota</strong>
+    <strong>_______</strong>    <strong>____</strong>
+
+    "Ana"       7  
+    "Luis"      9  
+    "Marta"     4  
+    "Pablo"     6  
+
+
+ans =
+
+    7.5000    7.5000    7.5000
+
+
+ans =
+
+    'logical'
+
+
+ans =
+
+     7     8
+     9     6
+     6     9
+
+
+ans =
+
+    7.3333    7.6667
+
+
+ans = 
+
+  3×2 string array
+
+    "Ana"      "7"
+    "Luis"     "9"
+    "Marta"    "6"
+
+
+R =
+
+  2×3 table
+
+    <strong>grupo</strong>    <strong>GroupCount</strong>    <strong>mean_nota</strong>
+    <strong>_____</strong>    <strong>__________</strong>    <strong>_________</strong>
+
+     "A"         3              8   
+     "B"         2            5.5   
+
+
+ans =
+
+  1×3 cell array
+
+    {'grupo'}    {'GroupCount'}    {'mean_nota'}
+
+
+ans =
+
+  2×3 table
+
+    <strong>grupo</strong>    <strong>GroupCount</strong>    <strong>min_nota</strong>
+    <strong>_____</strong>    <strong>__________</strong>    <strong>________</strong>
+
+     "A"         3            7    
+     "B"         2            5    
+
+
+ans =
+
+    'cell'
+
+
+ans =
+
+    'double'
+
+
+ans =
+
+    'string'
+
+
+C =
+
+  2×3 table
+
+    <strong>nombre</strong>    <strong>nota</strong>    <strong>edad</strong>
+    <strong>______</strong>    <strong>____</strong>    <strong>____</strong>
+
+    "Ana"      7       17 
+    "Luis"     9       18 
+
+
+ans =
+
+     7    17
+     9    18
+
+MATLAB:table:UnrecognizedVarName
+Unrecognized table variable name 'notas'.
+
+ans =
+
+     4
+
+
+ans =
+
+     9    10     7
+

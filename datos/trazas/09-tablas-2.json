@@ -1,0 +1,504 @@
+{
+  "codigo": "T = table([\"Ana\"; \"Luis\"; \"Marta\"], [7; 9; 6], 'VariableNames', [\"nombre\" \"nota\"]);\nnotas = T.nota\nmedia = mean(T.nota)\nfila = T(2, :)\nx = T{2, \"nota\"}",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     6  \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     6  \n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "notas"
+      ],
+      "salida": "\nnotas =\n\n     7\n     9\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     6  \n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.333333333333333"
+          ],
+          "vc": [
+            "7.3333"
+          ],
+          "texto": "    7.3333\n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "notas",
+        "media"
+      ],
+      "salida": "\nnotas =\n\n     7\n     9\n     6\n\n\nmedia =\n\n    7.3333\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     6  \n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.333333333333333"
+          ],
+          "vc": [
+            "7.3333"
+          ],
+          "texto": "    7.3333\n\n"
+        },
+        "fila": {
+          "c": "table",
+          "tam": [
+            1,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>    <strong>nota</strong>\n    <strong>______</strong>    <strong>____</strong>\n\n    \"Luis\"     9  \n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "notas",
+        "media",
+        "fila"
+      ],
+      "salida": "\nnotas =\n\n     7\n     9\n     6\n\n\nmedia =\n\n    7.3333\n\n\nfila =\n\n  1×2 table\n\n    <strong>nombre</strong>    <strong>nota</strong>\n    <strong>______</strong>    <strong>____</strong>\n\n    \"Luis\"     9  \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     6  \n\n"
+        },
+        "notas": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.333333333333333"
+          ],
+          "vc": [
+            "7.3333"
+          ],
+          "texto": "    7.3333\n\n"
+        },
+        "fila": {
+          "c": "table",
+          "tam": [
+            1,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Luis"
+              ],
+              "texto": "Luis\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9"
+              ],
+              "vc": [
+                "9"
+              ],
+              "texto": "     9\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>    <strong>nota</strong>\n    <strong>______</strong>    <strong>____</strong>\n\n    \"Luis\"     9  \n\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9"
+          ],
+          "vc": [
+            "9"
+          ],
+          "texto": "     9\n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "notas",
+        "media",
+        "fila",
+        "x"
+      ],
+      "salida": "\nnotas =\n\n     7\n     9\n     6\n\n\nmedia =\n\n    7.3333\n\n\nfila =\n\n  1×2 table\n\n    <strong>nombre</strong>    <strong>nota</strong>\n    <strong>______</strong>    <strong>____</strong>\n\n    \"Luis\"     9  \n\n\nx =\n\n     9\n\n"
+    }
+  ]
+}

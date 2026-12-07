@@ -1,0 +1,493 @@
+{
+  "codigo": "T = table([\"Ana\"; \"Luis\"; \"Marta\"; \"Pablo\"], [7; 9; 4; 6], 'VariableNames', [\"nombre\" \"nota\"]);\naprobados = T(T.nota >= 5, :)\nordenada = sortrows(T, \"nota\", \"descend\")\nmejor = ordenada.nombre(1)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "texto": "     7\n     9\n     4\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     4  \n    \"Pablo\"     6  \n\n"
+        }
+      },
+      "orden": [
+        "T"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "texto": "     7\n     9\n     4\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     4  \n    \"Pablo\"     6  \n\n"
+        },
+        "aprobados": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "aprobados"
+      ],
+      "salida": "\naprobados =\n\n  3×2 table\n\n    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "texto": "     7\n     9\n     4\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     4  \n    \"Pablo\"     6  \n\n"
+        },
+        "aprobados": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n"
+        },
+        "ordenada": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Luis",
+                "Ana",
+                "Pablo",
+                "Marta"
+              ],
+              "texto": "    \"Luis\"\n    \"Ana\"\n    \"Pablo\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "9",
+                "7",
+                "6",
+                "4"
+              ],
+              "vc": [
+                "9",
+                "7",
+                "6",
+                "4"
+              ],
+              "texto": "     9\n     7\n     6\n     4\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Luis\"      9  \n    \"Ana\"       7  \n    \"Pablo\"     6  \n    \"Marta\"     4  \n\n"
+        }
+      },
+      "orden": [
+        "T",
+        "aprobados",
+        "ordenada"
+      ],
+      "salida": "\naprobados =\n\n  3×2 table\n\n    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n\nordenada =\n\n  4×2 table\n\n    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Luis\"      9  \n    \"Ana\"       7  \n    \"Pablo\"     6  \n    \"Marta\"     4  \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "T": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "4",
+                "6"
+              ],
+              "texto": "     7\n     9\n     4\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Marta\"     4  \n    \"Pablo\"     6  \n\n"
+        },
+        "aprobados": {
+          "c": "table",
+          "tam": [
+            3,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Pablo"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Pablo\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n"
+        },
+        "ordenada": {
+          "c": "table",
+          "tam": [
+            4,
+            2
+          ],
+          "cols": [
+            "nombre",
+            "nota"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "Luis",
+                "Ana",
+                "Pablo",
+                "Marta"
+              ],
+              "texto": "    \"Luis\"\n    \"Ana\"\n    \"Pablo\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                4,
+                1
+              ],
+              "v": [
+                "9",
+                "7",
+                "6",
+                "4"
+              ],
+              "vc": [
+                "9",
+                "7",
+                "6",
+                "4"
+              ],
+              "texto": "     9\n     7\n     6\n     4\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Luis\"      9  \n    \"Ana\"       7  \n    \"Pablo\"     6  \n    \"Marta\"     4  \n\n"
+        },
+        "mejor": {
+          "c": "string",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "Luis"
+          ],
+          "texto": "Luis\n"
+        }
+      },
+      "orden": [
+        "T",
+        "aprobados",
+        "ordenada",
+        "mejor"
+      ],
+      "salida": "\naprobados =\n\n  3×2 table\n\n    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Ana\"       7  \n    \"Luis\"      9  \n    \"Pablo\"     6  \n\n\nordenada =\n\n  4×2 table\n\n    <strong>nombre</strong>     <strong>nota</strong>\n    <strong>_______</strong>    <strong>____</strong>\n\n    \"Luis\"      9  \n    \"Ana\"       7  \n    \"Pablo\"     6  \n    \"Marta\"     4  \n\n\nmejor = \n\n    \"Luis\"\n\n"
+    }
+  ]
+}

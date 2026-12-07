@@ -1,0 +1,595 @@
+{
+  "codigo": "nombre = [\"Ana\"; \"Luis\"; \"Marta\"];\nnota = [7; 9; 6];\nedad = [17; 18; 17];\nT = table(nombre, nota, edad)\ntam = size(T)\nvars = T.Properties.VariableNames",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        }
+      },
+      "orden": [
+        "nombre"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "nota"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "edad": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "17",
+            "18",
+            "17"
+          ],
+          "vc": [
+            "17",
+            "18",
+            "17"
+          ],
+          "texto": "    17\n    18\n    17\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "nota",
+        "edad"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "edad": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "17",
+            "18",
+            "17"
+          ],
+          "vc": [
+            "17",
+            "18",
+            "17"
+          ],
+          "texto": "    17\n    18\n    17\n\n"
+        },
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            3
+          ],
+          "cols": [
+            "nombre",
+            "nota",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "17",
+                "18",
+                "17"
+              ],
+              "vc": [
+                "17",
+                "18",
+                "17"
+              ],
+              "texto": "    17\n    18\n    17\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "nota",
+        "edad",
+        "T"
+      ],
+      "salida": "\nT =\n\n  3×3 table\n\n    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "edad": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "17",
+            "18",
+            "17"
+          ],
+          "vc": [
+            "17",
+            "18",
+            "17"
+          ],
+          "texto": "    17\n    18\n    17\n\n"
+        },
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            3
+          ],
+          "cols": [
+            "nombre",
+            "nota",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "17",
+                "18",
+                "17"
+              ],
+              "vc": [
+                "17",
+                "18",
+                "17"
+              ],
+              "texto": "    17\n    18\n    17\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n"
+        },
+        "tam": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "3"
+          ],
+          "vc": [
+            "3",
+            "3"
+          ],
+          "texto": "     3     3\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "nota",
+        "edad",
+        "T",
+        "tam"
+      ],
+      "salida": "\nT =\n\n  3×3 table\n\n    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n\ntam =\n\n     3     3\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "nombre": {
+          "c": "string",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "Ana",
+            "Luis",
+            "Marta"
+          ],
+          "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+        },
+        "nota": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "7",
+            "9",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "9",
+            "6"
+          ],
+          "texto": "     7\n     9\n     6\n\n"
+        },
+        "edad": {
+          "c": "double",
+          "tam": [
+            3,
+            1
+          ],
+          "v": [
+            "17",
+            "18",
+            "17"
+          ],
+          "vc": [
+            "17",
+            "18",
+            "17"
+          ],
+          "texto": "    17\n    18\n    17\n\n"
+        },
+        "T": {
+          "c": "table",
+          "tam": [
+            3,
+            3
+          ],
+          "cols": [
+            "nombre",
+            "nota",
+            "edad"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "Ana",
+                "Luis",
+                "Marta"
+              ],
+              "texto": "    \"Ana\"\n    \"Luis\"\n    \"Marta\"\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "7",
+                "9",
+                "6"
+              ],
+              "vc": [
+                "7",
+                "9",
+                "6"
+              ],
+              "texto": "     7\n     9\n     6\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                3,
+                1
+              ],
+              "v": [
+                "17",
+                "18",
+                "17"
+              ],
+              "vc": [
+                "17",
+                "18",
+                "17"
+              ],
+              "texto": "    17\n    18\n    17\n\n"
+            }
+          ],
+          "texto": "    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n"
+        },
+        "tam": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "3",
+            "3"
+          ],
+          "vc": [
+            "3",
+            "3"
+          ],
+          "texto": "     3     3\n\n"
+        },
+        "vars": {
+          "c": "cell",
+          "tam": [
+            1,
+            3
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                6
+              ],
+              "v": [
+                "nombre"
+              ],
+              "texto": "nombre\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "nota"
+              ],
+              "texto": "nota\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "edad"
+              ],
+              "texto": "edad\n"
+            }
+          ],
+          "texto": "    {'nombre'}    {'nota'}    {'edad'}\n\n"
+        }
+      },
+      "orden": [
+        "nombre",
+        "nota",
+        "edad",
+        "T",
+        "tam",
+        "vars"
+      ],
+      "salida": "\nT =\n\n  3×3 table\n\n    <strong>nombre</strong>     <strong>nota</strong>    <strong>edad</strong>\n    <strong>_______</strong>    <strong>____</strong>    <strong>____</strong>\n\n    \"Ana\"       7       17 \n    \"Luis\"      9       18 \n    \"Marta\"     6       17 \n\n\ntam =\n\n     3     3\n\n\nvars =\n\n  1×3 cell array\n\n    {'nombre'}    {'nota'}    {'edad'}\n\n"
+    }
+  ]
+}
