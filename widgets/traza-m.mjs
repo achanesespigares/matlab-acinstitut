@@ -538,7 +538,7 @@ function dibujaTraza(el, C, D, archivo) {
     }
     if (f === "yline" || f === "xline") return code(f) + " dibuja una recta " + (f === "yline" ? "horizontal, a la altura y = " : "vertical, en x = ") + code(args[0] || "") + ", de lado a lado de los ejes" + (args[1] && /--/.test(args[1]) ? ", discontinua" : "") + "." + abre + " No crea ninguna variable.";
     if (f === "plot") {
-      t = code("plot") + (args.length >= 2 ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : " ") +
+      t = code("plot") + (args.length >= 2 && !/^["']/.test(args[1]) ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : args.length ? " dibuja " + code(args[0]) + " contra el número de cada casilla: el punto k es (k, " + code(args[0] + "(k)") + "). Y " : " ") +
         (marca ? "marca cada punto con " + marcas[marca] + ", <b>sin unirlos</b>." : "los une con segmentos rectos" + (trazo ? ", en una línea" + trazo : "") + ": una curva, para MATLAB, es una lista de puntos.") +
         (args.some(x => /LineWidth/.test(x)) ? " El par " + code('"LineWidth", ' + args[args.findIndex(x => /LineWidth/.test(x)) + 1]) + " hace la línea más gruesa (la de siempre mide 0.5)." : "") +
         (a.figura ? (enHold ? " Con " + code("hold on") + ", lo nuevo se <b>añade</b> a lo que ya había, con el color siguiente." : " Sin " + code("hold on") + ", " + code("plot") + " <b>borra</b> lo que había en los ejes y dibuja en limpio.") : "");
