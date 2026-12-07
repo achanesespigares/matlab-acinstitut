@@ -55,7 +55,7 @@ iguales = isequal(a, c)
 {"archivo":"datos/trazas/13-probabilidad-1.json","config":{"etiqueta":"rng · rand","idea":"rng(42) fija la semilla. rand da tres números entre 0 y 1; el siguiente rand sigue la sucesión, y da otros. Con la misma semilla otra vez, la sucesión vuelve a empezar: c es igual que a.","titulo":"Azar que se repite"}}
 ```
 
-`rand(1, 3)` da tres números entre 0 y 1: ⟦A⟧. El siguiente `rand` sigue la sucesión donde se quedó, y da otros tres: ⟦B⟧.
+`rand(1, 3)` da tres números entre 0 y 1: `0.3745 0.9507 0.7320`. El siguiente `rand` sigue la sucesión donde se quedó, y da otros tres: `0.5987 0.1560 0.1560`. Los dos últimos parecen iguales, pero no lo son: lo guardado es 0.15601864… y 0.15599452…, que coinciden en las cuatro cifras que enseña la ventana de comandos.
 
 Después, `rng(42)` vuelve a poner la semilla, y la sucesión empieza de nuevo: `c` sale **igual** que `a`, número a número. `isequal` lo confirma con un 1.
 
@@ -73,9 +73,9 @@ seises = sum(d == 6)
 {"archivo":"datos/trazas/13-probabilidad-2.json","config":{"etiqueta":"randi · contar con una máscara","idea":"randi(6, 1, 10) da diez enteros del 1 al 6, como diez tiradas de un dado. d == 6 marca los seises, y sum los cuenta.","titulo":"Diez tiradas"}}
 ```
 
-`randi(6, 1, 10)` da una fila de diez enteros entre 1 y 6, todos igual de probables: diez tiradas de un dado. Han salido ⟦D⟧.
+`randi(6, 1, 10)` da una fila de diez enteros entre 1 y 6, todos igual de probables: diez tiradas de un dado. Han salido `3 5 1 2 1 1 2 3 3 4`.
 
-Para contar los seises no hace falta un bucle: `d == 6` es una máscara, como en el capítulo *Índices, máscaras y find*, y `sum` cuenta sus unos. Han salido ⟦S⟧ seises. Con diez tiradas, eso no dice mucho: se esperaba uno o dos.
+Para contar los seises no hace falta un bucle: `d == 6` es una máscara, como en el capítulo *Índices, máscaras y find*, y `sum` cuenta sus unos. Aquí no ha salido **ningún** seis: `seises` vale 0. Con diez tiradas, eso no dice nada del dado; se esperaban uno o dos, y que no salga ninguno pasa en una de cada seis rondas de diez tiradas, más o menos.
 
 ### 3 · Seis mil tiradas
 
@@ -91,9 +91,9 @@ proporcion = cuenta / 6000
 {"archivo":"datos/trazas/13-probabilidad-3.json","config":{"etiqueta":"histcounts · histogram","idea":"Con 6000 tiradas, cada cara sale unas mil veces, pero ninguna exactamente mil. histcounts da las cuentas; histogram las dibuja.","titulo":"La ley de los grandes números"}}
 ```
 
-`histcounts` cuenta cuántas tiradas caen en cada intervalo, sin dibujar nada, y `histogram` dibuja lo mismo. Las cuentas son ⟦C⟧: todas cerca de mil, ninguna exactamente mil.
+`histcounts` cuenta cuántas tiradas caen en cada intervalo, sin dibujar nada, y `histogram` dibuja lo mismo. Las cuentas son `1013 1039 1031 974 965 978`: todas cerca de mil, ninguna exactamente mil.
 
-Divididas entre 6000, son las **frecuencias relativas**: ⟦P⟧. Todas rondan 1/6 = 0.1667. Con más tiradas se acercarían más.
+Divididas entre 6000, son las **frecuencias relativas**: `0.1688 0.1732 0.1718 0.1623 0.1608 0.1630`. Todas rondan 1/6 = 0.1667. Con más tiradas se acercarían más.
 
 ### 4 · La media se estabiliza
 
@@ -113,7 +113,7 @@ final = media(end)
 
 `cumsum(d)` es la **suma acumulada**: su casilla k es la suma de las k primeras tiradas. Dividida, casilla a casilla, entre `1:n`, da la media después de cada tirada, sin un bucle.
 
-La figura lo cuenta todo. Al principio, la media salta: tras una tirada, es lo que haya salido. Después se calma y se queda pegada a la línea discontinua, 3.5, la media teórica de un dado: (1 + 2 + 3 + 4 + 5 + 6) / 6. Tras 2000 tiradas, vale ⟦F⟧.
+La figura lo cuenta todo. Al principio, la media salta: tras una tirada, es lo que haya salido. Después se calma y se queda pegada a la línea discontinua, 3.5, la media teórica de un dado: (1 + 2 + 3 + 4 + 5 + 6) / 6. Tras 2000 tiradas, vale 3.5290.
 
 ### 5 · Calcular π tirando puntos
 
@@ -140,7 +140,7 @@ piAprox = 4 * mean(dentro)
 
 El cuarto de círculo ocupa π/4 del cuadrado, un 78,5 %. Así que la proporción de puntos que caen dentro se acerca a π/4, y por cuatro, a π.
 
-`dentro` es una máscara de 3000 casillas: 1 si el punto cumple x² + y² ≤ 1. Su media es la proporción. Con 3000 puntos sale `piAprox` = ⟦PI⟧. Es el **método de Monte Carlo**: calcular un número con el azar. Se usa cuando la cuenta exacta es imposible, desde integrales en muchas dimensiones hasta el riesgo de una cartera de inversiones.
+`dentro` es una máscara de 3000 casillas: 1 si el punto cumple x² + y² ≤ 1. Su media es la proporción. Con 3000 puntos sale `piAprox` = 3.1227. Es el **método de Monte Carlo**: calcular un número con el azar. Se usa cuando la cuenta exacta es imposible, desde integrales en muchas dimensiones hasta el riesgo de una cartera de inversiones.
 
 ### 6 · La campana de Gauss
 
@@ -159,7 +159,7 @@ plot(t, exp(-t.^2 / 2) / sqrt(2*pi), "LineWidth", 2)
 {"archivo":"datos/trazas/13-probabilidad-6.json","config":{"etiqueta":"randn · std · Normalization","idea":"randn da números de la normal estándar: media 0, desviación típica 1. El histograma, escalado para que su área sea 1, se pega a la curva de la campana.","titulo":"Diez mil números normales"}}
 ```
 
-`randn` da números de la **distribución normal estándar**: la mayoría cerca de 0, pocos lejos, y casi ninguno más allá de 3 o −3. Su media teórica es 0 y su desviación típica, 1. Con diez mil números salen `m` = ⟦M⟧ y `s` = ⟦SD⟧.
+`randn` da números de la **distribución normal estándar**: la mayoría cerca de 0, pocos lejos, y casi ninguno más allá de 3 o −3. Su media teórica es 0 y su desviación típica, 1. Con diez mil números salen `m` = 0.0063 y `s` = 1.0003.
 
 `"Normalization", "pdf"` cambia la altura de las barras: ya no es la cuenta de cada intervalo, sino la **densidad**, de forma que el área total de las barras es 1. Así el histograma se puede comparar con la curva de la campana, e^(−t²/2)/√(2π), que se dibuja encima. Se pegan.
 
@@ -188,7 +188,7 @@ Cada **columna** de `fechas` es una clase: 23 cumpleaños al azar. Hay 2000 colu
 - `diff` resta cada fecha de la siguiente, y un 0 es una fecha repetida;
 - `any` mira cada columna, y da 1 si tiene algún 0.
 
-La media de `repetida` es la proporción de clases con un cumpleaños compartido: ⟦SIM⟧. La cuenta exacta multiplica la probabilidad de que todos sean distintos, 365/365 · 364/365 · … · 343/365, y la resta de 1: ⟦EX⟧. **Más de la mitad**, con solo 23 personas. La intuición falla porque no se compara a una persona con las demás, sino a todas las parejas: con 23 personas hay 253 parejas.
+La media de `repetida` es la proporción de clases con un cumpleaños compartido: 0.4995, la mitad. La cuenta exacta multiplica la probabilidad de que todos sean distintos, 365/365 · 364/365 · … · 343/365, y la resta de 1: 0.5073. **Más de la mitad**, con solo 23 personas. La simulación se queda un poco por debajo: con 2000 clases, un error de un 1 % es lo normal. La intuición falla porque no se compara a una persona con las demás, sino a todas las parejas: con 23 personas hay 253 parejas.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -203,7 +203,7 @@ Números al azar:
 | Normales | `randn(1, 5)` | `g.standard_normal(5)` | `randn(5)` |
 | Generador de serie | Mersenne Twister | PCG64 | Xoshiro256++ |
 
-La misma semilla no da los mismos números en los tres: cada lenguaje usa su propio generador. En Python, `default_rng` crea un **generador** propio, y los números salen de él; en Julia, `Random.seed!` pide antes `using Random`.
+La misma semilla no da los mismos números en los tres: cada lenguaje usa su propio generador. Con una excepción curiosa: la forma antigua de NumPy, `np.random.seed(42)` y `np.random.rand(3)`, usa también el Mersenne Twister, y da los mismos tres números que MATLAB, 0.3745, 0.9507 y 0.7320. En Python, `default_rng` crea un **generador** propio, y los números salen de él; en Julia, `Random.seed!` pide antes `using Random`.
 :::
 
 ## Conexiones
@@ -215,7 +215,7 @@ La misma semilla no da los mismos números en los tres: cada lenguaje usa su pro
 
 ## La grieta
 
-Simulando, la proporción de cumpleaños repetidos sale 0.5 y pico. Pero ¿con cuántas personas pasa la probabilidad del 50 % por primera vez? Es una ecuación que nadie resuelve despejando, y hay muchas así: ¿dónde corta una curva al eje?, ¿dónde está el mínimo de un coste? MATLAB tiene herramientas para buscar esas soluciones. Es el capítulo siguiente, *Ecuaciones y optimización*.
+¿Con cuántas personas pasa del 50 % la probabilidad del cumpleaños? El ejercicio 7 lo averigua probando, número a número: 22, 23… Funciona porque son pocos. Pero muchas preguntas piden un número que no se puede probar uno a uno: ¿dónde corta una curva al eje?, ¿dónde está el mínimo de un coste? Son ecuaciones que nadie resuelve despejando. MATLAB tiene herramientas para buscar esas soluciones. Es el capítulo siguiente, *Ecuaciones y optimización*.
 
 ## Ejercicios
 
@@ -240,7 +240,7 @@ Simulando, la proporción de cumpleaños repetidos sale 0.5 y pico. Pero ¿con c
 
 ## Solucionario
 
-1. Salen ⟦E1⟧ caras: `sum(c)`. Cerca de 50, pero no 50 justas.
+1. Salen 49 caras: `sum(c)`. Cerca de 50, pero no 50 justas.
 
 2. `a == b` es 1 (verdadero): con la misma semilla, el primer `rand` da el mismo número. Sin el segundo `rng(5)`, `b` es el número **siguiente** de la sucesión, y `a == b` es 0.
 
@@ -250,9 +250,9 @@ Simulando, la proporción de cumpleaños repetidos sale 0.5 y pico. Pero ¿con c
    cuenta = histcounts(s, 1.5:1:12.5);
    [veces, k] = max(cuenta)
    ```
-   La suma más frecuente es el 7: sale ⟦E3⟧ veces de 10 000, una frecuencia de ⟦E3F⟧, cerca de 6/36 = 0.1667. Hay seis parejas que suman 7, más que cualquier otra suma.
+   La suma más frecuente es el 7: sale 1687 veces de 10 000, una frecuencia de 0.1687, cerca de 6/36 = 0.1667. Hay seis parejas que suman 7, más que cualquier otra suma.
 
-4. Una ordenación al azar de los números del 1 al 5: con `rng(1)`, ⟦E4⟧. No repite nunca: es una **permutación**, como barajar cinco cartas.
+4. Una ordenación al azar de los números del 1 al 5: con `rng(1)`, `3 5 4 1 2`. No repite nunca: es una **permutación**, como barajar cinco cartas.
 
 5. `2 + 3 * rand(1, n)`: `rand` da números entre 0 y 1; por 3, entre 0 y 3; más 2, entre 2 y 5. La media teórica es el punto medio, 3.5.
 
@@ -260,7 +260,7 @@ Simulando, la proporción de cumpleaños repetidos sale 0.5 y pico. Pero ¿con c
 
 ::::{div}
 :class: afondo
-7. `1 - prod((365:-1:316) / 365)` da ⟦E7⟧ para 50 personas. Pasa del 50 % con 23: con 22 es ⟦E7b⟧, y con 23, ⟦EX⟧.
+7. `1 - prod((365:-1:316) / 365)` da 0.9704 para 50 personas. Pasa del 50 % con 23: con 22 es 0.4757, y con 23, 0.5073.
 
-8. Con 100 puntos el error es ⟦E8a⟧; con 10 000, ⟦E8b⟧, y con 1 000 000, ⟦E8c⟧. Cada vez se multiplican los puntos por 100, y el error se divide, más o menos, entre 10: baja como 1/√n. Para ganar una cifra decimal hay que tirar cien veces más puntos.
+8. Con 100 puntos el error es 0.14 (sale 3.0000); con 10 000, 0.0032 (3.1448), y con 1 000 000, 0.0014 (3.1430). En promedio, al multiplicar los puntos por 100 el error se divide entre 10: baja como 1/√n. Pero cada estimación es una sola tirada, y la suerte se nota: de 100 a 10 000 el error se ha dividido entre 44, y de 10 000 a 1 000 000, solo entre 2,3. Para ganar una cifra decimal, de media, hay que tirar cien veces más puntos.
 ::::
