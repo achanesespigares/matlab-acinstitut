@@ -1,11 +1,10 @@
-function T__f(n, nombre)
+function T__f(n, nombre, salidas_pedidas, argumentos)
 % T__F  Entra en la función NOMBRE (su cabecera es la línea N): abre su marco, con los argumentos
-% que ha recibido, y apunta desde qué línea se la ha llamado y cuántas salidas se le piden.
+% que ha recibido (en el orden de la cabecera, ARGUMENTOS), y apunta desde qué línea se la ha
+% llamado y cuántas salidas se le piden (su nargout, que la función le pasa).
 global TRAZA__
-% (nargout se guarda en la función con un nombre __: leído directamente, Octave lo dejaría en ans)
-evalin('caller', 'nargout__ = nargout;');
 m = struct('nombre', nombre, 'linea', n, 'desde', TRAZA__.actual, ...
-    'nargout', evalin('caller', 'nargout__'), 'vars', struct(), 'orden', {{}}, 'todos', {{}});
+    'nargout', salidas_pedidas, 'vars', struct(), 'orden', {{}}, 'todos', {argumentos});
 TRAZA__.marcos{end + 1} = m;
 TRAZA__.actual = n;
 evalin('caller', 'nombres__ = who;');

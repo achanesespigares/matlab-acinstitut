@@ -149,12 +149,16 @@ function fn = cabecera(t, n)
 resto = strtrim(t(9:end));
 igual = regexp(resto, '^[^(]*?=', 'match', 'once');            % «[a, b] =» o «m =», si hay salidas
 salidas = regexp(igual, '\w+', 'match');
-nombre = regexp(resto(numel(igual) + 1:end), '\w+', 'match', 'once');
-fn = struct('nombre', nombre, 'linea', n, 'salidas', {salidas}, 'estado', 'cabecera', 'abiertos', 0);
+tras = resto(numel(igual) + 1:end);
+nombre = regexp(tras, '\w+', 'match', 'once');
+args = regexp(regexp(tras, '\((.*)\)', 'match', 'once'), '\w+', 'match');
+fn = struct('nombre', nombre, 'linea', n, 'salidas', {salidas}, 'args', {args}, 'estado', 'cabecera', 'abiertos', 0);
 end
 
 function s = entrada(fn)
-s = sprintf('T__f(%d, ''%s'');', fn.linea, fn.nombre);
+% nargout se pasa desde la propia función (leído con evalin, MATLAB da 0); los argumentos, en el
+% orden de la cabecera, para que el visualizador los enseñe en ese orden
+s = sprintf('T__f(%d, ''%s'', nargout, %s);', fn.linea, fn.nombre, celda(fn.args));
 end
 
 function s = celda(nombres)
