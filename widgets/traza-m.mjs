@@ -250,11 +250,12 @@ const PLANTILLA = `
     <div class="tz-mandos">
       <button class="tz-ant" aria-label="Paso anterior">◀</button>
       <button class="tz-sig pri">Paso ▶</button>
+      <button class="tz-salta" title="Ir directamente a lo que devuelve esta llamada (tecla S)">Saltar la llamada</button>
       <button class="tz-play">Reproducir</button>
       <button class="tz-reset">Reiniciar</button>
       <button class="tz-proy" aria-pressed="false" title="Pantalla completa para proyectar en clase (tecla F)">Proyectar</button>
       <span class="tz-cuenta"></span>
-      <span class="tz-teclas">→ paso · ← atrás · P reproducir · Inicio reiniciar · Esc salir</span>
+      <span class="tz-teclas"></span>
     </div>
   </div>
   <div class="tz-col">
@@ -367,11 +368,25 @@ function dibujaTraza(el, C, D) {
   q(".tz-nota").textContent = porLinea ? "Cada fila es el estado justo después de ejecutar esa línea." : "La fila de cada vuelta se escribe al terminarla.";
 
   const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Dentro de una función, las variables que se ven son las de su llamada (la última de marcos);
+  // fuera, las del programa principal. El paso anterior se compara con el mismo ámbito.
+  const hayLlamadas = P.some(x => x.tipo === "llamada");
+  const marcoDe = x => x && x.marcos && x.marcos.length ? x.marcos[x.marcos.length - 1] : null;
+  const E = x => { const m = marcoDe(x); return m ? m.vars : (x && x.estado) || {}; };
+  const O = x => { const m = marcoDe(x); return m ? m.orden : x && x.orden; };
+  function antesDe(a, p) {           // las variables del ámbito de p tal como estaban en el paso a
+    const m = marcoDe(p);
+    if (!m) return { est: (a && a.estado) || {}, orden: a && a.orden };
+    const i = p.marcos.length - 1, ma = a && a.marcos && a.marcos[i];
+    const cerrada = a && a.tipo === "devuelve" && i === a.marcos.length - 1;     // esa llamada ya terminó: esta es otra
+    return ma && !cerrada && ma.nombre === m.nombre && ma.desde === m.desde ? { est: ma.vars, orden: ma.orden } : { est: {}, orden: [] };
+  }
+  const cabecera = m => sinCom(L[m.linea - 1] || "").replace(/^function\s+/, "");
   const nombres = (est, orden) => (orden || Object.keys(est)).filter(n => est[n] && !ocultas.has(n));
 
   // la primera vez que aparece cada clase en la traza, se explica qué es
   const primera = {};
-  P.forEach((p, i) => Object.values(p.estado || {}).forEach(v => { if (!(v.c in primera)) primera[v.c] = i; }));
+  P.forEach((p, i) => Object.values(E(p)).concat(Object.values(p.estado || {})).forEach(v => { if (!(v.c in primera)) primera[v.c] = i; }));
   function quees(v) {
     const dicho = CLASES[v.c] && primera[v.c] === k ? ": " + CLASES[v.c] : "";
     if (v.c === "char" && v.tam[0] === 1) return "un " + code("char") + " de " + v.tam[1] + (v.tam[1] === 1 ? " carácter" : " caracteres") + ", " + code(corto(v));
@@ -408,13 +423,34 @@ function dibujaTraza(el, C, D) {
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
     const lt = sinCom(L[p.linea - 1] || "");
-    if (p.tipo === "error") return "MATLAB se detiene en la línea " + p.linea + " con un <b>error</b>: " + esc(p.error) + " Lo que queda debajo no se ejecuta.";
+    if (p.tipo === "error") {
+      const m = marcoDe(p);
+      return "MATLAB se detiene en la línea " + p.linea + (m ? ", dentro de la función " + code(m.nombre) + " (llamada desde la línea " + m.desde + ")," : "") + " con un <b>error</b>: " + esc(p.error) +
+        (m ? " La llamada no termina, y el programa principal tampoco sigue." : " Lo que queda debajo no se ejecuta.");
+    }
+    if (p.tipo === "llamada") {
+      const m = marcoDe(p), args = (m.orden || []).filter(n => m.vars[n]);
+      const primeraVez = P.findIndex(x => x.tipo === "llamada") === k;
+      return "La línea " + m.desde + " llama a la función " + code(m.nombre) + ", y el programa salta a ella. MATLAB le abre un <b>espacio de trabajo propio</b>" +
+        (args.length ? " y copia en él " + (args.length === 1 ? "el argumento" : "los argumentos") + ": " + args.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(", ") + "."
+          : ", vacío: la llamada no le pasa ningún argumento.") +
+        (primeraVez && args.length ? (args.length === 1 ? " Es una copia: lo que la función haga con él" : " Son copias: lo que la función haga con ellos") + " no toca las variables del programa principal." : "") +
+        " La línea " + m.desde + " se queda esperando el resultado.";
+    }
+    if (p.tipo === "devuelve") {
+      const m = marcoDe(p), sal = p.salidas || [], pide = Math.max(m.nargout, 1);
+      const vuelven = sal.slice(0, pide).filter(n => m.vars[n]), pierden = sal.slice(pide).filter(n => m.vars[n]);
+      const porque = lt === "return" ? code("return") + " termina la función aquí mismo, sin llegar a su " + code("end") : "La función llega a su " + code("end") + " y termina";
+      return porque + (vuelven.length ? ". Devuelve " + vuelven.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(" y ") : ", sin devolver nada") + "." +
+        (pierden.length ? " Solo se le ha pedido " + (pide === 1 ? "una salida" : pide + " salidas") + ", así que " + pierden.map(code).join(" y ") + (pierden.length === 1 ? " se pierde." : " se pierden.") : "") +
+        " Su espacio de trabajo desaparece" + ((m.orden || []).length ? ", con todo lo que tenía (" + m.orden.map(code).join(", ") + ")" : "") + ".";
+    }
     if (p.tipo === "condicion") return narraCondicion(p, lt);
     const pal = (lt.match(/^[a-z]+/) || [""])[0];
     if (pal === "for") {
       const m = lt.match(/^for\s+([A-Za-z]\w*)\s*=\s*(.+)$/) || [];
       const vuelta = P.slice(1, k + 1).filter(x => x.linea === p.linea).length;
-      const v = p.estado[m[1]];
+      const v = E(p)[m[1]];
       return "Empieza la <b>vuelta " + vuelta + "</b> del " + code("for") + ": " + code(m[1]) + " toma " + (vuelta === 1 ? "el primer valor" : "el valor siguiente") + " de " + code(m[2] || "") + " y vale " + code(v ? dice(v) : "") + ".";
     }
     if (lt === "else") return "Ninguna de las condiciones de arriba se ha cumplido, así que se ejecuta la rama del " + code("else") + ".";
@@ -422,9 +458,9 @@ function dibujaTraza(el, C, D) {
     if (pal === "case") return "El valor del " + code("switch") + " coincide con este " + code("case") + ": se ejecuta su rama, y solo la suya.";
     if (lt === "break") return code("break") + " sale del bucle en este mismo momento: las vueltas que quedaban ya no se dan, y el programa sigue después del " + code("end") + " del bucle.";
     if (lt === "continue") return code("continue") + " deja esta vuelta a medias y salta a la siguiente: lo que queda debajo, hasta el " + code("end") + ", no se ejecuta esta vez.";
-    const ant = a.estado || {}, est = p.estado;
-    const nuevas = nombres(est, p.orden).filter(n => !ant[n]);
-    const cambian = nombres(est, p.orden).filter(n => ant[n] && !igual(ant[n], est[n]));
+    const va = antesDe(a, p), ant = va.est, est = E(p);
+    const nuevas = nombres(est, O(p)).filter(n => !ant[n]);
+    const cambian = nombres(est, O(p)).filter(n => ant[n] && !igual(ant[n], est[n]));
     const asig = lt.match(/^([A-Za-z]\w*)\s*=(?!=)/);
     const asigCas = !asig && lt.match(/^([A-Za-z]\w*)\s*\((.*)\)\s*=(?!=)\s*(.*?);?$/);
     const muestra = (p.salida || "").length > (a.salida || "").length;
@@ -458,7 +494,7 @@ function dibujaTraza(el, C, D) {
         else txt = "Cambia la casilla " + code(n + "(" + asigCas[2] + ")") + " de " + code(n) + "; las demás siguen igual.";
       }
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
-      const gemelas = b ? nombres(ant, a.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
+      const gemelas = b ? nombres(ant, va.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
       if (gemelas.length) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
     } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
       const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
@@ -470,6 +506,7 @@ function dibujaTraza(el, C, D) {
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else txt = "Se ejecuta la línea " + p.linea + ".";
+    if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
     if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
     else if (calla && asig && k === primerCalla) txt += " El punto y coma del final calla la ventana de comandos.";
     return txt;
@@ -518,28 +555,43 @@ function dibujaTraza(el, C, D) {
     return '<div class="otro">' + esc(v.texto) + "</div>";
   }
 
-  function memoria(p, prev) {
-    const est = p.estado || {}, ant = prev && prev.estado;
-    const ns = nombres(est, p.orden);
+  function variables(est, orden, ant) {
     let html = "";
-    if (p.tipo === "condicion") {
-      const lt = sinCom(L[p.linea - 1] || ""), c = condDe(lt), cv = conValores(c, est);
-      html += '<div class="tz-cond"><span>' + esc(c) + "</span>" + (cv !== c ? '<span style="color:var(--banda)">' + esc(cv) + "</span>" : "") +
-        '<span class="res ' + (p.cumple === 1 ? "si" : "no") + '">' + (p.cumple === 1 ? "verdadera" : "falsa") + "</span></div>";
-    }
-    html += ns.length ? "" : '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
-    for (const n of ns) {
+    for (const n of nombres(est, orden)) {
       const v = est[n], a = ant && ant[n];
       const cambio = ant && (!a || !igual(a, v));
       html += '<div class="vec' + (cambio ? " cambia" : "") + '"><div class="vec-cab"><span class="nom">' + esc(n) + '</span><span class="tipo" title="' + esc(CLASES[v.c] || v.c) + '">' + esc(v.c) + '</span><span class="tam">' + tamTxt(v) + "</span></div>" + valor(v, a) + "</div>";
     }
+    return html;
+  }
+
+  function memoria(p, prev) {
+    const est = p.estado || {}, M = p.marcos || [];
+    let html = "";
+    if (p.tipo === "condicion") {
+      const lt = sinCom(L[p.linea - 1] || ""), c = condDe(lt), cv = conValores(c, E(p));
+      html += '<div class="tz-cond"><span>' + esc(c) + "</span>" + (cv !== c ? '<span style="color:var(--banda)">' + esc(cv) + "</span>" : "") +
+        '<span class="res ' + (p.cumple === 1 ? "si" : "no") + '">' + (p.cumple === 1 ? "verdadera" : "falsa") + "</span></div>";
+    }
+    const hay = nombres(est, p.orden).length;
+    if (M.length) html += '<span class="tz-ambito">Programa principal</span>' + (hay ? "" : '<p class="tz-vacio">Sin variables.</p>');
+    else if (!hay) html += '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
+    html += variables(est, p.orden, prev && antesDe(prev, { estado: est }).est);
+    M.forEach((m, i) => {
+      const activo = i === M.length - 1, ant = prev ? antesDe(prev, { marcos: M.slice(0, i + 1) }).est : null;
+      html += '<div class="marco' + (activo ? " activo" : "") + '"><div class="marco-cab"><span>' + esc(cabecera(m)) + '</span><span class="que">' +
+        (activo ? "llamada en curso" : "esperando a " + esc(M[i + 1].nombre)) + '</span></div><span class="marco-padre">llamada desde la línea <b>' + m.desde + "</b></span>" +
+        (nombres(m.vars, m.orden).length ? variables(m.vars, m.orden, prev && prev.tipo !== "inicio" ? ant : null) : '<p class="tz-vacio">Sin variables.</p>') +
+        (activo && p.tipo === "devuelve" ? (p.salidas || []).slice(0, Math.max(m.nargout, 1)).filter(n => m.vars[n]).map(n => '<span class="devuelve">devuelve ' + esc(n) + " = " + esc(dice(m.vars[n])) + "</span>").join("") : "") + "</div>";
+    });
     if (p.tipo === "error") html += '<div class="tz-error"><b>Error de MATLAB</b><br><span class="txt">' + esc(p.error) + "</span></div>";
     return html;
   }
 
   function pinta() {
     const p = P[k], prev = P[Math.max(0, k - 1)];
-    el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error"));
+    el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error", "espera"));
+    (p.marcos || []).forEach(m => { const ln = el.querySelector('.ln[data-n="' + m.desde + '"]'); if (ln && m.desde !== p.linea) ln.classList.add("espera"); });
     if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
     q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
     q(".tz-narr").innerHTML = narra(p, prev);
@@ -549,15 +601,29 @@ function dibujaTraza(el, C, D) {
     if (p.tipo === "error") { const s = document.createElement("span"); s.className = "err"; s.textContent = (con.textContent ? "\n" : "") + p.error; con.appendChild(s); }
     q(".tz-cuenta").textContent = "paso " + k + " de " + (P.length - 1);
     q(".tz-ant").disabled = k === 0; q(".tz-sig").disabled = k === P.length - 1;
+    if (hayLlamadas) q(".tz-salta").disabled = finLlamada(k) === null;
     const filas = porLinea ? P.slice(1, k + 1).filter(x => x.tipo === "linea") : vueltas.filter(v => v.cierre <= k).map(v => P[v.cierre]);
     q(".tz-tabla").querySelector("tbody").innerHTML = filas.map((f, i) => '<tr class="' + (i === filas.length - 1 && P[k] === f ? "nueva" : "") + '"><td>' + (porLinea ? f.linea : i + 1) + "</td>" +
-      cols.map(c => "<td>" + esc(f.estado[c] ? corto(f.estado[c]) : "") + "</td>").join("") + "</tr>").join("");
+      cols.map(c => { const v = E(f)[c] || f.estado[c]; return "<td>" + esc(v ? corto(v) : "") + "</td>"; }).join("") + "</tr>").join("");
+  }
+  // «Saltar la llamada»: desde el paso en que empieza una llamada, al paso en que devuelve (o en que su marco se cierra)
+  function finLlamada(i) {
+    if (!P[i] || P[i].tipo !== "llamada") return null;
+    const n = P[i].marcos.length;
+    for (let j = i + 1; j < P.length; j++) {
+      const m = (P[j].marcos || []).length;
+      if (m < n || (m === n && P[j].tipo === "devuelve")) return j;
+    }
+    return null;
   }
 
   const para = () => { if (timer) { clearInterval(timer); timer = null; q(".tz-play").textContent = "Reproducir"; } };
   q(".tz-sig").addEventListener("click", () => { para(); if (k < P.length - 1) { k++; pinta(); } });
   q(".tz-ant").addEventListener("click", () => { para(); if (k > 0) { k--; pinta(); } });
+  q(".tz-salta").addEventListener("click", () => { para(); const j = finLlamada(k); if (j !== null) { k = j; pinta(); } });
   q(".tz-reset").addEventListener("click", () => { para(); k = 0; pinta(); });
+  if (!hayLlamadas) q(".tz-salta").remove();
+  q(".tz-teclas").textContent = "→ paso · ← atrás · " + (hayLlamadas ? "S saltar la llamada · " : "") + "P reproducir · Inicio reiniciar · Esc salir";
   q(".tz-play").addEventListener("click", () => {
     if (timer) return para();
     if (k === P.length - 1) k = 0;
@@ -574,7 +640,7 @@ function dibujaTraza(el, C, D) {
   document.addEventListener("fullscreenchange", alCambiarPantalla);
   raiz.addEventListener("keydown", e => {
     if (e.target.matches && e.target.matches("input, textarea, select")) return;
-    const acciones = { ArrowRight: ".tz-sig", PageDown: ".tz-sig", ArrowLeft: ".tz-ant", PageUp: ".tz-ant", Home: ".tz-reset", p: ".tz-play", P: ".tz-play", f: ".tz-proy", F: ".tz-proy" };
+    const acciones = { ArrowRight: ".tz-sig", PageDown: ".tz-sig", ArrowLeft: ".tz-ant", PageUp: ".tz-ant", Home: ".tz-reset", s: ".tz-salta", S: ".tz-salta", p: ".tz-play", P: ".tz-play", f: ".tz-proy", F: ".tz-proy" };
     const b = acciones[e.key] && q(acciones[e.key]);
     if (b && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); b.click(); }
   });

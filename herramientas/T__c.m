@@ -11,9 +11,6 @@ valores__ = cell(size(nombres__));
 for i__ = 1:numel(nombres__)
     valores__{i__} = evalin('caller', nombres__{i__});
 end
-[est, orden] = foto__(nombres__, valores__);
 cumple = ~isempty(v) && all(v(:) ~= 0);
-TRAZA__.pasos{end + 1} = struct('tipo', 'condicion', 'linea', n, 'estado', est, 'orden', {orden}, 'salida', '', ...
-    'valor', describe__(v), 'cumple', double(cumple));
-fprintf('%c%d%c', 1, numel(TRAZA__.pasos), 2);
+paso__('condicion', n, nombres__, valores__, struct('valor', describe__(v), 'cumple', double(cumple)));
 end

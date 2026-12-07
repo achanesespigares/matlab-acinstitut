@@ -1,6 +1,6 @@
 function T__(n)
-% T__  Fotografía las variables del programa al terminar la línea N y deja una marca en la salida.
-global TRAZA__
+% T__  Fotografía las variables al terminar la línea N (las del programa o las de la función
+% en la que está) y deja una marca en la salida.
 % «who» se guarda en el propio programa (en un nombre con __, que la traza no enseña): leído
 % directamente, Octave lo dejaría además en ans.
 evalin('caller', 'nombres__ = who;');
@@ -10,7 +10,5 @@ valores__ = cell(size(nombres__));
 for i__ = 1:numel(nombres__)
     valores__{i__} = evalin('caller', nombres__{i__});
 end
-[est, orden] = foto__(nombres__, valores__);
-TRAZA__.pasos{end + 1} = struct('tipo', 'linea', 'linea', n, 'estado', est, 'orden', {orden}, 'salida', '');
-fprintf('%c%d%c', 1, numel(TRAZA__.pasos), 2);
+paso__('linea', n, nombres__, valores__, struct());
 end
