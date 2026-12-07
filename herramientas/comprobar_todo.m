@@ -7,6 +7,8 @@ for i = 1:numel(f)
     archivo = fullfile(f(i).folder, f(i).name);
     txt = evalc('ejecuta__(archivo)');
     txt = regexprep(txt, '<a [^>]*>|</a>', '');
+    % un aviso: solo «Warning: …», sin la pila de llamadas, que cambia en cada ejecución
+    txt = regexprep(txt, '\[\x08(Warning: .*?)\]\x08 *\n(\[\x08> In .*?\]\x08 *\n)?', '$1\n');
     fid = fopen([archivo(1:end-2) '.txt'], 'w', 'n', 'UTF-8');
     fprintf(fid, '%% %s\n%s', motor(), txt);
     fclose(fid);

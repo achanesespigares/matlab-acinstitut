@@ -267,6 +267,7 @@ const ESTILOS_M = `
 .tz table.tm th.cambia{ color:#fff; background:var(--acento); }
 .tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
+.tz .tz-consola .aviso{ color:#FFD180; white-space:pre-wrap; overflow-wrap:anywhere; }   /* un aviso: ámbar claro sobre negro, y parte la línea */
 `;
 
 const PLANTILLA = `
@@ -918,7 +919,13 @@ function dibujaTraza(el, C, D) {
     q(".tz-narr").innerHTML = narra(p, prev);
     q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
     const con = q(".tz-consola");
-    con.textContent = (p.salida || "").replace(/^\n+/, "");
+    // los avisos (Warning: …) van en su color y parten la línea, como los errores; el resto, tal cual
+    con.textContent = "";
+    (p.salida || "").replace(/^\n+/, "").split(/(Warning: [^\n]*(?:\n(?!\n)[^\n]*)*)/).forEach((t, i) => {
+      if (!t) return;
+      if (i % 2) { const s = document.createElement("span"); s.className = "aviso"; s.textContent = t; con.appendChild(s); }
+      else con.appendChild(document.createTextNode(t));
+    });
     if (p.tipo === "error") { const s = document.createElement("span"); s.className = "err"; s.textContent = (con.textContent ? "\n" : "") + p.error; con.appendChild(s); }
     q(".tz-cuenta").textContent = "paso " + k + " de " + (P.length - 1);
     q(".tz-ant").disabled = k === 0; q(".tz-sig").disabled = k === P.length - 1;

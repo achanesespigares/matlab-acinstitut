@@ -155,7 +155,7 @@ w = cross(u, v)
 {"archivo":"datos/trazas/11-algebra-lineal-6.json","config":{"etiqueta":"dot · norm · acosd · cross","idea":"dot es el producto escalar; norm, la longitud. Con los dos sale el ángulo entre los vectores. cross da el producto vectorial, perpendicular a los dos.","titulo":"El ángulo entre dos flechas"}}
 ```
 
-`dot` es el producto escalar: 1 · 1 + 0 · 1 + 0 · 0 = 1. `norm` es la longitud: la de `v` es √2, 1.4142. Con los dos sale el ángulo, por la fórmula del coseno: `acosd` da el arcocoseno en grados, **45**. Y `cross` es el producto vectorial, `(0, 0, 1)`: un vector perpendicular a los dos, que apunta hacia arriba.
+`dot` es el producto escalar: 1 · 1 + 0 · 1 + 0 · 0 = 1. `norm` es la longitud: la de `v` es √2, 1.4142. Con los dos sale el ángulo, por la fórmula del coseno: `acosd` da el arcocoseno en grados, **45**. MATLAB lo escribe `45.0000`, y no `45`: lo guardado es 45,00000000000001, con un redondeo en la última cifra. Y `cross` es el producto vectorial, `(0, 0, 1)`: un vector perpendicular a los dos, que apunta hacia arriba.
 
 ::::{div}
 :class: afondo
