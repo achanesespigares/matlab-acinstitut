@@ -350,6 +350,9 @@ function dibujaTraza(el, C, D) {
   el.innerHTML = "<style>" + ESTILOS + ESTILOS_M + '</style><div class="tz">' + PLANTILLA + "</div>";
   const q = s => el.querySelector(s);
   const P = D.pasos, L = D.codigo.split("\n"), cols = C.columnas || [];
+  // la ventana de comandos marca algunos nombres en negrita (<strong>, en un dictionary): se quitan
+  const limpia = x => { if (x && typeof x === "object") { if (typeof x.texto === "string") x.texto = x.texto.replace(/<\/?strong>/g, ""); Object.values(x).forEach(limpia); } };
+  P.forEach(p => { if (p.salida) p.salida = p.salida.replace(/<\/?strong>/g, ""); limpia(p.estado); limpia(p.marcos); limpia(p.valor); });
   const ocultas = new Set(C.ocultar || []);
   let k = 0, timer = null;
 
@@ -409,6 +412,7 @@ function dibujaTraza(el, C, D) {
   function quees(v) {
     const dicho = CLASES[v.c] && primera[v.c] === k ? ": " + CLASES[v.c] : "";
     const deTexto = dicho ? " (" + CLASES[v.c] + ")" : "";
+    if (v.c === "dictionary") return "un " + code("dictionary") + ", un diccionario que guarda parejas de clave y valor: " + code(v.texto.replace(/\s+/g, " ").replace(/^.*?entries?:\s*/, "").trim());
     if (v.c === "cell") return numel(v) === 0 ? "una celda vacía, de " + tamTxt(v) + deTexto
       : "una celda de " + tamTxt(v) + ", con " + numel(v) + (numel(v) === 1 ? " casilla" : " casillas") + (numel(v) <= 6 ? ", " + code(dice(v)) : "") + deTexto;
     if (v.c === "struct") {
@@ -552,7 +556,8 @@ function dibujaTraza(el, C, D) {
       const n = asig[1], v = est[n], b = ant[n];
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
       const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
-      if (!b && deVar && ant[lee[1]].c === "cell") txt = "Con paréntesis, se toma la casilla " + code("(" + lee[2] + ")") + " de " + code(lee[1]) + " <b>con su caja</b>: " + code(n) + " es otra celda, de " + tamTxt(v) + (v.el && v.el[0] && numel(v) === 1 ? ", que guarda " + code(dice(v.el[0])) : "") + ". Para sacar lo que hay dentro, se usan llaves: " + code(lee[1] + "{" + lee[2] + "}") + ".";
+      if (!b && deVar && ant[lee[1]].c === "dictionary") txt = "Se busca la clave " + code(lee[2]) + " en el diccionario " + code(lee[1]) + ", y su valor se guarda en " + code(n) + ": " + code(dice(v)) + ". No hace falta recorrer la lista: el diccionario va directo a la clave.";
+      else if (!b && deVar && ant[lee[1]].c === "cell") txt = "Con paréntesis, se toma la casilla " + code("(" + lee[2] + ")") + " de " + code(lee[1]) + " <b>con su caja</b>: " + code(n) + " es otra celda, de " + tamTxt(v) + (v.el && v.el[0] && numel(v) === 1 ? ", que guarda " + code(dice(v.el[0])) : "") + ". Para sacar lo que hay dentro, se usan llaves: " + code(lee[1] + "{" + lee[2] + "}") + ".";
       else if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
       else if (!b && /^[A-Za-z]\w*\s*=\s*[A-Za-z]\w*\s*;?$/.test(lt) && ant[lt.split("=")[1].replace(";", "").trim()]) {
         const m = lt.split("=")[1].replace(";", "").trim();
