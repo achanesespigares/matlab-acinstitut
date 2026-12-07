@@ -104,7 +104,7 @@ p2 = poly(r)
 
 En MATLAB, un polinomio es el vector de sus coeficientes, del grado mayor al menor: `[1 0 -2 -1]` es x³ − 2x − 1. Hay que poner el 0 del término que falta, el de x².
 
-Con polinomios no hace falta buscar: `roots` da **todas** las raíces a la vez, sin punto de partida. Aquí son 1.6180, −1 y −0.6180: el número de oro y su pareja, porque x³ − 2x − 1 = (x + 1)(x² − x − 1). `polyval` evalúa el polinomio en las tres y da ceros, o casi. Y `poly` hace el camino de vuelta, de las raíces a los coeficientes.
+Con polinomios no hace falta buscar: `roots` da **todas** las raíces a la vez, sin punto de partida. Aquí son 1.6180, −1 y −0.6180: el número de oro y su pareja, porque x³ − 2x − 1 = (x + 1)(x² − x − 1). `polyval` evalúa el polinomio en las tres y da ceros, o casi. Y `poly` hace el camino de vuelta, de las raíces a los coeficientes: `[1 7.7716e-16 -2.0000 -1]`. Donde iba el 0 sale un número diminuto: el redondeo de las raíces se arrastra hasta los coeficientes.
 
 ### 5 · Un mínimo: fminbnd
 
