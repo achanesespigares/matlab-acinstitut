@@ -423,6 +423,20 @@ function dibujaTraza(el, C, D, archivo) {
   // fuera, las del programa principal. El paso anterior se compara con el mismo ámbito.
   const hayLlamadas = P.some(x => x.tipo === "llamada");
   const marcoDe = x => x && x.marcos && x.marcos.length ? x.marcos[x.marcos.length - 1] : null;
+  // la vuelta de un bucle: cuántas veces se ha pasado por su cabecera desde que el programa entró en él
+  // (un bucle dentro de otro vuelve a empezar en la vuelta 1 cada vez que se entra en él)
+  const vueltaDe = k => {
+    const p = P[k], fin = finDe(p.linea);
+    let n = 0;
+    for (let j = k; j >= 1; j--) {
+      const x = P[j];
+      if (!x.linea) continue;
+      if ((x.marcos || []).length > (p.marcos || []).length) continue;   // dentro de una llamada hecha desde el bucle
+      if (x.linea === p.linea) n++;
+      else if (x.linea < p.linea || x.linea > fin) break;
+    }
+    return n;
+  };
   const E = x => { const m = marcoDe(x); return m ? m.vars : (x && x.estado) || {}; };
   const O = x => { const m = marcoDe(x); return m ? m.orden : x && x.orden; };
   function antesDe(a, p) {           // las variables del ámbito de p tal como estaban en el paso a
@@ -493,7 +507,7 @@ function dibujaTraza(el, C, D, archivo) {
     const pal = lt.match(/^(if|elseif|while)/)[1], c = condDe(lt), si = p.cumple === 1;
     const valor = code(c) + " es " + (si ? "<b>verdadera</b>" : "<b>falsa</b>");
     if (pal === "while") {
-      const vuelta = P.slice(1, k + 1).filter(x => x.linea === p.linea).length;
+      const vuelta = vueltaDe(k);
       return (vuelta === 1 ? "Antes de la primera vuelta, el " : "Antes de la vuelta " + vuelta + ", el ") + code("while") + " comprueba su condición: " + valor + (si ? ", así que se ejecuta el cuerpo del bucle una vez más." : ", así que el bucle <b>termina</b> y el programa sigue después de su " + code("end") + ".");
     }
     const quien = pal === "if" ? "El " + code("if") : "El " + code("elseif");
@@ -682,7 +696,7 @@ function dibujaTraza(el, C, D, archivo) {
     const pal = (lt.match(/^[a-z]+/) || [""])[0];
     if (pal === "for") {
       const m = lt.match(/^for\s+([A-Za-z]\w*)\s*=\s*(.+)$/) || [];
-      const vuelta = P.slice(1, k + 1).filter(x => x.linea === p.linea).length;
+      const vuelta = vueltaDe(k);
       const v = E(p)[m[1]];
       return "Empieza la <b>vuelta " + vuelta + "</b> del " + code("for") + ": " + code(m[1]) + " toma " + (vuelta === 1 ? "el primer valor" : "el valor siguiente") + " de " + code(m[2] || "") + " y vale " + code(v ? dice(v) : "") + ".";
     }
