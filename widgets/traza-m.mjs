@@ -614,6 +614,15 @@ function dibujaTraza(el, C, D) {
         const op = lt.match(/=\s*([A-Za-z]\w*)\s*([-+*])\s*([A-Za-z]\w*)/), nom = { "+": "plus", "-": "minus", "*": "mtimes" }[op[2]];
         txt = code(op[1] + " " + op[2] + " " + op[3]) + " llama al método " + code(nom) + " de la clase " + code(v.c) + ", que dice cómo se hace esa operación con sus objetos. El resultado se guarda en " + code(n) + ": " + quees(v) + ".";
       }
+      else if (!b && /=\s*[A-Za-z]\w*\s*\\/.test(lt)) {
+        // la barra invertida: resolver un sistema, o mínimos cuadrados si hay más ecuaciones que incógnitas
+        const op = lt.match(/=\s*([A-Za-z]\w*)\s*\\\s*(.+?)\s*;?$/), M = ant[op[1]] || {}, f = (M.tam || [0, 0])[0], c = (M.tam || [0, 0])[1];
+        const nuevo = (p.salida || "").slice((a.salida || "").length), aviso = /Warning:|warning:/.test(nuevo);
+        txt = (f > c ? code(op[1] + " \\ " + op[2]) + " tiene más ecuaciones (" + f + ") que incógnitas (" + c + "), y no hay una solución exacta: la barra invertida busca la de <b>mínimos cuadrados</b>, la que deja los errores más pequeños."
+          : code(op[1] + " \\ " + op[2]) + " resuelve el sistema " + code(op[1] + " * " + n + " = " + op[2]) + ", sin calcular la inversa de " + code(op[1]) + ".") +
+          " La solución se guarda en " + code(n) + ": " + quees(v) + "." +
+          (aviso ? " Pero MATLAB escribe un <b>aviso</b> en la ventana de comandos: la matriz es singular, o casi, y el resultado no es de fiar." : "");
+      }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
         txt = "Se crea " + code(n) + ": " + quees(v) + ".";
