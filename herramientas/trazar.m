@@ -56,11 +56,30 @@ end
 function c = instrumenta(lineas)
 % Cada línea con código: «T__a(n); código, T__(n);» (con «;» en vez de «,» si la línea ya
 % acababa en punto y coma, para no cambiar lo que MATLAB enseña en la consola).
+% Las líneas de control se reescriben aparte (una instrucción por línea, como en el libro):
+%   if c / elseif c / while c  →  la condición pasa por T__c, que la apunta y la devuelve tal cual
+%   for k = v                  →  «for k = v, T__(n);»: un paso al empezar cada vuelta
+%   else / otherwise / case x  →  un paso al entrar en la rama
+%   break / continue / return  →  un paso justo antes de saltar
+%   end / switch x / try       →  sin paso
 cuerpo = cell(1, numel(lineas));
 for n = 1:numel(lineas)
     t = strtrim(sin_comentario(lineas{n}));
+    pal = regexp(t, '^[a-z]+', 'match', 'once');
     if isempty(t)
         cuerpo{n} = '';
+    elseif any(strcmp(pal, {'if', 'while'})) && numel(t) > numel(pal) && isspace(t(numel(pal) + 1))
+        cuerpo{n} = sprintf('T__a(%d); %s T__c(%d, %s)', n, pal, n, strtrim(t(numel(pal) + 1:end)));
+    elseif strcmp(pal, 'elseif')
+        cuerpo{n} = sprintf('elseif T__c(%d, %s)', n, strtrim(t(7:end)));
+    elseif strcmp(pal, 'for')
+        cuerpo{n} = sprintf('T__a(%d); %s, T__(%d);', n, t, n);
+    elseif any(strcmp(t, {'else', 'otherwise'})) || strcmp(pal, 'case')
+        cuerpo{n} = sprintf('%s, T__a(%d); T__(%d);', t, n, n);
+    elseif any(strcmp(t, {'break', 'continue', 'return'}))
+        cuerpo{n} = sprintf('T__a(%d); T__(%d); %s', n, n, t);
+    elseif any(strcmp(t, {'end', 'try'})) || strcmp(pal, 'switch')
+        cuerpo{n} = t;
     elseif t(end) == ';'
         cuerpo{n} = sprintf('T__a(%d); %s T__(%d);', n, t, n);
     else

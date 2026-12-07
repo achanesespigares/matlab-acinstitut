@@ -339,9 +339,32 @@ function dibujaTraza(el, C, D) {
   if (!C.idea) q(".tz-idea").style.display = "none";
   q(".tz-codigo").innerHTML = L.map((l, i) => '<span class="ln" data-n="' + (i + 1) + '"><span class="fl">▶</span><span class="no">' + (i + 1) + '</span><span class="tx">' + (colorea(l) || " ") + "</span></span>").join("");
   if (!cols.length) q(".tz-tabla-bloque").style.display = "none";
-  q(".tz-tabla").querySelector("thead").innerHTML = "<tr><th>línea</th>" + cols.map(c => "<th>" + esc(c) + "</th>").join("") + "</tr>";
-  q(".tz-tabla-sub").textContent = "una fila por línea";
-  q(".tz-nota").textContent = "Cada fila es el estado justo después de ejecutar esa línea.";
+ q(".tz-tabla").querySelector("thead").innerHTML = "<tr><th>" + (typeof C.fila_en === "number" ? "vuelta" : "línea") + "</th>" + cols.map(c => "<th>" + esc(c) + "</th>").join("") + "</tr>";
+  // fila_en = la línea del for o del while: una fila por vuelta, con el estado al acabar la vuelta
+  const porLinea = typeof C.fila_en !== "number";
+  const finDe = cab => {           // la línea del end que cierra el bloque que empieza en cab
+    let nivel = 0;
+    for (let i = cab - 1; i < L.length; i++) {
+      const pal = (sinCom(L[i]).match(/^[a-z]+/) || [""])[0];
+      if (/^(if|for|while|switch|try|function|parfor)$/.test(pal)) nivel++;
+      else if (pal === "end" && sinCom(L[i]) === "end" && --nivel === 0) return i + 1;
+    }
+    return L.length;
+  };
+  const vueltas = [];
+  if (!porLinea) {
+    const cab = C.fila_en, fin = finDe(cab);
+    let abierta = null;
+    P.forEach((x, i) => {
+      if (!x.linea) return;
+      const esCab = x.linea === cab, dentro = x.linea > cab && x.linea <= fin;
+      if (abierta && (esCab || !dentro)) { abierta.cierre = i - 1; vueltas.push(abierta); abierta = null; }
+      if (esCab && (x.tipo !== "condicion" || x.cumple === 1)) abierta = { inicio: i };
+    });
+    if (abierta) { abierta.cierre = P.length - 1; vueltas.push(abierta); }
+  }
+  q(".tz-tabla-sub").textContent = porLinea ? "una fila por línea" : "una fila por vuelta";
+  q(".tz-nota").textContent = porLinea ? "Cada fila es el estado justo después de ejecutar esa línea." : "La fila de cada vuelta se escribe al terminarla.";
 
   const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const nombres = (est, orden) => (orden || Object.keys(est)).filter(n => est[n] && !ocultas.has(n));
@@ -363,10 +386,42 @@ function dibujaTraza(el, C, D) {
     return "una matriz de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " columna" : " columnas") + de;
   }
 
+  // La condición de un if, un elseif o un while: la expresión, sus valores en este momento y el resultado
+  function conValores(lt, est) {
+    return lt.replace(/\b([A-Za-z]\w*)\b(?!\s*\()/g, (m, n) => est[n] && esEscalar(est[n]) && est[n].c !== "char" ? corto(est[n]) : m)
+      .replace(/\b([A-Za-z]\w*)\(([^()]*)\)/g, (m, n, i) => est[n] && /^\d+$/.test(i) && est[n].v && est[n].v[+i - 1] !== undefined ? (est[n].vc || est[n].v)[+i - 1] : m);
+  }
+  const condDe = lt => lt.replace(/^(if|elseif|while)\s+/, "");
+  function narraCondicion(p, lt) {
+    const pal = lt.match(/^(if|elseif|while)/)[1], c = condDe(lt), si = p.cumple === 1;
+    const valor = code(c) + " es " + (si ? "<b>verdadera</b>" : "<b>falsa</b>");
+    if (pal === "while") {
+      const vuelta = P.slice(1, k + 1).filter(x => x.linea === p.linea).length;
+      return (vuelta === 1 ? "Antes de la primera vuelta, el " : "Antes de la vuelta " + vuelta + ", el ") + code("while") + " comprueba su condición: " + valor + (si ? ", así que se ejecuta el cuerpo del bucle una vez más." : ", así que el bucle <b>termina</b> y el programa sigue después de su " + code("end") + ".");
+    }
+    const quien = pal === "if" ? "El " + code("if") : "El " + code("elseif");
+    return quien + " comprueba su condición: " + valor + (si ? ", así que se ejecuta lo que tiene debajo" + (L.slice(p.linea).some(l => /^\s*(elseif|else)\b/.test(l)) ? ", y las demás ramas se saltan." : ".") : ", así que se salta lo que tiene debajo.")
+      + (!esEscalar(p.valor) ? " Con un vector, la condición solo es verdadera si <b>todas</b> sus casillas lo son." : "");
+  }
+  // el primer paso que calla una asignación con punto y coma: solo ahí se explica
+  const primerCalla = P.findIndex(x => x.tipo === "linea" && /^[A-Za-z]\w*\s*=(?!=).*;\s*$/.test(sinCom(L[x.linea - 1] || "")));
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
     const lt = sinCom(L[p.linea - 1] || "");
     if (p.tipo === "error") return "MATLAB se detiene en la línea " + p.linea + " con un <b>error</b>: " + esc(p.error) + " Lo que queda debajo no se ejecuta.";
+    if (p.tipo === "condicion") return narraCondicion(p, lt);
+    const pal = (lt.match(/^[a-z]+/) || [""])[0];
+    if (pal === "for") {
+      const m = lt.match(/^for\s+([A-Za-z]\w*)\s*=\s*(.+)$/) || [];
+      const vuelta = P.slice(1, k + 1).filter(x => x.linea === p.linea).length;
+      const v = p.estado[m[1]];
+      return "Empieza la <b>vuelta " + vuelta + "</b> del " + code("for") + ": " + code(m[1]) + " toma " + (vuelta === 1 ? "el primer valor" : "el valor siguiente") + " de " + code(m[2] || "") + " y vale " + code(v ? dice(v) : "") + ".";
+    }
+    if (lt === "else") return "Ninguna de las condiciones de arriba se ha cumplido, así que se ejecuta la rama del " + code("else") + ".";
+    if (lt === "otherwise") return "El valor no coincide con ningún " + code("case") + ", así que se ejecuta la rama " + code("otherwise") + ".";
+    if (pal === "case") return "El valor del " + code("switch") + " coincide con este " + code("case") + ": se ejecuta su rama, y solo la suya.";
+    if (lt === "break") return code("break") + " sale del bucle en este mismo momento: las vueltas que quedaban ya no se dan, y el programa sigue después del " + code("end") + " del bucle.";
+    if (lt === "continue") return code("continue") + " deja esta vuelta a medias y salta a la siguiente: lo que queda debajo, hasta el " + code("end") + ", no se ejecuta esta vez.";
     const ant = a.estado || {}, est = p.estado;
     const nuevas = nombres(est, p.orden).filter(n => !ant[n]);
     const cambian = nombres(est, p.orden).filter(n => ant[n] && !igual(ant[n], est[n]));
@@ -375,7 +430,11 @@ function dibujaTraza(el, C, D) {
     const muestra = (p.salida || "").length > (a.salida || "").length;
     const calla = /;\s*$/.test(lt);
     let txt = "";
-    if (asig) {
+    const escribe = /^(disp|fprintf)\s*\(/.test(lt);
+    if (escribe) {
+      const nuevo = (p.salida || "").slice((a.salida || "").length).replace(/^\n+|\n+$/g, "");
+      txt = code(lt.match(/^\w+/)[0]) + " escribe en la ventana de comandos" + (nuevo ? ": " + code(nuevo) : "") + ". No crea ni cambia ninguna variable.";
+    } else if (asig) {
       const n = asig[1], v = est[n], b = ant[n];
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
       const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
@@ -411,8 +470,8 @@ function dibujaTraza(el, C, D) {
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else txt = "Se ejecuta la línea " + p.linea + ".";
-    if (muestra && !calla) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
-    else if (calla && asig) txt += " El punto y coma del final calla la ventana de comandos.";
+    if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
+    else if (calla && asig && k === primerCalla) txt += " El punto y coma del final calla la ventana de comandos.";
     return txt;
   }
 
@@ -462,7 +521,13 @@ function dibujaTraza(el, C, D) {
   function memoria(p, prev) {
     const est = p.estado || {}, ant = prev && prev.estado;
     const ns = nombres(est, p.orden);
-    let html = ns.length ? "" : '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
+    let html = "";
+    if (p.tipo === "condicion") {
+      const lt = sinCom(L[p.linea - 1] || ""), c = condDe(lt), cv = conValores(c, est);
+      html += '<div class="tz-cond"><span>' + esc(c) + "</span>" + (cv !== c ? '<span style="color:var(--banda)">' + esc(cv) + "</span>" : "") +
+        '<span class="res ' + (p.cumple === 1 ? "si" : "no") + '">' + (p.cumple === 1 ? "verdadera" : "falsa") + "</span></div>";
+    }
+    html += ns.length ? "" : '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
     for (const n of ns) {
       const v = est[n], a = ant && ant[n];
       const cambio = ant && (!a || !igual(a, v));
@@ -484,8 +549,8 @@ function dibujaTraza(el, C, D) {
     if (p.tipo === "error") { const s = document.createElement("span"); s.className = "err"; s.textContent = (con.textContent ? "\n" : "") + p.error; con.appendChild(s); }
     q(".tz-cuenta").textContent = "paso " + k + " de " + (P.length - 1);
     q(".tz-ant").disabled = k === 0; q(".tz-sig").disabled = k === P.length - 1;
-    const filas = P.slice(1, k + 1).filter(x => x.tipo === "linea");
-    q(".tz-tabla").querySelector("tbody").innerHTML = filas.map((f, i) => '<tr class="' + (i === filas.length - 1 && P[k].tipo === "linea" ? "nueva" : "") + '"><td>' + f.linea + "</td>" +
+    const filas = porLinea ? P.slice(1, k + 1).filter(x => x.tipo === "linea") : vueltas.filter(v => v.cierre <= k).map(v => P[v.cierre]);
+    q(".tz-tabla").querySelector("tbody").innerHTML = filas.map((f, i) => '<tr class="' + (i === filas.length - 1 && P[k] === f ? "nueva" : "") + '"><td>' + (porLinea ? f.linea : i + 1) + "</td>" +
       cols.map(c => "<td>" + esc(f.estado[c] ? corto(f.estado[c]) : "") + "</td>").join("") + "</tr>").join("");
   }
 

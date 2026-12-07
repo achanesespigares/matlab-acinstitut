@@ -185,7 +185,7 @@ Las tres usan la misma idea, la máscara, con poca diferencia al escribirla. Lo 
 
 ## La grieta
 
-Con una máscara puedes cambiar todas las notas suspendidas de golpe. Pero ¿y si quieres hacer algo **distinto** según la nota: escribir «sobresaliente», «notable» o «suspenso»? ¿O repetir un cálculo hasta que se cumpla una condición? Hace falta que el programa **decida** y **repita**. Es el capítulo siguiente, *Decidir y repetir*.
+Con una máscara puedes cambiar todas las notas suspendidas de golpe. Pero ¿y si quieres hacer algo **distinto** según la nota: escribir «sobresaliente», «notable» o «suspenso»? ¿O repetir un cálculo hasta que se cumpla una condición? Hace falta que el programa **decida** y **repita**. Es el capítulo siguiente, [Decidir y repetir](04-decidir-repetir.md).
 
 ## Ejercicios
 
