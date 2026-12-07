@@ -256,7 +256,7 @@ const ESTILOS_M = `
 .tz .ficha.obj{ border-left-color:var(--acento); }
 .tz .ficha.obj > .clase{ font:600 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); }
 .tz .ficha.obj.handle{ border-style:solid; border-left-style:double; border-left-width:7px; }
-.tz .comparte{ display:inline-block; font:600 12px/1.3 var(--mono); color:var(--acento); border:1.5px dashed var(--acento); padding:2px 8px; margin:2px 0 6px; }
+.tz .comparte{ display:inline-block; width:fit-content; align-self:flex-start; font:600 12px/1.3 var(--mono); color:var(--acento); border:1.5px dashed var(--acento); padding:2px 8px; margin:2px 0 6px; }
 .tz .mismo{ font:600 12px/1.3 var(--mono); color:#fff; background:var(--acento); padding:3px 8px; align-self:flex-start; }
 /* una tabla: cabecera con el nombre de cada variable, una fila por observación */
 .tz .tabla-m{ overflow-x:auto; max-width:100%; }
