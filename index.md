@@ -22,13 +22,13 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y la parte I entera, [MATLAB como calculadora](capitulos/01-calculadora.md), [Vectores y el operador dos puntos](capitulos/02-vectores.md), [Índices, máscaras y find](capitulos/03-indices-mascaras.md), [Decidir y repetir](capitulos/04-decidir-repetir.md) y [Scripts y funciones](capitulos/05-scripts-funciones.md), la parte II entera, [Texto char y string](capitulos/06-texto.md), [Matrices](capitulos/07-matrices.md), [Celdas y estructuras](capitulos/08-celdas-estructuras.md), [Tablas](capitulos/09-tablas.md) y [Clases propias](capitulos/10-clases.md), y de la parte III, [Álgebra lineal y la barra invertida](capitulos/11-algebra-lineal.md) y [Gráficos](capitulos/12-graficos.md). También puedes ver el [laboratorio](capitulos/laboratorio.md), que irá creciendo con los capítulos. El plan completo (en negrita, lo que ya está escrito):
+El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y la parte I entera, [MATLAB como calculadora](capitulos/01-calculadora.md), [Vectores y el operador dos puntos](capitulos/02-vectores.md), [Índices, máscaras y find](capitulos/03-indices-mascaras.md), [Decidir y repetir](capitulos/04-decidir-repetir.md) y [Scripts y funciones](capitulos/05-scripts-funciones.md), la parte II entera, [Texto char y string](capitulos/06-texto.md), [Matrices](capitulos/07-matrices.md), [Celdas y estructuras](capitulos/08-celdas-estructuras.md), [Tablas](capitulos/09-tablas.md) y [Clases propias](capitulos/10-clases.md), y de la parte III, [Álgebra lineal y la barra invertida](capitulos/11-algebra-lineal.md), [Gráficos](capitulos/12-graficos.md) y [Probabilidad y simulación](capitulos/13-probabilidad.md). También puedes ver el [laboratorio](capitulos/laboratorio.md), que irá creciendo con los capítulos. El plan completo (en negrita, lo que ya está escrito):
 
 | Parte | Capítulos |
 |---|---|
 | I · Primeros pasos | **MATLAB como calculadora** · **Vectores y el operador dos puntos** · **Índices, máscaras y `find`** · **Decidir y repetir** · **Scripts y funciones** |
 | II · Estructuras de datos | **Texto: `char` y `string`** · **Matrices** · **Celdas y estructuras** · **Tablas** · **Clases propias** |
-| III · Cálculo científico | **Álgebra lineal y `\`** · **Gráficos** · Probabilidad y simulación · Ecuaciones y optimización · Ecuaciones diferenciales · Datos, señales y Fourier |
+| III · Cálculo científico | **Álgebra lineal y `\`** · **Gráficos** · **Probabilidad y simulación** · Ecuaciones y optimización · Ecuaciones diferenciales · Datos, señales y Fourier |
 | IV · MATLAB por dentro | Vectorizar · Copia al escribir · Valor frente a `handle` · Funciones anónimas y ámbitos · Precisión y tipos numéricos |
 | V · Trabajar como profesional | Errores y pruebas · Proyectos, paquetes y la ruta · Live Scripts · Rendimiento y paralelismo |
 | Proyectos | Filtrar una señal de audio · Un péndulo con control |

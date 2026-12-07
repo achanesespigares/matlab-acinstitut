@@ -1,0 +1,6 @@
+rng(42)
+a = rand(1, 3)
+b = rand(1, 3)
+rng(42)
+c = rand(1, 3)
+iguales = isequal(a, c)

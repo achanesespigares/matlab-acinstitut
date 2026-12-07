@@ -508,7 +508,7 @@ function dibujaTraza(el, C, D, archivo) {
   // las órdenes de dibujo (capítulo 12): qué hace cada una en la figura
   function grafico(lt, p, a) {
     const f = (lt.match(/^([A-Za-z]\w*)/) || [])[1];
-    const G = ["plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
+    const G = ["rng", "yline", "xline", "plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
     if (!G.includes(f) || /^[A-Za-z]\w*\s*=/.test(lt)) return null;
     const dentro = (lt.match(/^\w+\s*\((.*)\)\s*;?$/) || [])[1], args = dentro !== undefined ? argsTop(dentro) : [];
     const palabra = (lt.match(/^\w+\s+(\w+)/) || [])[1] || (args[0] || "").replace(/["']/g, "");
@@ -526,6 +526,17 @@ function dibujaTraza(el, C, D, archivo) {
     const marca = estilo && !/-|:/.test(estilo) ? Object.keys(marcas).find(m => estilo.includes(m)) : null;
     const trazo = estilo && /--/.test(estilo) ? " discontinua" : estilo && /:/.test(estilo) ? " de puntos" : "";
     let t = "";
+    if (f === "rng") {
+      // ¿la misma semilla que antes en el programa?
+      let antes = 0;
+      for (let i = 1; i < k; i++) if (P[i].tipo === "linea" && sinCom(L[P[i].linea - 1] || "").replace(/;$/, "") === lt.replace(/;$/, "")) { antes = P[i].linea; break; }
+      t = /shuffle/.test(args[0] || "") ? code('rng("shuffle")') + " toma la semilla del reloj: cada ejecución dará números distintos, que no se podrán repetir."
+        : args[0] === "default" || palabra === "default" ? code("rng default") + " vuelve a la semilla con la que arranca MATLAB, 0, y al generador de serie, el Mersenne Twister."
+        : code(lt.replace(/;$/, "")) + " fija la <b>semilla</b> del generador en " + code(args[0] || palabra) + ": desde aquí, " + code("rand") + ", " + code("randi") + " y " + code("randn") + " sacan una sucesión fija, la misma cada vez que se ejecute el programa." +
+          (antes ? " Es la misma semilla que en la línea " + antes + ": la sucesión vuelve a empezar por el principio." : "");
+      return t + " No crea ninguna variable.";
+    }
+    if (f === "yline" || f === "xline") return code(f) + " dibuja una recta " + (f === "yline" ? "horizontal, a la altura y = " : "vertical, en x = ") + code(args[0] || "") + ", de lado a lado de los ejes" + (args[1] && /--/.test(args[1]) ? ", discontinua" : "") + "." + abre + " No crea ninguna variable.";
     if (f === "plot") {
       t = code("plot") + (args.length >= 2 ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : " ") +
         (marca ? "marca cada punto con " + marcas[marca] + ", <b>sin unirlos</b>." : "los une con segmentos rectos" + (trazo ? ", en una línea" + trazo : "") + ": una curva, para MATLAB, es una lista de puntos.") +
@@ -543,7 +554,8 @@ function dibujaTraza(el, C, D, archivo) {
     else if (f === "tiledlayout") t = code("tiledlayout") + " divide la figura en una rejilla de " + (args[0] || "?") + " × " + (args[1] || "?") + " casillas (<i>tiles</i>), vacías de momento.";
     else if (f === "nexttile") t = code("nexttile") + " pasa a la casilla siguiente de la rejilla y pone unos ejes en ella: lo que se dibuje ahora irá ahí.";
     else if (f === "bar") t = code("bar") + " dibuja una barra por cada valor" + (args[0] ? " de " + code(args[0]) : "") + ", tan alta como el valor.";
-    else if (f === "histogram") t = code("histogram") + " cuenta cuántos valores" + (args[0] ? " de " + code(args[0]) : "") + " caen en cada intervalo (<i>bin</i>) y dibuja una barra por intervalo." + (args[1] ? " Los bordes de los intervalos son " + code(args[1]) + "." : " Los intervalos los elige MATLAB.");
+    else if (f === "histogram") t = code("histogram") + " cuenta cuántos valores" + (args[0] ? " de " + code(args[0]) : "") + " caen en cada intervalo (<i>bin</i>) y dibuja una barra por intervalo." + (args[1] && !/^["']/.test(args[1]) ? " Los bordes de los intervalos son " + code(args[1]) + "." : " Los intervalos los elige MATLAB.") +
+      (args.some(x => /Normalization/.test(x)) && args.some(x => /pdf/.test(x)) ? " Con " + code('"Normalization", "pdf"') + ", la altura de cada barra no es la cuenta sino la <b>densidad</b>: el área total de las barras es 1." : "");
     else if (f === "scatter") t = code("scatter") + " dibuja un punto por pareja" + (args.length >= 2 ? " (" + code(args[0]) + ", " + code(args[1]) + ")" : "") + ", sin unirlos" + (args.some(x => /filled/.test(x)) ? ", y " + code('"filled"') + " los rellena" : "") + ".";
     else if (f === "surf" || f === "mesh") t = code(f) + " dibuja una superficie: cada casilla de " + code(args[2] || "Z") + " es una altura sobre su punto (" + code(args[0] || "X") + ", " + code(args[1] || "Y") + ")" + (f === "surf" ? ", y el color sigue la altura." : ", como una malla de alambre.");
     else if (f === "contour") t = code("contour") + " dibuja las curvas de nivel: une los puntos que están a la misma altura.";
@@ -551,6 +563,18 @@ function dibujaTraza(el, C, D, archivo) {
     else if (f === "figure") t = code("figure") + " abre una figura nueva, vacía.";
     else if (f === "box") t = code("box") + " pone o quita el marco de los ejes.";
     return t + (f !== "hold" ? abre : "") + " No crea ninguna variable.";
+  }
+  // los números al azar: de dónde salen (la semilla de rng, y si siguen la sucesión de antes)
+  function azar() {
+    let semilla = null, previos = 0;
+    for (let i = 1; i < k; i++) {
+      if (P[i].tipo !== "linea") continue;
+      const l = sinCom(L[P[i].linea - 1] || "");
+      if (/^rng\b/.test(l)) { semilla = P[i].linea; previos = 0; }
+      else if (/\b(rand|randi|randn|randperm)\s*\(/.test(l)) previos++;
+    }
+    if (semilla === null) return " Son números <b>pseudoaleatorios</b>: salen de una fórmula, a partir de una semilla.";
+    return previos ? " La sucesión sigue donde la dejó la llamada anterior, así que estos números son otros." : " Son los primeros de la sucesión que empieza en la semilla de la línea " + semilla + ": con esa semilla, saldrán siempre estos mismos.";
   }
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
@@ -707,6 +731,7 @@ function dibujaTraza(el, C, D, archivo) {
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
         txt = "Se crea " + code(n) + ": " + quees(v) + ".";
+        if (/\b(rand|randi|randn|randperm)\s*\(/.test(lt)) txt += azar();
         // dentro de una función, una variable que se llama como una del programa principal es otra
         if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
       }
