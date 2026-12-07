@@ -1,0 +1,188 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+     6
+
+
+ans =
+
+     6
+
+
+ans =
+
+    15
+
+
+f =
+
+  function_handle with value:
+
+    @(x)a*x
+
+
+ans =
+
+    'anonymous'
+
+
+w = 
+
+  struct with fields:
+
+    a: 2
+
+
+ans =
+
+     1     4     9
+
+
+ans =
+
+     2     3
+
+
+ans =
+
+    'function_handle'
+
+
+r =
+
+    2.6458
+
+
+ans =
+
+  logical
+
+   1
+
+
+p =
+
+  110.0000
+
+
+tasa =
+
+    0.2100
+
+MATLAB:UndefinedFunction
+Unrecognized function or variable 'tasa'.
+
+v1 =
+
+     1
+
+
+v2 =
+
+     2
+
+
+v3 =
+
+     3
+
+
+v4 =
+
+     4
+
+
+ans =
+
+     1
+
+
+ans =
+
+     7
+
+
+ans =
+
+     1
+
+
+ans =
+
+     1
+
+
+ans =
+
+     2
+
+
+ans =
+
+     1
+
+
+ans =
+
+     3
+
+
+ans =
+
+     1     2     3
+
+
+ans =
+
+     4
+
+
+ans =
+
+    3.1416   12.5664
+
+MATLAB:UndefinedFunction
+Unrecognized function or variable 'g'.
+
+ans =
+
+     0     1     0
+
+
+ans =
+
+    10
+
+
+ans =
+
+    '@(x)a*x'
+
+MATLAB:UndefinedFunction
+Unrecognized function or variable 'a'.
+
+ans =
+
+     3
+
+
+ans =
+
+     2
+
+
+ans =
+
+    10000000
+
+
+ans =
+
+  0×1 empty cell array
+
+
+ans =
+
+     3
+

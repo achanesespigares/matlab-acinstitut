@@ -1,0 +1,704 @@
+{
+  "codigo": "a = 2;\nf = @(x) a * x;\nf(3)\na = 5;\nf(3)\ng = @(x) a * x;\ng(3)\ns = functions(f);\nw = s.workspace{1}",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     6\n\n\nans =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans",
+        "g"
+      ],
+      "salida": "\nans =\n\n     6\n\n\nans =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "15"
+          ],
+          "vc": [
+            "15"
+          ],
+          "texto": "    15\n\n"
+        },
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans",
+        "g"
+      ],
+      "salida": "\nans =\n\n     6\n\n\nans =\n\n     6\n\n\nans =\n\n    15\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "15"
+          ],
+          "vc": [
+            "15"
+          ],
+          "texto": "    15\n\n"
+        },
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "s": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "function",
+            "type",
+            "file",
+            "within_file_path",
+            "workspace"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                7
+              ],
+              "v": [
+                "@(x)a*x"
+              ],
+              "texto": "@(x)a*x\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                9
+              ],
+              "v": [
+                "anonymous"
+              ],
+              "texto": "anonymous\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                77
+              ],
+              "v": [
+                "/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m"
+              ],
+              "texto": "/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                8
+              ],
+              "v": [
+                "correr__"
+              ],
+              "texto": "correr__\n"
+            },
+            {
+              "c": "cell",
+              "tam": [
+                1,
+                1
+              ],
+              "el": [
+                {
+                  "c": "struct",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "campos": [
+                    "a"
+                  ],
+                  "el": [
+                    {
+                      "c": "double",
+                      "tam": [
+                        1,
+                        1
+                      ],
+                      "v": [
+                        "2"
+                      ],
+                      "vc": [
+                        "2"
+                      ],
+                      "texto": "     2\n\n"
+                    }
+                  ],
+                  "texto": "    a: 2\n\n"
+                }
+              ],
+              "texto": "    {1×1 struct}\n\n"
+            }
+          ],
+          "texto": "            function: '@(x)a*x'\n                type: 'anonymous'\n                file: '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m'\n    within_file_path: 'correr__'\n           workspace: {[1×1 struct]}\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans",
+        "g",
+        "s"
+      ],
+      "salida": "\nans =\n\n     6\n\n\nans =\n\n     6\n\n\nans =\n\n    15\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 9,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "f": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "15"
+          ],
+          "vc": [
+            "15"
+          ],
+          "texto": "    15\n\n"
+        },
+        "g": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)a*x"
+          ],
+          "texto": "    @(x)a*x\n\n"
+        },
+        "s": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "function",
+            "type",
+            "file",
+            "within_file_path",
+            "workspace"
+          ],
+          "el": [
+            {
+              "c": "char",
+              "tam": [
+                1,
+                7
+              ],
+              "v": [
+                "@(x)a*x"
+              ],
+              "texto": "@(x)a*x\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                9
+              ],
+              "v": [
+                "anonymous"
+              ],
+              "texto": "anonymous\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                77
+              ],
+              "v": [
+                "/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m"
+              ],
+              "texto": "/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m\n"
+            },
+            {
+              "c": "char",
+              "tam": [
+                1,
+                8
+              ],
+              "v": [
+                "correr__"
+              ],
+              "texto": "correr__\n"
+            },
+            {
+              "c": "cell",
+              "tam": [
+                1,
+                1
+              ],
+              "el": [
+                {
+                  "c": "struct",
+                  "tam": [
+                    1,
+                    1
+                  ],
+                  "campos": [
+                    "a"
+                  ],
+                  "el": [
+                    {
+                      "c": "double",
+                      "tam": [
+                        1,
+                        1
+                      ],
+                      "v": [
+                        "2"
+                      ],
+                      "vc": [
+                        "2"
+                      ],
+                      "texto": "     2\n\n"
+                    }
+                  ],
+                  "texto": "    a: 2\n\n"
+                }
+              ],
+              "texto": "    {1×1 struct}\n\n"
+            }
+          ],
+          "texto": "            function: '@(x)a*x'\n                type: 'anonymous'\n                file: '/home/runner/work/matlab-acinstitut/matlab-acinstitut/herramientas/correr__.m'\n    within_file_path: 'correr__'\n           workspace: {[1×1 struct]}\n\n"
+        },
+        "w": {
+          "c": "struct",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "a"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "texto": "    a: 2\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "f",
+        "ans",
+        "g",
+        "s",
+        "w"
+      ],
+      "salida": "\nans =\n\n     6\n\n\nans =\n\n     6\n\n\nans =\n\n    15\n\n\nw = \n\n  struct with fields:\n\n    a: 2\n\n"
+    }
+  ]
+}

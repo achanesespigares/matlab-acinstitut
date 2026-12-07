@@ -51,9 +51,9 @@ w = s.workspace{1}
 {"archivo":"datos/trazas/20-anonimas-ambitos-1.json","config":{"etiqueta":"función anónima · valor capturado","idea":"f se crea cuando a vale 2, y se queda con ese 2. g se crea cuando a vale 5. Las dos tienen la misma fórmula y dan cosas distintas. functions enseña lo que guarda f por dentro.","titulo":"Una fórmula con una foto"}}
 ```
 
-`f` se crea cuando `a` vale 2, y guarda ese 2. Por eso `f(3)` da ⟦F1⟧ antes y después de `a = 5`. `g` tiene exactamente la misma fórmula, pero se crea cuando `a` ya vale 5: `g(3)` da ⟦G1⟧.
+`f` se crea cuando `a` vale 2, y guarda ese 2. Por eso `f(3)` da 6 antes y después de `a = 5`. `g` tiene exactamente la misma fórmula, pero se crea cuando `a` ya vale 5: `g(3)` da 15.
 
-La foto no se ve al escribir `f`: MATLAB enseña solo la fórmula, `@(x)a*x`. Para verla está `functions`, que devuelve una estructura con lo que guarda la función por dentro. Su campo `workspace` tiene las variables capturadas: `w` es una estructura con un solo campo, ⟦W1⟧.
+La foto no se ve al escribir `f`: MATLAB enseña solo la fórmula, `@(x)a*x`. Para verla está `functions`, que devuelve una estructura con lo que guarda la función por dentro. Su campo `workspace` tiene las variables capturadas: `w` es una estructura con un solo campo, `a: 2`.
 
 ### 2 · Funciones que reciben funciones
 
@@ -70,9 +70,9 @@ r = fzero(@(x) x.^2 - b, 2)
 {"archivo":"datos/trazas/20-anonimas-ambitos-2.json","config":{"etiqueta":"funciones como argumentos","idea":"Una función es un valor más: se guarda en una variable y se pasa a otra función. aplica recibe una función g y un vector, y llama a g con el vector. fzero recibe la función cuya raíz busca.","titulo":"Pasar una función como si fuera un número"}}
 ```
 
-En MATLAB, una función es un valor como otro cualquiera, de la clase `function_handle`. Se guarda en una variable y se pasa a otra función. `aplica` recibe una función `g` y un vector, y llama a `g` con él: con `cuadrado` da ⟦AP1⟧, y con `@sqrt` (el handle de una función con nombre, que se escribe con `@` delante), ⟦AP2⟧.
+En MATLAB, una función es un valor como otro cualquiera, de la clase `function_handle`. Se guarda en una variable y se pasa a otra función. `aplica` recibe una función `g` y un vector, y llama a `g` con él: con `cuadrado` da `[1 4 9]`, y con `@sqrt` (el handle de una función con nombre, que se escribe con `@` delante), `[2 3]`.
 
-Es lo que hacía `fzero` en el capítulo 14: recibe la función cuya raíz busca. La función anónima de la última línea se queda con `b = 7`, y `fzero` encuentra ⟦R2⟧, la raíz cuadrada de 7. Así se pasan **parámetros** a una función que otra va a llamar: dentro de la foto.
+Es lo que hacía `fzero` en el capítulo 14: recibe la función cuya raíz busca. La función anónima de la última línea se queda con `b = 7`, y `fzero` encuentra 2.6458, la raíz cuadrada de 7. Así se pasan **parámetros** a una función que otra va a llamar: dentro de la foto.
 
 ### 3 · Cada función, su espacio
 
@@ -95,9 +95,9 @@ end
 {"archivo":"datos/trazas/20-anonimas-ambitos-3.json","config":{"etiqueta":"ámbitos · variables locales","idea":"conIva tiene su propia tasa, que no es la de fuera: crearla no cambia la del programa principal. conIvaMal intenta usar la tasa de fuera, y no puede verla: cada función solo ve sus argumentos y sus variables.","titulo":"Dos tasas que no se tocan"}}
 ```
 
-Dentro de `conIva`, `tasa = 0.10` crea una variable **local**, en el espacio de trabajo de la llamada. La `tasa` del programa principal sigue valiendo 0.21: son dos variables distintas que se llaman igual. `p` vale ⟦P3⟧.
+Dentro de `conIva`, `tasa = 0.10` crea una variable **local**, en el espacio de trabajo de la llamada. La `tasa` del programa principal sigue valiendo 0.21: son dos variables distintas que se llaman igual. `p` vale 110.
 
-`conIvaMal` no crea ninguna `tasa`, y espera usar la de fuera. No puede: una función solo ve sus argumentos y lo que crea ella misma. MATLAB se detiene con un error: ⟦ERR3⟧ La solución es pasar la tasa como argumento, `conIvaMal(100, tasa)`, o crear dentro una función anónima que se la lleve en su foto.
+`conIvaMal` no crea ninguna `tasa`, y espera usar la de fuera. No puede: una función solo ve sus argumentos y lo que crea ella misma. MATLAB se detiene con un error: *Unrecognized function or variable 'tasa'.* La solución es pasar la tasa como argumento, `conIvaMal(100, tasa)`, o crear dentro una función anónima que se la lleve en su foto.
 
 ### 4 · Variables que sobreviven: persistent
 
@@ -126,7 +126,7 @@ end
 
 Normalmente, todo lo de una llamada desaparece al terminar. Una variable **persistente** es la excepción: `persistent k` la guarda con la función, entre una llamada y la siguiente. La primera vez nace vacía, `[]`, y el `if isempty(k)` la pone a 0. Las siguientes, `k` recupera el valor que dejó la llamada anterior.
 
-Así, las tres llamadas devuelven ⟦V4⟧. La variable `k` no se ve desde fuera, ni desde ninguna otra función: es de `visitas`, y solo de ella. Se borra con `clear visitas` o al cerrar MATLAB.
+Así, las tres llamadas devuelven 1, 2 y 3. La variable `k` no se ve desde fuera, ni desde ninguna otra función: es de `visitas`, y solo de ella. Se pierde al cerrar MATLAB. Y un detalle comprobado: con una función local de un script, como esta, `clear visitas` no la reinicia, y una cuarta llamada da 4.
 
 ### 5 · Un handle dentro de la foto
 
@@ -146,9 +146,9 @@ g()
 {"archivo":"datos/trazas/20-anonimas-ambitos-5.json","config":{"etiqueta":"captura de un handle","idea":"La foto de f guarda h, que es un handle: una asa para la caja, no la caja. Cuando la caja cambia, f lo ve. La foto de g guarda a, un valor: la caja tal como estaba.","titulo":"La foto de un handle"}}
 ```
 
-Esta es la respuesta a la grieta del capítulo anterior. La foto de `f` guarda `h`, igual que guardaría un número. Pero `h` es un **handle** (con las clases `CajaH` y `Caja` del capítulo 19): lo que se fotografía es el asa, no la caja. Cuando la caja cambia, `f` llega a ella por la misma asa y ve el cambio: la segunda llamada da ⟦F5⟧.
+Esta es la respuesta a la grieta del capítulo anterior. La foto de `f` guarda `h`, igual que guardaría un número. Pero `h` es un **handle** (con las clases `CajaH` y `Caja` del capítulo 19): lo que se fotografía es el asa, no la caja. Cuando la caja cambia, `f` llega a ella por la misma asa y ve el cambio: la segunda llamada da 7.
 
-Con la `Caja` de valor, la foto guarda la caja entera, tal como estaba. Cambiar `a` después no la toca, y `g()` sigue dando ⟦G5⟧. La regla es siempre la misma, la foto se queda con lo que vale la variable; lo que cambia es qué vale una variable handle.
+Con la `Caja` de valor, la foto guarda la caja entera, tal como estaba. Cambiar `a` después no la toca, y `g()` sigue dando 1. La regla es siempre la misma, la foto se queda con lo que vale la variable; lo que cambia es qué vale una variable handle.
 
 ::::{div}
 :class: afondo
@@ -173,7 +173,7 @@ function f = nuevoContador()
 end
 ```
 
-Este programa no lleva visualizador: el generador de trazas del libro no sabe entrar en funciones anidadas. Lo que da MATLAB está en la comprobación del capítulo: `c()` devuelve ⟦C6⟧, y `d()`, ⟦D6⟧.
+Este programa no lleva visualizador: el generador de trazas del libro no sabe entrar en funciones anidadas. Lo que da MATLAB está en la comprobación del capítulo: `c()` devuelve 1 y después 2, y `d()`, 1.
 
 Cada llamada a `nuevoContador` crea un ámbito nuevo, con su `n = 0`, y devuelve un handle a la función `siguiente` de **ese** ámbito. `c` y `d` son dos contadores independientes, cada uno con su `n`. A diferencia de una función anónima, `siguiente` no guarda una foto de `n`: cada llamada lo cambia, y la siguiente ve el cambio. Es lo que en otros lenguajes se llama una ***closure***.
 
@@ -238,7 +238,7 @@ Comprobado aquí con Python 3 y Julia: en los dos, `f(3)` da 15. Python lee `a` 
 
 5. 10. `g` se crea cuando `f` es `x.^2`, y su foto guarda **esa** `f`. Cambiar `f` después no cambia la que lleva `g`.
 
-6. ⟦E6⟧ `func2str` devuelve solo el texto de la fórmula, `@(x)a*x`, sin la foto. `str2func` crea una función nueva con ese texto, y su foto está vacía: no tiene ningún `a`.
+6. Da un error: *Unrecognized function or variable 'a'.* `func2str` devuelve solo el texto de la fórmula, `@(x)a*x`, sin la foto. `str2func` crea una función nueva con ese texto, y su foto está vacía: no tiene ningún `a`.
 
 ::::{div}
 :class: afondo

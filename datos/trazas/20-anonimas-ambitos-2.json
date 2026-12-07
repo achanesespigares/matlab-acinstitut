@@ -1,0 +1,314 @@
+{
+  "codigo": "cuadrado = @(x) x.^2;\naplica = @(g, v) g(v);\naplica(cuadrado, [1 2 3])\naplica(@sqrt, [4 9])\nb = 7;\nr = fzero(@(x) x.^2 - b, 2)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        },
+        "aplica": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(g,v)g(v)"
+          ],
+          "texto": "    @(g,v)g(v)\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado",
+        "aplica"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        },
+        "aplica": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(g,v)g(v)"
+          ],
+          "texto": "    @(g,v)g(v)\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "1",
+            "4",
+            "9"
+          ],
+          "vc": [
+            "1",
+            "4",
+            "9"
+          ],
+          "texto": "     1     4     9\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado",
+        "aplica",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1     4     9\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        },
+        "aplica": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(g,v)g(v)"
+          ],
+          "texto": "    @(g,v)g(v)\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "2",
+            "3"
+          ],
+          "vc": [
+            "2",
+            "3"
+          ],
+          "texto": "     2     3\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado",
+        "aplica",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1     4     9\n\n\nans =\n\n     2     3\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        },
+        "aplica": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(g,v)g(v)"
+          ],
+          "texto": "    @(g,v)g(v)\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "2",
+            "3"
+          ],
+          "vc": [
+            "2",
+            "3"
+          ],
+          "texto": "     2     3\n\n"
+        },
+        "b": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado",
+        "aplica",
+        "ans",
+        "b"
+      ],
+      "salida": "\nans =\n\n     1     4     9\n\n\nans =\n\n     2     3\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "cuadrado": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(x)x.^2"
+          ],
+          "texto": "    @(x)x.^2\n\n"
+        },
+        "aplica": {
+          "c": "function_handle",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "@(g,v)g(v)"
+          ],
+          "texto": "    @(g,v)g(v)\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "2",
+            "3"
+          ],
+          "vc": [
+            "2",
+            "3"
+          ],
+          "texto": "     2     3\n\n"
+        },
+        "b": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7"
+          ],
+          "vc": [
+            "7"
+          ],
+          "texto": "     7\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2.6457513110645907"
+          ],
+          "vc": [
+            "2.6458"
+          ],
+          "texto": "    2.6458\n\n"
+        }
+      },
+      "orden": [
+        "cuadrado",
+        "aplica",
+        "ans",
+        "b",
+        "r"
+      ],
+      "salida": "\nans =\n\n     1     4     9\n\n\nans =\n\n     2     3\n\n\nr =\n\n    2.6458\n\n"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "codigo": "tasa = 0.21;\np = conIva(100)\nq = conIvaMal(100)\n\nfunction y = conIva(x)\n    tasa = 0.10;\n    y = x * (1 + tasa);\nend\n\nfunction y = conIvaMal(x)\n    y = x * (1 + tasa);\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        }
+      },
+      "orden": [
+        "tasa"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        }
+      },
+      "orden": [
+        "tasa"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "conIva",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        }
+      },
+      "orden": [
+        "tasa"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "conIva",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            "tasa": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0.1"
+              ],
+              "vc": [
+                "0.1000"
+              ],
+              "texto": "    0.1000\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "tasa"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        }
+      },
+      "orden": [
+        "tasa"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "conIva",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            "tasa": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0.1"
+              ],
+              "vc": [
+                "0.1000"
+              ],
+              "texto": "    0.1000\n\n"
+            },
+            "y": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "110.00000000000001"
+              ],
+              "vc": [
+                "110.0000"
+              ],
+              "texto": "  110.0000\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "tasa",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 8,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        }
+      },
+      "orden": [
+        "tasa"
+      ],
+      "salida": "",
+      "salidas": [
+        "y"
+      ],
+      "marcos": [
+        {
+          "nombre": "conIva",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            },
+            "tasa": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0.1"
+              ],
+              "vc": [
+                "0.1000"
+              ],
+              "texto": "    0.1000\n\n"
+            },
+            "y": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "110.00000000000001"
+              ],
+              "vc": [
+                "110.0000"
+              ],
+              "texto": "  110.0000\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "tasa",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        },
+        "p": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "110.00000000000001"
+          ],
+          "vc": [
+            "110.0000"
+          ],
+          "texto": "  110.0000\n\n"
+        }
+      },
+      "orden": [
+        "tasa",
+        "p"
+      ],
+      "salida": "\np =\n\n  110.0000\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 10,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        },
+        "p": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "110.00000000000001"
+          ],
+          "vc": [
+            "110.0000"
+          ],
+          "texto": "  110.0000\n\n"
+        }
+      },
+      "orden": [
+        "tasa",
+        "p"
+      ],
+      "salida": "\np =\n\n  110.0000\n\n",
+      "marcos": [
+        {
+          "nombre": "conIvaMal",
+          "linea": 10,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "error",
+      "linea": 11,
+      "estado": {
+        "tasa": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0.21"
+          ],
+          "vc": [
+            "0.2100"
+          ],
+          "texto": "    0.2100\n\n"
+        },
+        "p": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "110.00000000000001"
+          ],
+          "vc": [
+            "110.0000"
+          ],
+          "texto": "  110.0000\n\n"
+        }
+      },
+      "orden": [
+        "tasa",
+        "p"
+      ],
+      "salida": "\np =\n\n  110.0000\n\n",
+      "error": "Unrecognized function or variable 'tasa'.",
+      "id": "MATLAB:UndefinedFunction",
+      "marcos": [
+        {
+          "nombre": "conIvaMal",
+          "linea": 10,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1035 @@
+{
+  "codigo": "visitas()\nvisitas()\nn = visitas()\n\nfunction n = visitas()\n    persistent k\n    if isempty(k)\n        k = 0;\n    end\n    k = k + 1;\n    n = k;\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {},
+          "orden": []
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                0,
+                0
+              ],
+              "v": [],
+              "vc": [],
+              "texto": ""
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 7,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1,
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                0,
+                0
+              ],
+              "v": [],
+              "vc": [],
+              "texto": ""
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0"
+              ],
+              "vc": [
+                "0"
+              ],
+              "texto": "     0\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 12,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "salidas": [
+        "n"
+      ],
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {},
+          "orden": []
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 7,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 12,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n",
+      "salidas": [
+        "n"
+      ],
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 0,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {},
+          "orden": []
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 7,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "k"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 12,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n",
+      "salidas": [
+        "n"
+      ],
+      "marcos": [
+        {
+          "nombre": "visitas",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "k": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "k",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "ans",
+        "n"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     2\n\n\nn =\n\n     3\n\n"
+    }
+  ]
+}
