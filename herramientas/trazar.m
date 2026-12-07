@@ -15,7 +15,16 @@ codigo = regexprep(codigo, '\r', '');
 codigo = regexprep(codigo, '\n+$', '');
 lineas = regexp(codigo, '\n', 'split');
 
-TRAZA__ = struct('pasos', {{}}, 'actual', 0, 'todos', {{}}, 'est', struct(), 'ordenp', {{}}, 'marcos', {{}});
+TRAZA__ = struct('pasos', {{}}, 'actual', 0, 'todos', {{}}, 'est', struct(), 'ordenp', {{}}, 'marcos', {{}}, ...
+    'nombre', nombre, 'raiz', raiz, 'figdatos', [], 'fignombre', '');
+% las figuras: ninguna abierta al empezar, y fuera las imágenes viejas de este programa
+figuras = fullfile(raiz, 'datos', 'figuras');
+if exist(figuras, 'dir'), delete(fullfile(figuras, [nombre '-*.png'])); end
+if ~exist('OCTAVE_VERSION', 'builtin')
+    close all force
+    % un tamaño pensado para el móvil: la imagen se ve a lo ancho de la pantalla y el texto se lee
+    set(groot, 'defaultFigurePosition', [100 100 480 360]);
+end
 [c, hay_funciones] = instrumenta(lineas);
 if hay_funciones
     % eval no puede definir funciones: el programa instrumentado se escribe en un guion con sus
@@ -35,6 +44,7 @@ if hay_funciones
 else
     salida = correr__(c);
 end
+if ~exist('OCTAVE_VERSION', 'builtin'), close all force, end
 salida = regexprep(salida, '<a [^>]*>|</a>', '');      % los enlaces de ayuda de la ventana de comandos
 % un aviso (warning) sale como «[\bWarning: …]\b» con la pila de llamadas de la herramienta debajo:
 % se deja solo «Warning: …», como lo ve quien ejecuta el programa

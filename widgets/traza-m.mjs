@@ -267,6 +267,10 @@ const ESTILOS_M = `
 .tz table.tm th.cambia{ color:#fff; background:var(--acento); }
 .tz .fila-cas.bool .cas .v{ min-width:32px; justify-content:center; }   /* una máscara: casillas estrechas, pero con sitio para su índice (1) */   /* la ventana de comandos de MATLAB deja líneas en blanco: más juntas */
 .tz .tz-consola .err{ color:#FF8A80; white-space:pre-wrap; overflow-wrap:anywhere; }   /* sobre negro: un rojo claro, legible */
+.tz .tz-fig-cuerpo{ background:#fff; padding:8px; }
+.tz .tz-img{ display:block; width:100%; max-width:560px; height:auto; margin:0 auto; }
+.tz .tz-fig-vacia{ margin:0; padding:10px 4px; font:500 13px/1.4 var(--titulo, sans-serif); color:var(--banda); }
+.tz .tz-fig.cambia{ outline:2px solid var(--acento); outline-offset:-2px; }
 .tz .tz-consola .aviso{ color:#FFD180; white-space:pre-wrap; overflow-wrap:anywhere; }   /* un aviso: ámbar claro sobre negro, y parte la línea */
 `;
 
@@ -291,6 +295,7 @@ const PLANTILLA = `
   <div class="tz-col">
     <div class="tz-caja"><div class="tz-barra negro"><span>Espacio de trabajo</span><span>clase y tamaño de cada variable</span></div><div class="tz-mem"></div></div>
     <div class="tz-caja"><div class="tz-barra negro"><span>Ventana de comandos</span></div><pre class="tz-consola"></pre></div>
+    <div class="tz-caja tz-fig" hidden><div class="tz-barra negro"><span>Figura</span><span class="tz-fig-sub"></span></div><div class="tz-fig-cuerpo"><img class="tz-img" alt=""><p class="tz-fig-vacia">Todavía no hay ninguna figura abierta.</p></div></div>
   </div>
 </div>
 <div class="tz-caja tz-tabla-bloque"><div class="tz-barra"><span>Tabla de traza</span><span class="tz-tabla-sub"></span></div>
@@ -352,16 +357,16 @@ const masCifras = v => v.vc && esEscalar(v) && v.c === "double" && isFinite(Numb
 function render({ model, el }) {
   const C = model.get("config") || {};
   const D = model.get("traza"), archivo = model.get("archivo");
-  if (D && D.pasos) return dibujaTraza(el, C, D);
+  if (D && D.pasos) return dibujaTraza(el, C, D, null);
   if (!archivo) { el.textContent = "Falta la traza: ejecuta herramientas/trazar.m sobre este programa."; return; }
   el.innerHTML = '<p style="font:500 13px/1.4 sans-serif;color:#6B6B6B;margin:0;padding:12px 0">Cargando el visualizador…</p>';
   return fetch(new URL("../" + archivo, import.meta.url))
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(t => { el.innerHTML = ""; return dibujaTraza(el, C, t); })
+    .then(t => { el.innerHTML = ""; return dibujaTraza(el, C, t, archivo); })
     .catch(() => { el.textContent = "No se ha podido cargar el visualizador (" + archivo + ")."; });
 }
 
-function dibujaTraza(el, C, D) {
+function dibujaTraza(el, C, D, archivo) {
   el.innerHTML = "<style>" + ESTILOS + ESTILOS_M + '</style><div class="tz">' + PLANTILLA + "</div>";
   const q = s => el.querySelector(s);
   const P = D.pasos, L = D.codigo.split("\n"), cols = C.columnas || [];
@@ -369,6 +374,10 @@ function dibujaTraza(el, C, D) {
   const limpia = x => { if (x && typeof x === "object") { if (typeof x.texto === "string") x.texto = x.texto.replace(/<\/?strong>/g, ""); Object.values(x).forEach(limpia); } };
   P.forEach(p => { if (p.salida) p.salida = p.salida.replace(/<\/?strong>/g, ""); if (p.error) p.error = p.error.replace(/<a [^>]*>|<\/a>/g, ""); limpia(p.estado); limpia(p.marcos); limpia(p.valor); });
   const ocultas = new Set(C.ocultar || []);
+  // las figuras (capítulo 12): datos/figuras/NOMBRE-k.png, junto a la carpeta de las trazas
+  const figURL = n => new URL("../" + archivo.replace(/trazas\/[^/]*$/, "figuras/") + n, import.meta.url).href;
+  const hayFiguras = !!archivo && P.some(p => p.figura);
+  if (hayFiguras) [...new Set(P.map(p => p.figura).filter(Boolean))].forEach(n => { const im = new Image(); im.src = figURL(n); });
   let k = 0, timer = null;
 
   q(".tz-tit").textContent = C.titulo || "";
@@ -431,6 +440,10 @@ function dibujaTraza(el, C, D) {
       const cs = (v.cols || []).map(code), lc = cs.length > 1 ? cs.slice(0, -1).join(", ") + (/^[yi]/i.test((v.cols || []).slice(-1)[0]) ? " e " : " y ") + cs[cs.length - 1] : cs[0] || "";
       return "una tabla de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " variable" : " variables") + (cs.length ? ", " + lc : "") + (dicho ? " (" + CLASES.table + ")" : "");
     }
+    if (v.grafico) {
+      if (v.borrado) return "un objeto gráfico de la clase " + code(v.c) + " que ya no existe: su figura se ha cerrado";
+      return "un <b>objeto gráfico</b>, de la clase " + code(v.c) + ", de tipo " + code("handle") + ". Tiene decenas de propiedades; aquí se ven las que dicen cómo se dibuja: " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") + (v.mismo ? ". Es <b>el mismo objeto</b> que " + code(v.mismo) : "");
+    }
     if (v.objeto) {
       const ps = (v.campos || []).map(code), lp = ps.length > 1 ? ps.slice(0, -1).join(", ") + (/^[yi]/i.test(v.campos.slice(-1)[0]) ? " e " : " y ") + ps[ps.length - 1] : ps[0] || "";
       return "un objeto de la clase " + code(v.c) + (v.handle ? ", de tipo " + code("handle") : "") + (ps.length ? ", con " + (ps.length === 1 ? "la propiedad " : "las propiedades ") + lp + ": " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") : "") +
@@ -479,6 +492,66 @@ function dibujaTraza(el, C, D) {
   }
   // el primer paso que calla una asignación con punto y coma: solo ahí se explica
   const primerCalla = P.findIndex(x => x.tipo === "linea" && /^[A-Za-z]\w*\s*=(?!=).*;\s*$/.test(sinCom(L[x.linea - 1] || "")));
+  // los argumentos de primer nivel de «f(a, b, …)»
+  function argsTop(t) {
+    const out = []; let nivel = 0, ini = 0, com = null;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (com) { if (ch === com) com = null; continue; }
+      if (ch === '"' || ch === "'") { com = ch; continue; }
+      if ("([{".includes(ch)) nivel++; else if (")]}".includes(ch)) nivel--;
+      else if (ch === "," && nivel === 0) { out.push(t.slice(ini, i).trim()); ini = i + 1; }
+    }
+    if (t.trim()) out.push(t.slice(ini).trim());
+    return out;
+  }
+  // las órdenes de dibujo (capítulo 12): qué hace cada una en la figura
+  function grafico(lt, p, a) {
+    const f = (lt.match(/^([A-Za-z]\w*)/) || [])[1];
+    const G = ["plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
+    if (!G.includes(f) || /^[A-Za-z]\w*\s*=/.test(lt)) return null;
+    const dentro = (lt.match(/^\w+\s*\((.*)\)\s*;?$/) || [])[1], args = dentro !== undefined ? argsTop(dentro) : [];
+    const palabra = (lt.match(/^\w+\s+(\w+)/) || [])[1] || (args[0] || "").replace(/["']/g, "");
+    const abre = p.figura && !a.figura ? " No había ninguna figura abierta: MATLAB abre una, con unos ejes dentro." : "";
+    // ¿hold on en vigor? La última orden hold de los pasos anteriores (unos ejes nuevos lo quitan)
+    let enHold = false;
+    for (let i = 1; i < k; i++) {
+      if (P[i].tipo !== "linea") continue;
+      const l = sinCom(L[P[i].linea - 1] || "");
+      if (/^hold\s*(on\b|\(\s*["']on)/.test(l)) enHold = true;
+      else if (/^hold\s*(off\b|\(\s*["']off)/.test(l) || /^(tiledlayout|nexttile|figure)\b/.test(l)) enHold = false;
+    }
+    const estilo = args.find(x => /^["'][-:.o*x+sdrgbcmykw^v<>ph]{1,4}["']$/.test(x) && !/^["'](on|off)["']$/.test(x));
+    const marcas = { o: "un círculo", "*": "un asterisco", ".": "un punto", x: "una aspa", "+": "una cruz", s: "un cuadrado", d: "un rombo" };
+    const marca = estilo && !/-|:/.test(estilo) ? Object.keys(marcas).find(m => estilo.includes(m)) : null;
+    const trazo = estilo && /--/.test(estilo) ? " discontinua" : estilo && /:/.test(estilo) ? " de puntos" : "";
+    let t = "";
+    if (f === "plot") {
+      t = code("plot") + (args.length >= 2 ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : " ") +
+        (marca ? "marca cada punto con " + marcas[marca] + ", <b>sin unirlos</b>." : "los une con segmentos rectos" + (trazo ? ", en una línea" + trazo : "") + ": una curva, para MATLAB, es una lista de puntos.") +
+        (args.some(x => /LineWidth/.test(x)) ? " El par " + code('"LineWidth", ' + args[args.findIndex(x => /LineWidth/.test(x)) + 1]) + " hace la línea más gruesa (la de siempre mide 0.5)." : "") +
+        (a.figura ? (enHold ? " Con " + code("hold on") + ", lo nuevo se <b>añade</b> a lo que ya había, con el color siguiente." : " Sin " + code("hold on") + ", " + code("plot") + " <b>borra</b> lo que había en los ejes y dibuja en limpio.") : "");
+    } else if (f === "hold") t = palabra === "off" ? code("hold off") + " suelta los ejes: el próximo dibujo borrará lo que hay." : code("hold on") + " «sujeta» los ejes: lo que se dibuje a partir de ahora se añade, sin borrar lo que ya hay." + (abre ? " Como no había figura, abre una, de momento vacía." : "");
+    else if (f === "title") t = code("title") + " pone el título encima de los ejes.";
+    else if (f === "subtitle") t = code("subtitle") + " pone un subtítulo debajo del título.";
+    else if (f === "xlabel") t = code("xlabel") + " pone el nombre del eje horizontal.";
+    else if (f === "ylabel") t = code("ylabel") + " pone el nombre del eje vertical.";
+    else if (f === "legend") t = code("legend") + " pone la leyenda: un nombre para cada línea, en el orden en que se dibujaron.";
+    else if (f === "grid") t = palabra === "off" ? code("grid off") + " quita la cuadrícula." : code("grid on") + " dibuja la cuadrícula de fondo, que ayuda a leer los valores.";
+    else if (f === "xlim" || f === "ylim") t = code(f) + " fija los límites del eje " + f[0] + " en " + code(args[0] || "") + ": ya no los elige MATLAB solo.";
+    else if (f === "axis") t = palabra === "equal" ? code("axis equal") + " pone la misma escala en los dos ejes: un círculo se ve redondo." : palabra === "tight" ? code("axis tight") + " ajusta los ejes a los datos, sin margen." : code("axis") + " cambia los límites o la escala de los ejes.";
+    else if (f === "tiledlayout") t = code("tiledlayout") + " divide la figura en una rejilla de " + (args[0] || "?") + " × " + (args[1] || "?") + " casillas (<i>tiles</i>), vacías de momento.";
+    else if (f === "nexttile") t = code("nexttile") + " pasa a la casilla siguiente de la rejilla y pone unos ejes en ella: lo que se dibuje ahora irá ahí.";
+    else if (f === "bar") t = code("bar") + " dibuja una barra por cada valor" + (args[0] ? " de " + code(args[0]) : "") + ", tan alta como el valor.";
+    else if (f === "histogram") t = code("histogram") + " cuenta cuántos valores" + (args[0] ? " de " + code(args[0]) : "") + " caen en cada intervalo (<i>bin</i>) y dibuja una barra por intervalo." + (args[1] ? " Los bordes de los intervalos son " + code(args[1]) + "." : " Los intervalos los elige MATLAB.");
+    else if (f === "scatter") t = code("scatter") + " dibuja un punto por pareja" + (args.length >= 2 ? " (" + code(args[0]) + ", " + code(args[1]) + ")" : "") + ", sin unirlos" + (args.some(x => /filled/.test(x)) ? ", y " + code('"filled"') + " los rellena" : "") + ".";
+    else if (f === "surf" || f === "mesh") t = code(f) + " dibuja una superficie: cada casilla de " + code(args[2] || "Z") + " es una altura sobre su punto (" + code(args[0] || "X") + ", " + code(args[1] || "Y") + ")" + (f === "surf" ? ", y el color sigue la altura." : ", como una malla de alambre.");
+    else if (f === "contour") t = code("contour") + " dibuja las curvas de nivel: une los puntos que están a la misma altura.";
+    else if (f === "colorbar") t = code("colorbar") + " añade la barra de colores: qué altura corresponde a cada color.";
+    else if (f === "figure") t = code("figure") + " abre una figura nueva, vacía.";
+    else if (f === "box") t = code("box") + " pone o quita el marco de los ejes.";
+    return t + (f !== "hold" ? abre : "") + " No crea ninguna variable.";
+  }
   function narra(p, a) {
     if (p.tipo === "inicio") return "El espacio de trabajo está vacío. Pulsa <b>Paso ▶</b> para ejecutar la primera línea.";
     const lt = sinCom(L[p.linea - 1] || "");
@@ -542,7 +615,7 @@ function dibujaTraza(el, C, D) {
     const asigCas = !asig && lt.match(/^([A-Za-z]\w*)\s*\((.*)\)\s*=(?!=)\s*(.*?);?$/);
     const muestra = (p.salida || "").length > (a.salida || "").length;
     const calla = /;\s*$/.test(lt);
-    let txt = "";
+    let txt = "", gtxt = null;
     const escribe = /^(disp|fprintf)\s*\(/.test(lt);
     // a.campo = …, a(k).campo = … y a.(nombre) = …
     const asigCampo = lt.match(/^([A-Za-z]\w*)(?:\((\d+)\))?\.(?:([A-Za-z]\w*)|\(([A-Za-z]\w*)\))\s*=(?!=)/);
@@ -569,7 +642,8 @@ function dibujaTraza(el, C, D) {
       const i = (v.campos || []).indexOf(c), j = (b.campos || []).indexOf(c);
       const cambiadas = (v.campos || []).filter((cc, k) => cc !== c && !igual(v.el[k], (b.el || [])[(b.campos || []).indexOf(cc)]));
       txt = "Se cambia la propiedad " + code(n + "." + c) + ": valía " + code(j >= 0 ? dice(b.el[j]) : "") + " y ahora vale " + code(i >= 0 ? dice(v.el[i]) : "") + "." +
-        (cambiadas.length ? " Y con ella cambia " + cambiadas.map(cc => code(n + "." + cc) + ", que ahora vale " + code(dice(v.el[v.campos.indexOf(cc)]))).join(", ") + ": es una propiedad que se calcula a partir de las otras." : "");
+        (cambiadas.length ? " Y con ella cambia " + cambiadas.map(cc => code(n + "." + cc) + ", que ahora vale " + code(dice(v.el[v.campos.indexOf(cc)]))).join(", ") + ": es una propiedad que se calcula a partir de las otras." : "") +
+        (v.grafico ? " " + code(n) + " es un objeto gráfico, y de tipo " + code("handle") + ": el dibujo cambia en el momento, sin volver a dibujar nada." : "");
     } else if (asigCampo && est[asigCampo[1]]) {
       const n = asigCampo[1], k = asigCampo[2] ? +asigCampo[2] : 0, v = est[n], b = ant[n];
       const c = asigCampo[3] || (est[asigCampo[4]] && est[asigCampo[4]].v ? est[asigCampo[4]].v[0] : asigCampo[4]);
@@ -623,6 +697,12 @@ function dibujaTraza(el, C, D) {
           : code(op[1] + " \\ " + op[2]) + " resuelve el sistema " + code(op[1] + " * " + n + " = " + op[2]) + ", sin calcular la inversa de " + code(op[1]) + ".") +
           " La solución se guarda en " + code(n) + ": " + quees(v) + "." +
           (aviso ? " Pero MATLAB escribe un <b>aviso</b> en la ventana de comandos: la matriz es singular, o casi, y el resultado no es de fiar." : "");
+      }
+      else if (!b && v.grafico) {
+        const fn = (lt.match(/=\s*([A-Za-z]\w*)/) || [])[1] || "";
+        txt = (fn === "gca" ? code("gca") + " (<i>get current axes</i>) no dibuja nada: devuelve los <b>ejes</b> en los que se está dibujando"
+          : fn === "gcf" ? code("gcf") + " (<i>get current figure</i>) devuelve la <b>figura</b> abierta"
+          : code(fn) + " dibuja y, además, devuelve lo que ha dibujado") + ". Se guarda en " + code(n) + ": " + quees(v) + ".";
       }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
@@ -693,6 +773,8 @@ function dibujaTraza(el, C, D) {
       const otros = cambian.filter(n => n !== obj);
       txt = code(metodo) + " cambia el objeto <b>por dentro</b>, sin devolver nada: " + props(obj).join("; ") + "." +
         (otros.length ? " Y " + otros.map(code).join(" y ") + (otros.length === 1 ? " cambia" : " cambian") + " igual, porque " + (otros.length === 1 ? "es" : "son") + " el mismo objeto: " + otros.map(n => props(n).join("; ")).join("; ") + "." : "");
+    } else if ((gtxt = grafico(lt, p, a))) {
+      txt = gtxt;
     } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
       txt = "Escribir solo el nombre de una variable enseña su valor. La memoria no cambia.";
     } else if (nuevas.length || cambian.length) {
@@ -927,6 +1009,15 @@ function dibujaTraza(el, C, D) {
       else con.appendChild(document.createTextNode(t));
     });
     if (p.tipo === "error") { const s = document.createElement("span"); s.className = "err"; s.textContent = (con.textContent ? "\n" : "") + p.error; con.appendChild(s); }
+    if (hayFiguras) {
+      const fg = q(".tz-fig"), img = q(".tz-img"), f = P[k].figura;
+      fg.hidden = false;
+      img.hidden = !f; q(".tz-fig-vacia").hidden = !!f;
+      if (f && img.dataset.f !== f) { img.src = figURL(f); img.dataset.f = f; img.alt = "La figura después de la línea " + P[k].linea; }
+      const cambia = f && k > 0 && P[k - 1].figura !== f;
+      fg.classList.toggle("cambia", !!cambia);
+      q(".tz-fig-sub").textContent = !f ? "" : cambia ? (P[k - 1].figura ? "cambia en este paso" : "se abre en este paso") : "sin cambios";
+    }
     q(".tz-cuenta").textContent = "paso " + k + " de " + (P.length - 1);
     q(".tz-ant").disabled = k === 0; q(".tz-sig").disabled = k === P.length - 1;
     if (hayLlamadas) q(".tz-salta").disabled = finLlamada(k) === null;

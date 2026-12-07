@@ -38,8 +38,9 @@ jobs:
           name: matlab
           path: |
             datos/trazas/
+            datos/figuras/
             comprobaciones/*.txt
       - name: ¿Coincide MATLAB con lo guardado?
         run: |
-          git add -N datos/trazas comprobaciones
-          git diff --stat --exit-code datos/trazas comprobaciones || { echo "::error::MATLAB da otra cosa: descarga el artefacto «matlab» y guárdalo"; exit 1; }
+          git add -N datos/trazas datos/figuras comprobaciones
+          git diff --stat --exit-code datos/trazas datos/figuras comprobaciones || { echo "::error::MATLAB da otra cosa: descarga el artefacto «matlab» y guárdalo"; exit 1; }

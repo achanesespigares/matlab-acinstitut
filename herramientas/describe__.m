@@ -43,6 +43,15 @@ elseif isa(x, 'table') && nivel <= 3
         d.el{j} = describe__(col(1:m, :), nivel + 1);
     end
     if ~isempty(x.Properties.RowNames), d.filas = x.Properties.RowNames(1:m)'; end
+elseif isscalar(x) && isa(x, 'matlab.graphics.Graphics') && nivel <= 2
+    % un objeto gráfico tiene decenas de propiedades: se describen solo las que dicen cómo se ve
+    lista = {'Type', 'Color', 'LineWidth', 'LineStyle', 'Marker', 'XLim', 'YLim'};
+    if isvalid(x), d.campos = lista(cellfun(@(c) isprop(x, c), lista)); else, d.campos = {}; d.borrado = 1; end
+    d.el = cell(1, numel(d.campos));
+    for i = 1:numel(d.campos), d.el{i} = describe__(x.(d.campos{i}), nivel + 1); end
+    d.objeto = 1;
+    d.handle = 1;
+    d.grafico = 1;
 elseif isobject(x) && isscalar(x) && ~isa(x, 'dictionary') && nivel <= 3 && ~isempty(properties(x))
     % un objeto de una clase: el valor de cada propiedad pública, como los campos de una estructura
     d.campos = properties(x)';

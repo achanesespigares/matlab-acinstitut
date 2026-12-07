@@ -28,6 +28,9 @@ if ~isempty(TRAZA__.marcos)
     end
     p.marcos = marcos;
 end
+% la figura, si hay una abierta (desde el capítulo 12); sin figuras, el paso no lleva el campo
+fig = figura__(numel(TRAZA__.pasos) + 2);     % + 2: el paso 1 de la traza es el de inicio
+if ~isempty(fig), p.figura = fig; end
 TRAZA__.pasos{end + 1} = p;
 fprintf('%c%d%c', 1, numel(TRAZA__.pasos), 2);
 end
