@@ -41,7 +41,8 @@ tiempos = [info.FunctionTable.TotalTime];
 mias = contains(nombres, ">") & endsWith(nombres, "25");
 nombresMias = regexprep(nombres(mias), "^.*>", "")
 llamadas(mias)
-[~, i] = max(tiempos .* mias); fprintf("la más lenta: %s\n", regexprep(nombres(i), "^.*>", ""))
+llamadas_de_informe = mias & ~endsWith(nombres, "informe25");
+[~, i] = max(tiempos .* llamadas_de_informe); fprintf("la más lenta de las tres: %s\n", regexprep(nombres(i), "^.*>", ""))
 fprintf("~ %s\n", join(compose("%s %.1f ms", regexprep(nombres(mias), "^.*>", "")', 1e3*tiempos(mias)'), ", "))
 % 5 · los núcleos que ya usas (en GitHub, MATLAB empieza con -singleCompThread)
 maxNumCompThreads
