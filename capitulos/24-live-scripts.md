@@ -71,7 +71,7 @@ En el Live Editor, el `3` de la primera línea se ve como un deslizador que va d
 f = 3; %[control:slider:5c1e]{"position":[5,6]}
 x = linspace(0, 1, 200);
 y = sin(2*pi*f*x);
-cortes = sum(diff(sign(y)) ~= 0)
+picos = sum(islocalmax(y))
 plot(x, y)
 ```
 
@@ -79,7 +79,7 @@ plot(x, y)
 {"archivo":"datos/trazas/24-live-scripts-2.json","config":{"etiqueta":"un control","idea":"Para MATLAB, el deslizador es solo el 3 de la primera línea: lo que va detrás es un comentario. Al mover el deslizador, el Live Editor escribe el número nuevo en su sitio y vuelve a ejecutar la sección.","titulo":"Un deslizador para la frecuencia"}}
 ```
 
-Para MATLAB, la primera línea es `f = 3;`, y lo que va detrás es un comentario. Una onda de frecuencia 3 cruza el cero ⟦cortes⟧ veces entre 0 y 1: `cortes` lo cuenta mirando dónde cambia de signo.
+Para MATLAB, la primera línea es `f = 3;`, y lo que va detrás es un comentario. Una onda de frecuencia 3 sube y baja 3 veces entre 0 y 1: `islocalmax` marca sus máximos, y `picos` los cuenta. Da 3.
 
 Para el Live Editor, el comentario `%[control:slider:5c1e]` dice que el número que hay entre las columnas 5 y 6 de la línea se ve como un **deslizador**, y `5c1e` es su nombre. Cómo es el deslizador, de dónde a dónde va y qué se ejecuta al moverlo se guarda al final del archivo:
 
@@ -132,17 +132,32 @@ export("temperaturas.m", "temperaturas.html", Run=true)
 export("temperaturas.m", "temperaturas.md", Format="markdown", Run=true)
 ```
 
-⟦qué formatos han funcionado en GitHub⟧
+En la máquina de GitHub en la que se comprueba este libro, con MATLAB R2026b y sin escritorio, `export` escribió los siete formatos que admite: PDF, HTML, Word (`"docx"`), LaTeX, Markdown, un script `.m` y un cuaderno de Jupyter (`"ipynb"`).
 
 Así empieza el Markdown que escribe `export` con el Live Script de la sección 1:
 
-```text
-⟦markdown⟧
+````text
+# Temperaturas de una semana
+
+Las máximas de cada día, en grados.
+
+```matlab
+t = [14 16 15 19 21 18 17];
 ```
 
-⟦comentario del markdown⟧
+# La media y el día más caluroso
+```matlab
+media = mean(t)
+```
 
-`export` también convierte el Live Script en un script normal, sin el texto: con `Format="m"`, ⟦qué hace con m⟧.
+```matlabTextOutput
+media = 17.1429
+```
+````
+
+El texto sale como Markdown, y una fórmula, con sus `$`. Cada trozo de código va en un bloque `matlab`, y su resultado, debajo, en un bloque `matlabTextOutput`. La gráfica va en un archivo aparte, `figure_0.png`, en una carpeta junto al documento. Dos detalles: el subtítulo `##` sale como `#`, del mismo nivel que el título; y un deslizador sale como lo que es para MATLAB, `f = 3;`.
+
+`export` también convierte el Live Script en un script normal, sin el texto: con `Format="m"`, los títulos pasan a ser secciones con nombre, `%% La media y el día más caluroso`, y los párrafos, comentarios. Es el formato de `publish`, del que habla la sección siguiente.
 
 ::::{div}
 :class: afondo
@@ -156,7 +171,7 @@ Si se cambian las líneas a mano, en otro editor, hay que respetar esas marcas. 
 
 **El formato de antes, `.mlx`.** Hasta R2025a, los Live Scripts se guardaban como `.mlx`, que [es un archivo comprimido, una extensión del formato ZIP](https://www.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html), y no un texto. `git` no puede enseñar qué ha cambiado dentro, y dos personas que cambian el mismo `.mlx` no pueden juntar sus cambios línea a línea. Un `.mlx` se pasa a texto con *Save As* y el tipo *MATLAB Live Code File (UTF-8) (\*.m)*.
 
-**Antes de los Live Scripts, `publish`.** Un script de siempre, con secciones `%%` y comentarios, también se puede convertir en un informe: `publish("clasico.m", "html")` lo ejecuta y escribe una página con el código, los comentarios como texto y los resultados. ⟦publish⟧ Para un documento nuevo, un Live Script es más cómodo: lo que ves mientras escribes es lo que exportas.
+**Antes de los Live Scripts, `publish`.** Un script de siempre, con secciones `%%` y comentarios, también se puede convertir en un informe: `publish("clasico.m", "html")` lo ejecuta y escribe una página con el código, los comentarios como texto y los resultados. En GitHub, `publish` escribió `clasico.html`, con el título de la sección y el resultado, `s = 15`. Para un documento nuevo, un Live Script es más cómodo: lo que ves mientras escribes es lo que exportas.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -222,7 +237,7 @@ Un Live Script deja ver qué hace el código. No dice cuánto tarda. Una secció
    bar(notas)
    ```
 
-   `media` vale ⟦media notas⟧.
+   `media` vale 6.7500.
 
 3. `%[text] $A = \\pi r^2$`, con la barra doble en el archivo. En el Live Editor se ve como una fórmula.
 

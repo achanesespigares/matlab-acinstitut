@@ -3,7 +3,7 @@
 base = tempname; mkdir(base); antes = cd(base);
 % 1–2 · un Live Script en texto plano, escrito a mano, se ejecuta como un script
 writelines(["%[text] # Temperaturas de una semana"
-    "%[text] Las máximas de cada día, en grados. La media es $\\bar{t} = \\frac{1}{n} \\sum t_i$."
+    "%[text] Las máximas de cada día, en grados."
     "t = [14 16 15 19 21 18 17];"
     "%%"
     "%[text] ## La media y el día más caluroso"
@@ -35,6 +35,13 @@ end
 if isfile("salida_markdown.md"), disp(limpia24(fileread("salida_markdown.md"), base)), end
 if isfile("salida_m.m"), disp(fileread("salida_m.m")), end
 if isfile("salida_latex.tex"), t = fileread("salida_latex.tex"); contains(t, "\frac"), contains(t, "\section"), end
+% una fórmula en una línea %[text], exportada a Markdown
+writelines(["%[text] La media es $\\bar{t} = \\frac{1}{n} \\sum t_i$."
+    "n = 7"
+    ""
+    "%[appendix]{""version"":""1.0""}"
+    "%---"], "formula.m")
+p = export("formula.m", "formula.md", Format="markdown", Run=true); disp(fileread(p))
 % el archivo de origen, después de exportar: ¿ha cambiado? (export no guarda las salidas en él)
 disp(fileread("temperaturas.m"))
 % 3 · un control: el valor es un número en el código; la anotación, un comentario
@@ -42,7 +49,7 @@ writelines(["%[text] Mueve el deslizador para cambiar la frecuencia."
     "f = 3; %[control:slider:5c1e]{""position"":[5,6]}"
     "x = linspace(0, 1, 200);"
     "y = sin(2*pi*f*x);"
-    "cortes = sum(diff(sign(y)) ~= 0)"
+    "picos = sum(islocalmax(y))"
     ""
     "%[appendix]{""version"":""1.0""}"
     "%---"
@@ -50,7 +57,9 @@ writelines(["%[text] Mueve el deslizador para cambiar la frecuencia."
     "%   data: {""defaultValue"":3,""label"":""Frecuencia"",""max"":10,""min"":1,""run"":""Section"",""runOn"":""ValueChanged"",""step"":1}"
     "%---"], "control.m")
 run("control.m")
-f, cortes
+f, picos
+% ¿por qué no contar cruces por cero? el cero exacto del principio cuenta como un cambio de signo
+sum(diff(sign(y)) ~= 0), sum(y(1:end-1) .* y(2:end) < 0)
 try
     p = export("control.m", "control.md", Format="markdown", Run=true);
     disp(limpia24(fileread(p), base))
@@ -63,6 +72,8 @@ for c = compras, total = total + c; end
 total
 for c = compras, total = total + c; end
 total
+% ejercicio 2
+mean([6.5 8 4.5 7 9 5.5])
 % A fondo · publish: el informe de un script de siempre
 writelines(["%% Informe clásico"
     "% Un script normal, con secciones y comentarios."
@@ -71,7 +82,7 @@ writelines(["%% Informe clásico"
 try
     p = publish("clasico.m", "html");
     [~, n, e] = fileparts(p); fprintf("publish: %s%s\n", n, e)
-    h = fileread(p); contains(h, "Informe clásico"), contains(h, "s =")
+    h = fileread(p); contains(h, "Informe clásico"), contains(h, "s =") && contains(h, "15")
 catch err
     err.identifier, limpia24(err.message, base)
 end
