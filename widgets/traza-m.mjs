@@ -469,8 +469,9 @@ function dibujaTraza(el, C, D, archivo) {
     const n = numel(v), de = " (" + code(v.c) + ", " + tamTxt(v) + ")" + (dicho ? ". Cada casilla es " + CLASES[v.c].replace(/^un /, "un ") : "");
     if (n === 0) return "un vector vacío, sin ningún elemento" + de;
     const l = lista(v), conLista = l ? ", " + code(l) : "";
-    if (v.tam.length === 2 && v.tam[0] === 1) return "un vector fila de " + n + (n === 1 ? " elemento" : " elementos") + conLista + de;
-    if (v.tam.length === 2 && v.tam[1] === 1) return "un vector columna de " + n + (n === 1 ? " elemento" : " elementos") + conLista + de;
+    const cx = (v.v || []).some(x => /\di$/.test(x)) ? " <b>complejos</b>" : "";
+    if (v.tam.length === 2 && v.tam[0] === 1) return "un vector fila de " + n + (n === 1 ? " elemento" : " elementos") + cx + conLista + de;
+    if (v.tam.length === 2 && v.tam[1] === 1) return "un vector columna de " + n + (n === 1 ? " elemento" : " elementos") + cx + conLista + de;
     const ml = matLit(v);
     return "una matriz de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " columna" : " columnas") + (ml ? ", " + code(ml) : "") + de;
   }
@@ -499,7 +500,7 @@ function dibujaTraza(el, C, D, archivo) {
   const parametros = v => ((formula(v).match(/^@\(([^)]*)\)/) || [])[1] || "").split(",").map(x => x.trim()).filter(Boolean);
   // las funciones que buscan ceros, mínimos o raíces: qué hacen
   function resolutor(lt) {
-    const m = lt.match(/=\s*(fzero|fminbnd|fminsearch|roots|polyval|poly|ode45|ode23|ode113|ode15s)\s*\((.*)\)\s*;?$/);
+    const m = lt.match(/=\s*(fzero|fminbnd|fminsearch|roots|polyval|polyfit|poly|ode45|ode23|ode113|ode15s|fft|ifft|interp1|movmean|maxk)\s*\((.*)\)\s*;?$/);
     if (!m) return null;
     const a = argsTop(m[2]), f = a[0] || "";
     if (/^ode/.test(m[1])) return code(m[1]) + " integra la ecuación diferencial y′ = " + code(f + "(t, y)") + ", con y = " + code(a[2] || "") + " al empezar, " + (/^\[[^\]]*\s[^\]]*\]$/.test(a[1] || "") && (a[1] || "").trim().split(/\s+/).length === 2 ? "entre t = " + code(a[1].replace(/^\[\s*|\s*\]$/g, "").split(/\s+/)[0]) + " y t = " + code(a[1].replace(/^\[\s*|\s*\]$/g, "").split(/\s+/)[1]) + ". Elige él los instantes, más juntos donde la solución cambia deprisa" : "en los instantes " + code(a[1] || "")) + (a[3] ? ", con las opciones de " + code("odeset") : "") + ". Devuelve una columna de instantes y el valor de la solución en cada uno.";
@@ -507,6 +508,12 @@ function dibujaTraza(el, C, D, archivo) {
     if (m[1] === "fminbnd") return code("fminbnd") + " busca el <b>mínimo</b> de " + code(f) + " entre " + code(a[1] || "") + " y " + code(a[2] || "") + ".";
     if (m[1] === "fminsearch") return code("fminsearch") + " busca un <b>mínimo</b> de " + code(f) + " empezando en " + code(a[1] || "") + ": prueba puntos alrededor y se mueve hacia donde la función baja.";
     if (m[1] === "roots") return code("roots") + " da las raíces del polinomio cuyos coeficientes son " + code(f) + ", del grado mayor al menor.";
+    if (m[1] === "fft") return code("fft") + " calcula la <b>transformada de Fourier</b> de " + code(f) + ": un número complejo por frecuencia, 0, 1, 2… veces la resolución. Su módulo dice cuánto hay de esa frecuencia; su ángulo, la fase.";
+    if (m[1] === "ifft") return code("ifft") + " hace el camino de vuelta: de las frecuencias " + code(f) + " a la señal en el tiempo.";
+    if (m[1] === "polyfit") return code("polyfit") + " busca el polinomio de grado " + code(a[2] || "") + " que pasa más cerca de los puntos (" + code(a[0] || "") + ", " + code(a[1] || "") + "), por <b>mínimos cuadrados</b>, y da sus coeficientes del grado mayor al menor.";
+    if (m[1] === "interp1") return code("interp1") + " <b>interpola</b>: con las medidas (" + code(a[0] || "") + ", " + code(a[1] || "") + ") estima el valor en " + code(a[2] || "") + (/spline/.test(a[3] || "") ? ", uniendo los puntos con trozos de cúbica que encajan sin esquinas (" + code('"spline"') + ")." : ", uniendo cada dos medidas vecinas con un segmento recto.");
+    if (m[1] === "movmean") return code("movmean") + " cambia cada valor de " + code(f) + " por la <b>media</b> de los " + code(a[1] || "") + " que lo rodean, una ventana que se desliza por el vector. En los extremos promedia los que hay.";
+    if (m[1] === "maxk") return code("maxk") + " busca los " + code(a[1] || "") + " valores más grandes de " + code(f) + ", de mayor a menor; el segundo resultado dice en qué casillas están.";
     if (m[1] === "polyval") return code("polyval") + " calcula el valor del polinomio " + code(f) + " en " + code(a[1] || "") + ".";
     return code("poly") + " hace el camino de vuelta: de las raíces " + code(f) + " saca los coeficientes del polinomio.";
   }
@@ -526,7 +533,7 @@ function dibujaTraza(el, C, D, archivo) {
   // las órdenes de dibujo (capítulo 12): qué hace cada una en la figura
   function grafico(lt, p, a) {
     const f = (lt.match(/^([A-Za-z]\w*)/) || [])[1];
-    const G = ["fplot", "rng", "yline", "xline", "plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
+    const G = ["fplot", "rng", "yline", "xline", "plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box", "stem"];
     if (!G.includes(f) || /^[A-Za-z]\w*\s*=/.test(lt)) return null;
     const dentro = (lt.match(/^\w+\s*\((.*)\)\s*;?$/) || [])[1], args = dentro !== undefined ? argsTop(dentro) : [];
     const palabra = (lt.match(/^\w+\s+(\w+)/) || [])[1] || (args[0] || "").replace(/["']/g, "");
@@ -557,6 +564,9 @@ function dibujaTraza(el, C, D, archivo) {
     if (f === "fplot") return code("fplot") + " dibuja la función " + code(args[0] || "") + (args[1] ? " entre " + code(args[1]) : "") + ": elige él los puntos, más juntos donde la curva se dobla." + (a.figura ? (enHold ? " Con " + code("hold on") + ", se añade a lo que había." : " Sin " + code("hold on") + ", borra lo que había.") : "") + abre + " No crea ninguna variable.";
     if (f === "yline" || f === "xline") return code(f) + " dibuja una recta " + (f === "yline" ? "horizontal, a la altura y = " : "vertical, en x = ") + code(args[0] || "") + ", de lado a lado de los ejes" + (args[1] && /--/.test(args[1]) ? ", discontinua" : "") + "." + abre + " No crea ninguna variable.";
     if (f === "plot") {
+      // varias series en la misma llamada: x, y y su estilo, una detrás de otra
+      const series = []; for (let i = 0; i < args.length;) { if (/^["']/.test(args[i])) { if (/^["'](LineWidth|Color|MarkerSize|LineStyle|Marker)["']$/.test(args[i])) i += 2; else i++; continue; } if (i + 1 < args.length && !/^["']/.test(args[i + 1])) { series.push([args[i], args[i + 1]]); i += 2; } else { series.push([args[i]]); i++; } }
+      if (series.length > 1) return code("plot") + " dibuja <b>" + series.length + " series</b> en una sola llamada: " + series.map(s => "(" + s.map(code).join(", ") + ")").join(", ") + ", cada una con su estilo y un color distinto." + (a.figura && !enHold ? " Sin " + code("hold on") + ", borra antes lo que había." : "") + abre + " No crea ninguna variable.";
       t = code("plot") + (args.length >= 2 && !/^["']/.test(args[1]) ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : args.length ? " dibuja " + code(args[0]) + " contra el número de cada casilla: el punto k es (k, " + code(args[0] + "(k)") + "). Y " : " ") +
         (marca ? "marca cada punto con " + marcas[marca] + ", <b>sin unirlos</b>." : "los une con segmentos rectos" + (trazo ? ", en una línea" + trazo : "") + ": una curva, para MATLAB, es una lista de puntos.") +
         (args.some(x => /LineWidth/.test(x)) ? " El par " + code('"LineWidth", ' + args[args.findIndex(x => /LineWidth/.test(x)) + 1]) + " hace la línea más gruesa (la de siempre mide 0.5)." : "") +
@@ -572,6 +582,7 @@ function dibujaTraza(el, C, D, archivo) {
     else if (f === "axis") t = palabra === "equal" ? code("axis equal") + " pone la misma escala en los dos ejes: un círculo se ve redondo." : palabra === "tight" ? code("axis tight") + " ajusta los ejes a los datos, sin margen." : code("axis") + " cambia los límites o la escala de los ejes.";
     else if (f === "tiledlayout") t = code("tiledlayout") + " divide la figura en una rejilla de " + (args[0] || "?") + " × " + (args[1] || "?") + " casillas (<i>tiles</i>), vacías de momento.";
     else if (f === "nexttile") t = code("nexttile") + " pasa a la casilla siguiente de la rejilla y pone unos ejes en ella: lo que se dibuje ahora irá ahí.";
+    else if (f === "stem") t = code("stem") + " dibuja un <b>tallo</b> por valor: una línea vertical desde el eje hasta " + code((args[1] || args[0] || "") + "(k)") + (args.length >= 2 ? ", en la posición " + code(args[0] + "(k)") : "") + ", con un círculo en la punta. Es la forma de dibujar valores sueltos, como las frecuencias de un espectro." + (a.figura && !enHold ? " Sin " + code("hold on") + ", borra lo que había." : "");
     else if (f === "bar") t = code("bar") + " dibuja una barra por cada valor" + (args[0] ? " de " + code(args[0]) : "") + ", tan alta como el valor.";
     else if (f === "histogram") t = code("histogram") + " cuenta cuántos valores" + (args[0] ? " de " + code(args[0]) : "") + " caen en cada intervalo (<i>bin</i>) y dibuja una barra por intervalo." + (args[1] && !/^["']/.test(args[1]) ? " Los bordes de los intervalos son " + code(args[1]) + "." : " Los intervalos los elige MATLAB.") +
       (args.some(x => /Normalization/.test(x)) && args.some(x => /pdf/.test(x)) ? " Con " + code('"Normalization", "pdf"') + ", la altura de cada barra no es la cuenta sino la <b>densidad</b>: el área total de las barras es 1." : "");
