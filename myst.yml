@@ -46,6 +46,7 @@ project:
         - file: capitulos/18-copia-al-escribir.md
         - file: capitulos/19-valor-handle.md
         - file: capitulos/20-anonimas-ambitos.md
+        - file: capitulos/21-precision.md
 site:
   template: book-theme
   # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.
