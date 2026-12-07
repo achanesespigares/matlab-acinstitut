@@ -78,7 +78,7 @@ exacta = 20 + 70 * exp(-3)
 
 La ley se escribe como función anónima de **dos** argumentos, `t` y `T`, aunque aquí no use `t`: `ode45` siempre llama a `f(t, y)`. Las dos salidas son dos columnas: los instantes `t` y la temperatura `T` en cada uno.
 
-La figura marca cada punto con un círculo: ⟦P⟧ instantes para media hora. A los 30 minutos, `ode45` da ⟦F⟧ °C, y la exacta es ⟦EX⟧. Coinciden en ⟦CIF⟧.
+La figura marca cada punto con un círculo: 45 instantes para media hora. No son 45 pasos: `ode45` da ⟦NS⟧ pasos y, dentro de cada uno, calcula tres puntos más para que la curva se vea lisa. A los 30 minutos da 23.4851 °C, y la exacta también es 23.4851: se diferencian en una cienmilésima, 1.08·10⁻⁵.
 
 ### 3 · Dos ecuaciones a la vez: el oscilador
 
@@ -102,7 +102,7 @@ fin = Y(end, :)
 
 Ahora el estado es un **vector columna**, `[1; 0]`: empieza en la posición 1, parado. `f` devuelve otra columna, su derivada. Y la salida `Y` es una matriz: una **fila por instante** y una **columna por variable**. `Y(:, 1)` es la posición; `Y(:, 2)`, la velocidad.
 
-La posición es un coseno, y la velocidad, un seno con el signo cambiado: la solución exacta. Tras dos vueltas, en t = 4π, el muelle debería estar otra vez en `[1 0]`, y `ode45` lo deja en ⟦FIN⟧: cerca, pero no exacto.
+La posición es un coseno, y la velocidad, un seno con el signo cambiado: la solución exacta. Tras dos vueltas, en t = 4π, el muelle debería estar otra vez en `[1 0]`, y `ode45` lo deja en `[0.9996 -0.0013]`: cerca, pero no exacto.
 
 ### 4 · El péndulo
 
@@ -124,7 +124,7 @@ legend("0.2 rad", "2.5 rad")
 
 `f` usa `g` y `L`, que existían cuando se creó: la función anónima se los guarda, como en el ejercicio 6 del capítulo anterior.
 
-Con la misma ley y la misma longitud, el péndulo soltado desde 0.2 rad (11°) oscila con un periodo de unos 2.01 s, casi el de ángulos pequeños. Soltado desde 2.5 rad (143°, casi boca abajo), cada oscilación dura ⟦PER⟧: en la figura se ve que va claramente por detrás. El periodo de un péndulo **depende de la amplitud**: solo es constante para ángulos pequeños.
+Con la misma ley y la misma longitud, el péndulo soltado desde 0.2 rad (11°) oscila con un periodo de unos 2.01 s, casi el de ángulos pequeños. Soltado desde 2.5 rad (143°, casi boca abajo), cada oscilación dura unos 3.30 s, más de un 60 % más: en la figura, en 10 segundos hace tres oscilaciones donde el pequeño hace cinco. El periodo de un péndulo **depende de la amplitud**: solo es constante para ángulos pequeños.
 
 ### 5 · Conejos y zorros
 
@@ -172,9 +172,9 @@ pasos = [numel(t1), numel(t2)]
 {"archivo":"datos/trazas/15-ecuaciones-diferenciales-6.json","config":{"etiqueta":"a fondo · odeset · energía","idea":"Con la tolerancia de serie, la energía del péndulo se va perdiendo poco a poco: un error que se acumula. Con una tolerancia mucho más fina, se conserva, a cambio de muchos más pasos.","titulo":"Un péndulo que se apaga solo"}}
 ```
 
-Con la tolerancia de serie, una milésima relativa (`RelTol` de 10⁻³), la energía **se va perdiendo**: tras un minuto, ⟦D1⟧. El péndulo numérico se apaga poco a poco, aunque el de verdad no tenga rozamiento. Cada paso comete un error pequeño, y los errores se acumulan siempre en el mismo sentido.
+Con la tolerancia de serie, una milésima relativa (`RelTol` de 10⁻³), la energía **se pierde**: baja durante los primeros veinte segundos y luego se queda oscilando por debajo de la inicial. Tras un minuto le faltan 0.2349 de 7.8592, un 3 %. El péndulo numérico se ha apagado un poco, aunque el de verdad no tenga rozamiento: cada paso comete un error pequeño, y los errores no se compensan.
 
-`odeset` cambia las opciones: con `RelTol` y `AbsTol` de 10⁻¹⁰, la deriva baja a ⟦D2⟧, a cambio de pasar de ⟦P1⟧ instantes a ⟦P2⟧. Esa es la decisión de siempre al integrar: precisión frente a tiempo de cálculo.
+`odeset` cambia las opciones: con `RelTol` y `AbsTol` de 10⁻¹⁰, la deriva baja a 1.7·10⁻⁸, a cambio de pasar de 913 instantes a 21 753. Esa es la decisión de siempre al integrar: precisión frente a tiempo de cálculo.
 
 Para problemas que deben conservar la energía durante muchísimo tiempo, como las órbitas de los planetas, se usan métodos **simplécticos**, que la conservan por construcción. `ode45` no lo es. Y desde R2023b, MATLAB tiene además el objeto `ode`, que guarda el problema entero (la ley, el valor inicial, las opciones) y elige el método solo.
 ::::
@@ -220,16 +220,16 @@ La solución del péndulo, o la de los conejos, es una lista de números en el t
 
 ::::{div}
 :class: afondo
-7. **Otro método.** Integra el péndulo de 2.5 rad entre 0 y 10 con `ode23` y con `ode45`. ¿Cuántos instantes usa cada uno?
+7. **Otro método.** Integra el péndulo de 2.5 rad entre 0 y 10 con `ode23` y con `ode45`. ¿Cuántos pasos da cada uno? Pista: con una sola salida, `sol = ode45(…)`, la estructura `sol.stats` lo dice.
 
 8. **El periodo exacto.** El periodo de un péndulo de amplitud θ₀ es 4√(L/g) K(sin²(θ₀/2)), donde K es la integral elíptica completa de primera especie, `ellipke` en MATLAB. Calcúlalo para 0.2 y 2.5 rad.
 ::::
 
 ## Solucionario
 
-1. Con `dt = 0.5` y 20 vueltas, llega a ⟦E1⟧ °C. La exacta es 45.75: el error ha bajado de 1.34 a ⟦E1e⟧, más o menos a la mitad. Euler es un método de **orden 1**: el error es proporcional al paso.
+1. Con `dt = 0.5` y 20 vueltas, llega a 45.09 °C. La exacta es 45.75: el error ha bajado de 1.34 a 0.66, a la mitad, como el paso. Euler es un método de **orden 1**: el error es proporcional al paso.
 
-2. La solución exacta es y = t², y en t = 3 vale 9. `ode45` da ⟦E2⟧.
+2. La solución exacta es y = t², y en t = 3 vale 9. `ode45` da 9, exacto: con una solución que es un polinomio de grado 2, sus fórmulas no cometen error.
 
 3. ```matlab
    f = @(t, y) 0.3 * y .* (1 - y / 100);
@@ -237,17 +237,17 @@ La solución del péndulo, o la de los conejos, es una lista de números en el t
    plot(t, y)
    t50 = fzero(@(s) interp1(t, y, s) - 50, [0 30])
    ```
-   Llega a 50 en t ≈ ⟦E3⟧. La exacta es ln(19)/0.3 = 9.8148. `interp1` une los puntos de la tabla con segmentos, y `fzero` busca dónde la curva vale 50.
+   Llega a 50 en t ≈ 9.8146. La exacta es ln(19)/0.3 = 9.8148. `interp1` une los puntos de la tabla con segmentos, y `fzero` busca dónde la curva vale 50.
 
-4. `f` devuelve una **fila**, `[y(2), -y(1)]`, con una coma, y `ode45` necesita una columna, con punto y coma. MATLAB dice ⟦E4⟧
+4. `f` devuelve una **fila**, `[y(2), -y(1)]`, con una coma, y `ode45` necesita una columna, con punto y coma. MATLAB se para con `MATLAB:odearguments:FoMustReturnCol`: *@(T,Y)[Y(2),-Y(1)] must return a column vector.* Curiosamente, el mensaje escribe la función con las letras en mayúscula.
 
-5. Se acerca a la **velocidad límite**, la que hace v′ = 0: 9.81 = 0.1 v², v = √98.1 = 9.9045 m/s. `ode45` da, a los 10 segundos, ⟦E5⟧.
+5. Se acerca a la **velocidad límite**, la que hace v′ = 0: 9.81 = 0.1 v², v = √98.1 = 9.9045 m/s. `ode45` da, a los 10 segundos, 9.9045: ya ha llegado.
 
 6. Exactamente `[0; 1; 2; 3; 4; 5]`: con un vector de más de dos instantes, `ode45` sigue eligiendo sus pasos por dentro, pero devuelve la solución en los instantes que se le piden.
 
 ::::{div}
 :class: afondo
-7. `ode23` usa ⟦E7a⟧ instantes y `ode45`, ⟦E7b⟧. `ode23` es de orden menor: necesita pasos más cortos para la misma tolerancia.
+7. `ode23` da ⟦E7a⟧ pasos y `ode45`, ⟦E7b⟧. `ode23` es de orden menor: necesita pasos más cortos para la misma tolerancia. Ojo: contando las filas de `t` saldría al revés, 135 frente a 173, porque `ode45` añade tres puntos dentro de cada paso y `ode23` no.
 
 8. `4*sqrt(1/9.81)*ellipke(sin(0.2/2)^2)` da 2.0111 s, y con 2.5 rad, 3.2959 s: más de un 60 % más largo. Para ángulos pequeños, K vale casi π/2 y queda el 2π√(L/g) = 2.0061 de siempre.
 ::::

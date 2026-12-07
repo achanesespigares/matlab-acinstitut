@@ -23,3 +23,5 @@ try, ode45(@(t, y) [y(2), -y(1)], [0 1], [1; 0]), catch e, disp(e.identifier), d
 [t, v] = ode45(@(t, v) 9.81 - 0.1 * v.^2, [0 10], 0); v(end), sqrt(98.1)
 [t, y] = ode45(@(t, y) -y, 0:1:5, 1); t'
 f = @(t, y) [y(2); -9.81 * sin(y(1))]; [ta, ~] = ode23(f, [0 10], [2.5; 0]); [tb, ~] = ode45(f, [0 10], [2.5; 0]); [numel(ta), numel(tb)]
+s1 = ode45(@(t, T) -0.1 * (T - 20), [0 30], 90); s1.stats.nsteps
+sa = ode23(f, [0 10], [2.5; 0]); sb = ode45(f, [0 10], [2.5; 0]); [sa.stats.nsteps, sb.stats.nsteps]
