@@ -59,7 +59,7 @@ writelines(["function a = area(largo, ancho)", "a = largo*ancho;", "end"], fullf
 lastwarn('');
 try, addpath(fullfile(raiz, "+geo")), catch e, e.identifier, limpia23(e.message, base), end
 [aviso, idaviso] = lastwarn; limpia23(aviso, base), idaviso
-geo.area(2)
+try, geo.area(2), catch e, e.identifier, e.message, end
 addpath(raiz)
 geo.area(2), campo.area(3, 4)
 limpia23(which("geo.area"), base)
