@@ -251,8 +251,8 @@ const ESTILOS_M = `
 .tz .campo{ display:flex; flex-direction:column; gap:4px; }
 .tz .campo > .nomc{ font:600 12.5px/1.2 var(--mono); color:var(--tinta); }
 .tz .campo > .nomc::before{ content:"."; color:var(--banda); }
-.tz .mapa .campo > .nomc::before{ content:"\""; }
-.tz .mapa .campo > .nomc::after{ content:"\""; color:var(--banda); }
+.tz .mapa .campo > .nomc::before{ content:'"'; }
+.tz .mapa .campo > .nomc::after{ content:'"'; color:var(--banda); }
 .tz .campo.cambia > .nomc{ color:var(--acento); }
 .tz .fichas{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .tz .ficha.obj{ border-left-color:var(--acento); }
@@ -1225,13 +1225,51 @@ function dibujaTraza(el, C, D, archivo) {
     return fuera.length ? " Y " + yLista(fuera) + (fuera.length === 1 ? " cambia" : " cambian") + " a la vez: es el mismo objeto, no una copia." : "";
   }
 
+  // Funciones anónimas (capítulo 20): la foto de las variables que usan, tomada al crearlas
+  function fotoDe(i, n) {
+    let j = i;
+    while (j > 0 && igual(ambito(P[j], 0)[n], ambito(P[j - 1], 0)[n])) j--;
+    if (j === 0 || (P[j].marcos || []).length) return null;
+    const m = sinCom(L[P[j].linea - 1] || "").match(new RegExp("^" + n + "\\s*=\\s*@\\(([^)]*)\\)\\s*(.*?);?$"));
+    if (!m) return null;
+    const pars = m[1].split(",").map(x => x.trim()), antes = ambito(P[j - 1], 0), ids = [];
+    for (const [, prev, id] of m[2].matchAll(/(\.?)\b([A-Za-z]\w*)\b/g))
+      if (!prev && !pars.includes(id) && antes[id] && !ids.some(x => x[0] === id)) ids.push([id, antes[id]]);
+    return { paso: j, ids };
+  }
+  // un valor dicho en la narración: un objeto de valor, con sus propiedades (una Caja con contenido = 1)
+  const valorFoto = v => v.objeto && !v.handle && (v.campos || []).length
+    ? "un objeto " + code(v.c) + " con " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ")
+    : code(dice(v));
+  function narraFoto(i) {
+    if (i === 0 || P[i].tipo !== "linea" || (P[i].marcos || []).length) return "";
+    const lt = sinCom(L[P[i].linea - 1] || ""), est = ambito(P[i], 0);
+    const cre = lt.match(/^([A-Za-z]\w*)\s*=\s*@\(/);
+    if (cre && est[cre[1]] && est[cre[1]].c === "function_handle") {
+      const f = fotoDe(i, cre[1]);
+      if (!f || !f.ids.length) return "";
+      return " Se lleva una <b>foto</b> de " + yLista(f.ids.map(([id, v]) => code(id) + (v.handle ? ", que es un " + code("handle") + ": la foto guarda el asa, no el objeto" : (v.objeto ? ", que ahora es " : ", que ahora vale ") + valorFoto(v)))) +
+        (f.ids.some(([, v]) => !v.handle) ? ". Si después cambia, " + code(cre[1]) + " no se entera." : ". Si el objeto cambia, " + code(cre[1]) + " lo verá.");
+    }
+    const ll = lt.match(/^(?:[A-Za-z]\w*\s*=\s*)?([A-Za-z]\w*)\s*\(/);
+    if (ll && est[ll[1]] && est[ll[1]].c === "function_handle") {
+      const f = fotoDe(i, ll[1]);
+      if (!f) return "";
+      const distintas = f.ids.filter(([id, v]) => !v.handle && est[id] && !igual(est[id], v));
+      const asas = f.ids.filter(([, v]) => v.handle);
+      return (distintas.length ? " " + code(ll[1]) + " usa " + yLista(distintas.map(([id, v]) => "la " + code(id) + " de su foto, que " + (v.objeto ? "es " : "vale ") + valorFoto(v) + ", aunque la " + code(id) + " de ahora " + (est[id].objeto ? "sea " : "valga ") + valorFoto(est[id]))) + "." : "") +
+        (asas.length ? " Por el asa de su foto, " + code(ll[1]) + " llega " + yLista(asas.map(([id]) => "al objeto de " + code(id))) + " tal como está ahora." : "");
+    }
+    return "";
+  }
+
   function pinta() {
     const p = P[k], prev = P[Math.max(0, k - 1)];
     el.querySelectorAll(".ln").forEach(n => n.classList.remove("hecha", "error", "espera"));
     (p.marcos || []).forEach(m => { const ln = el.querySelector('.ln[data-n="' + m.desde + '"]'); if (ln && m.desde !== p.linea) ln.classList.add("espera"); });
     if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
     q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
-    q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k) + narraHandles(k);
+    q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k) + narraHandles(k) + narraFoto(k);
     q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
     const con = q(".tz-consola");
     // los avisos (Warning: …) van en su color y parten la línea, como los errores; el resto, tal cual
