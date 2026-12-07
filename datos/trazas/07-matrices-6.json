@@ -1,0 +1,388 @@
+{
+  "codigo": "notas = [7 5 9; 6 8 4];\naprobado = notas >= 5\ncuantos = sum(aprobado(:))\n[f, c] = find(notas < 5)\nnotas(notas < 5) = 5",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "aprobado": {
+          "c": "logical",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   1\n   1   1   0\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "aprobado"
+      ],
+      "salida": "\naprobado =\n\n  2×3 logical array\n\n   1   1   1\n   1   1   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "aprobado": {
+          "c": "logical",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   1\n   1   1   0\n\n"
+        },
+        "cuantos": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "aprobado",
+        "cuantos"
+      ],
+      "salida": "\naprobado =\n\n  2×3 logical array\n\n   1   1   1\n   1   1   0\n\n\ncuantos =\n\n     5\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "aprobado": {
+          "c": "logical",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   1\n   1   1   0\n\n"
+        },
+        "cuantos": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "f": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "aprobado",
+        "cuantos",
+        "c",
+        "f"
+      ],
+      "salida": "\naprobado =\n\n  2×3 logical array\n\n   1   1   1\n   1   1   0\n\n\ncuantos =\n\n     5\n\n\nf =\n\n     2\n\n\nc =\n\n     3\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "5"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "5"
+          ],
+          "texto": "     7     5     9\n     6     8     5\n\n"
+        },
+        "aprobado": {
+          "c": "logical",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "vc": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          "texto": "   1   1   1\n   1   1   0\n\n"
+        },
+        "cuantos": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "f": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "aprobado",
+        "cuantos",
+        "c",
+        "f"
+      ],
+      "salida": "\naprobado =\n\n  2×3 logical array\n\n   1   1   1\n   1   1   0\n\n\ncuantos =\n\n     5\n\n\nf =\n\n     2\n\n\nc =\n\n     3\n\n\nnotas =\n\n     7     5     9\n     6     8     5\n\n"
+    }
+  ]
+}

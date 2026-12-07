@@ -1,0 +1,369 @@
+{
+  "codigo": "notas = [7 5 9; 6 8 4];\nporExamen = sum(notas)\nporAlumno = sum(notas, 2)\nmedia = mean(notas, 2)\nt = notas'",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "porExamen": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "13",
+            "13",
+            "13"
+          ],
+          "vc": [
+            "13",
+            "13",
+            "13"
+          ],
+          "texto": "    13    13    13\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "porExamen"
+      ],
+      "salida": "\nporExamen =\n\n    13    13    13\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "porExamen": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "13",
+            "13",
+            "13"
+          ],
+          "vc": [
+            "13",
+            "13",
+            "13"
+          ],
+          "texto": "    13    13    13\n\n"
+        },
+        "porAlumno": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "21",
+            "18"
+          ],
+          "vc": [
+            "21",
+            "18"
+          ],
+          "texto": "    21\n    18\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "porExamen",
+        "porAlumno"
+      ],
+      "salida": "\nporExamen =\n\n    13    13    13\n\n\nporAlumno =\n\n    21\n    18\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "porExamen": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "13",
+            "13",
+            "13"
+          ],
+          "vc": [
+            "13",
+            "13",
+            "13"
+          ],
+          "texto": "    13    13    13\n\n"
+        },
+        "porAlumno": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "21",
+            "18"
+          ],
+          "vc": [
+            "21",
+            "18"
+          ],
+          "texto": "    21\n    18\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "6"
+          ],
+          "texto": "     7\n     6\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "porExamen",
+        "porAlumno",
+        "media"
+      ],
+      "salida": "\nporExamen =\n\n    13    13    13\n\n\nporAlumno =\n\n    21\n    18\n\n\nmedia =\n\n     7\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            2,
+            3
+          ],
+          "v": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "6",
+            "5",
+            "8",
+            "9",
+            "4"
+          ],
+          "texto": "     7     5     9\n     6     8     4\n\n"
+        },
+        "porExamen": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "13",
+            "13",
+            "13"
+          ],
+          "vc": [
+            "13",
+            "13",
+            "13"
+          ],
+          "texto": "    13    13    13\n\n"
+        },
+        "porAlumno": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "21",
+            "18"
+          ],
+          "vc": [
+            "21",
+            "18"
+          ],
+          "texto": "    21\n    18\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "6"
+          ],
+          "texto": "     7\n     6\n\n"
+        },
+        "t": {
+          "c": "double",
+          "tam": [
+            3,
+            2
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4"
+          ],
+          "texto": "     7     6\n     5     8\n     9     4\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "porExamen",
+        "porAlumno",
+        "media",
+        "t"
+      ],
+      "salida": "\nporExamen =\n\n    13    13    13\n\n\nporAlumno =\n\n    21\n    18\n\n\nmedia =\n\n     7\n     6\n\n\nt =\n\n     7     6\n     5     8\n     9     4\n\n"
+    }
+  ]
+}
