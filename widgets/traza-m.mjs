@@ -256,6 +256,7 @@ const ESTILOS_M = `
 .tz .ficha.obj{ border-left-color:var(--acento); }
 .tz .ficha.obj > .clase{ font:600 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); }
 .tz .ficha.obj.handle{ border-style:solid; border-left-style:double; border-left-width:7px; }
+.tz .comparte{ display:inline-block; font:600 12px/1.3 var(--mono); color:var(--acento); border:1.5px dashed var(--acento); padding:2px 8px; margin:2px 0 6px; }
 .tz .mismo{ font:600 12px/1.3 var(--mono); color:#fff; background:var(--acento); padding:3px 8px; align-self:flex-start; }
 /* una tabla: cabecera con el nombre de cada variable, una fila por observación */
 .tz .tabla-m{ overflow-x:auto; max-width:100%; }
@@ -635,9 +636,9 @@ function dibujaTraza(el, C, D, archivo) {
       }
       const porDefecto = pasados !== null && pasados < args.length ? args.slice(pasados) : [];
       return "La línea " + m.desde + " llama a la función " + code(m.nombre) + ", y el programa salta a ella. MATLAB le abre un <b>espacio de trabajo propio</b>" +
-        (args.length ? " y copia en él " + (args.length === 1 ? "el argumento" : "los argumentos") + ": " + args.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(", ") + "."
+        (args.length ? (C.compartir ? " y le pasa " : " y copia en él ") + (args.length === 1 ? "el argumento" : "los argumentos") + ": " + args.map(n => code(n) + " = " + code(dice(m.vars[n]))).join(", ") + "."
           : ", vacío: la llamada no le pasa ningún argumento.") +
-        (primeraVez && args.length ? (args.length === 1 ? " Es una copia: lo que la función haga con él" : " Son copias: lo que la función haga con ellos") + " no toca las variables del programa principal." : "") +
+        (primeraVez && args.length && !C.compartir ? (args.length === 1 ? " Es una copia: lo que la función haga con él" : " Son copias: lo que la función haga con ellos") + " no toca las variables del programa principal." : "") +
         (porDefecto.length ? " La llamada no pasa " + porDefecto.map(code).join(" ni ") + ": " + (porDefecto.length === 1 ? "toma su valor" : "toman su valor") + " por defecto, el del bloque " + code("arguments") + "." : "") +
         " La línea " + m.desde + " se queda esperando el resultado.";
     }
@@ -738,6 +739,7 @@ function dibujaTraza(el, C, D, archivo) {
       else if (!b && /^[A-Za-z]\w*\s*=\s*[A-Za-z]\w*\s*;?$/.test(lt) && ant[lt.split("=")[1].replace(";", "").trim()]) {
         const m = lt.split("=")[1].replace(";", "").trim();
         txt = v.handle && v.mismo === m ? "Se crea " + code(n) + ", pero <b>no es una copia</b>: con un objeto " + code("handle") + ", " + code(n + " = " + m) + " le da otro nombre al mismo objeto. Lo que se le haga desde " + code(m) + " se verá desde " + code(n) + ", y al revés."
+          : C.compartir ? "Se crea " + code(n) + ", con el mismo valor que " + code(m) + ": " + quees(v) + ". Para MATLAB son dos variables distintas, y lo que se haga a una no se verá en la otra."
           : "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
       }
       else if (!b && v.objeto && /=\s*[A-Za-z]\w*\s*[-+*]\s*[A-Za-z]\w*\s*;?$/.test(lt)) {
@@ -824,7 +826,7 @@ function dibujaTraza(el, C, D, archivo) {
       }
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
       const gemelas = b ? nombres(ant, va.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
-      if (gemelas.length) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
+      if (gemelas.length && !C.compartir) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
     } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
       const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
       txt = queLee(n, i, est) + ": " + (esEscalar(est.ans) ? "vale " : "") + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
@@ -1056,12 +1058,14 @@ function dibujaTraza(el, C, D, archivo) {
     return '<div class="otro">' + esc(v.texto) + "</div>";
   }
 
-  function variables(est, orden, ant) {
+  function variables(est, orden, ant, d) {
     let html = "";
     for (const n of nombres(est, orden)) {
       const v = est[n], a = ant && ant[n];
       const cambio = ant && (!a || !igual(a, v));
-      html += '<div class="vec' + (cambio ? " cambia" : "") + '"><div class="vec-cab"><span class="nom">' + esc(n) + '</span><span class="tipo" title="' + esc(CLASES[v.c] || v.c) + '">' + esc(v.c) + '</span><span class="tam">' + tamTxt(v) + "</span></div>" + valor(v, a) + "</div>";
+      const comp = C.compartir ? companeras(k, d || 0, n).map(x => x.replace(/<[^>]+>/g, "")) : [];
+      html += '<div class="vec' + (cambio ? " cambia" : "") + '"><div class="vec-cab"><span class="nom">' + esc(n) + '</span><span class="tipo" title="' + esc(CLASES[v.c] || v.c) + '">' + esc(v.c) + '</span><span class="tam">' + tamTxt(v) + "</span></div>" +
+        (comp.length ? '<span class="comparte">comparte memoria con ' + esc(yLista(comp)) + "</span>" : "") + valor(v, a) + "</div>";
     }
     return html;
   }
@@ -1077,16 +1081,93 @@ function dibujaTraza(el, C, D, archivo) {
     const hay = nombres(est, p.orden).length;
     if (M.length) html += '<span class="tz-ambito">Programa principal</span>' + (hay ? "" : '<p class="tz-vacio">Sin variables.</p>');
     else if (!hay) html += '<p class="tz-vacio">Todavía no hay ninguna variable.</p>';
-    html += variables(est, p.orden, prev && antesDe(prev, { estado: est }).est);
+    html += variables(est, p.orden, prev && antesDe(prev, { estado: est }).est, 0);
     M.forEach((m, i) => {
       const activo = i === M.length - 1, ant = prev ? antesDe(prev, { marcos: M.slice(0, i + 1) }).est : null;
       html += '<div class="marco' + (activo ? " activo" : "") + '"><div class="marco-cab"><span>' + esc(cabecera(m)) + '</span><span class="que">' +
         (activo ? "llamada en curso" : "esperando a " + esc(M[i + 1].nombre)) + '</span></div><span class="marco-padre">llamada desde la línea <b>' + m.desde + "</b></span>" +
-        (nombres(m.vars, m.orden).length ? variables(m.vars, m.orden, prev && prev.tipo !== "inicio" ? ant : null) : '<p class="tz-vacio">Sin variables.</p>') +
+        (nombres(m.vars, m.orden).length ? variables(m.vars, m.orden, prev && prev.tipo !== "inicio" ? ant : null, i + 1) : '<p class="tz-vacio">Sin variables.</p>') +
         (activo && p.tipo === "devuelve" ? (p.salidas || []).slice(0, Math.max(m.nargout, 1)).filter(n => m.vars[n]).map(n => '<span class="devuelve">devuelve ' + esc(n) + " = " + esc(dice(m.vars[n])) + "</span>").join("") : "") + "</div>";
     });
     if (p.tipo === "error") html += '<div class="tz-error"><b>Error de MATLAB</b><br><span class="txt">' + esc(p.error) + "</span></div>";
     return html;
+  }
+
+  // Copia al escribir (capítulo 18, con "compartir": true): qué variables comparten memoria en cada paso.
+  // Una clave es «ámbito:nombre» (0, el programa principal; 1, 2…, las llamadas abiertas). Dos claves con
+  // el mismo número de grupo comparten las casillas: b = a, o un argumento que la función aún no ha tocado.
+  const compartible = v => v && !v.handle && v.c !== "function_handle" && (numel(v) > 1 || ["struct", "cell", "table"].includes(v.c));
+  const ambito = (x, d) => d === 0 ? (x.estado || {}) : ((x.marcos || [])[d - 1] || {}).vars || {};
+  function argumentosDe(m) {
+    const lc = sinCom(L[m.desde - 1] || ""), i = lc.search(new RegExp("\\b" + m.nombre + "\\s*\\("));
+    if (i < 0) return [];
+    let nivel = 0, j0 = lc.indexOf("(", i), j = j0;
+    for (; j < lc.length; j++) { if ("([{".includes(lc[j])) nivel++; else if (")]}".includes(lc[j]) && --nivel === 0) break; }
+    return argsTop(lc.slice(j0 + 1, j));
+  }
+  const GR = [new Map()];
+  if (C.compartir) {
+    let sig = 1;
+    for (let i = 1; i < P.length; i++) {
+      const p = P[i], a = P[i - 1], G = new Map(GR[i - 1]), d = (p.marcos || []).length;
+      for (const key of [...G.keys()]) if (+key.split(":")[0] > d) G.delete(key);
+      if (p.tipo === "llamada") {
+        for (const key of [...G.keys()]) if (+key.split(":")[0] === d) G.delete(key);
+        const m = p.marcos[d - 1], fuera = ambito(p, d - 1), args = argumentosDe(m);
+        (m.orden || []).forEach((par, j) => {
+          const t = (args[j] || "").trim();
+          if (/^[A-Za-z]\w*$/.test(t) && compartible(fuera[t]) && compartible(m.vars[par])) {
+            const kf = (d - 1) + ":" + t; if (!G.has(kf)) G.set(kf, sig++);
+            G.set(d + ":" + par, G.get(kf));
+          }
+        });
+      } else {
+        // en cada ámbito que sigue abierto, lo que cambia deja de compartir
+        for (let e = 0; e <= d; e++) {
+          const ahora = ambito(p, e), antes = e === d ? antesDe(a, p).est : ambito(a, e);
+          for (const n of new Set([...Object.keys(ahora), ...Object.keys(antes)])) if (!igual(ahora[n], antes[n])) G.delete(e + ":" + n);
+        }
+        const lt = sinCom(L[p.linea - 1] || ""), cp = lt.match(/^([A-Za-z]\w*)\s*=\s*([A-Za-z]\w*)\s*;?$/), est = ambito(p, d);
+        if (p.tipo === "linea" && cp && cp[1] !== cp[2] && compartible(est[cp[1]]) && est[cp[2]] && igual(est[cp[1]], est[cp[2]])) {
+          const km = d + ":" + cp[2]; if (!G.has(km)) G.set(km, sig++);
+          G.set(d + ":" + cp[1], G.get(km));
+        }
+      }
+      GR.push(G);
+    }
+  }
+  // con quién comparte memoria una variable en el paso i (nombres, y de qué ámbito si es otro)
+  function companeras(i, d, n) {
+    const G = GR[i] || new Map(), g = G.get(d + ":" + n);
+    if (g === undefined) return [];
+    const M = P[i].marcos || [];
+    return [...G].filter(([key, x]) => x === g && key !== d + ":" + n).map(([key]) => {
+      const [e, m] = key.split(":");
+      return +e === d ? code(m) : code(m) + (+e === 0 ? ", la del programa principal" : ", la de dentro de " + code(M[+e - 1].nombre));
+    });
+  }
+  const yLista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  function narraCompartir(i) {
+    if (!C.compartir || i === 0) return "";
+    const p = P[i], a = P[i - 1], d = (p.marcos || []).length;
+    if (p.tipo === "llamada") {
+      const m = p.marcos[d - 1], dentro = (m.orden || []).filter(n => companeras(i, d, n).length);
+      return dentro.length ? " Pero MATLAB <b>no copia todavía</b> las casillas: " + yLista(dentro.map(n => code(n) + " comparte la memoria de " + yLista(companeras(i, d, n)))) + ". Mientras la función solo lea, no hace falta más; la copia llegará si escribe." : "";
+    }
+    if (p.tipo !== "linea") return "";
+    const lt = sinCom(L[p.linea - 1] || ""), ahora = E(p), antes = antesDe(a, p).est;
+    let txt = "";
+    for (const n of Object.keys(ahora)) {
+      if (!antes[n] || igual(ahora[n], antes[n])) continue;
+      const eran = companeras(i - 1, d, n), son = companeras(i, d, n);
+      if (son.length && !eran.length) txt += " MATLAB <b>no copia</b> las casillas: " + code(n) + " comparte la memoria de " + yLista(son) + ".";
+      if (!eran.length) continue;
+      const escribe = new RegExp("^" + n + "\\s*[({.]").test(lt);
+      txt += escribe
+        ? " Hasta este paso, " + code(n) + " compartía la memoria de " + yLista(eran) + ". Para cambiar una parte, MATLAB tiene que hacer <b>ahora sí</b> la copia: es la <b>copia al escribir</b>. " + yLista(eran) + (eran.length === 1 ? " se queda" : " se quedan") + " con la memoria de antes, sin tocar."
+        : " " + code(n) + " compartía la memoria de " + yLista(eran) + ", pero aquí <b>no se copia nada</b>: " + code(n) + " recibe un valor nuevo, en memoria nueva, y " + yLista(eran) + (eran.length === 1 ? " se queda" : " se quedan") + " con la de antes.";
+    }
+    return txt;
   }
 
   function pinta() {
@@ -1095,7 +1176,7 @@ function dibujaTraza(el, C, D, archivo) {
     (p.marcos || []).forEach(m => { const ln = el.querySelector('.ln[data-n="' + m.desde + '"]'); if (ln && m.desde !== p.linea) ln.classList.add("espera"); });
     if (p.linea) { const ln = el.querySelector('.ln[data-n="' + p.linea + '"]'); if (ln) { ln.classList.add("hecha"); if (p.tipo === "error") ln.classList.add("error"); } }
     q(".tz-lin").textContent = p.linea ? "línea " + p.linea : "";
-    q(".tz-narr").innerHTML = narra(p, prev);
+    q(".tz-narr").innerHTML = narra(p, prev) + narraCompartir(k);
     q(".tz-mem").innerHTML = memoria(p, k ? prev : null);
     const con = q(".tz-consola");
     // los avisos (Warning: …) van en su color y parten la línea, como los errores; el resto, tal cual
