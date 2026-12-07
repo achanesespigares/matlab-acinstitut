@@ -1,0 +1,324 @@
+{
+  "codigo": "notas = [7 5 9 6 8 4 7 6];\ntiledlayout(2, 1)\nnexttile\nbar(notas)\ntitle(\"Cada nota\")\nnexttile\nhistogram(notas, 3.5:1:9.5)\ntitle(\"Cuántas hay de cada\")",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-3.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-4.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-5.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-6.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-7.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-8.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "6",
+            "8",
+            "4",
+            "7",
+            "6"
+          ],
+          "texto": "     7     5     9     6     8     4     7     6\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "figura": "12-graficos-4-9.png"
+    }
+  ]
+}

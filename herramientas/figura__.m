@@ -19,7 +19,8 @@ end
 nombre = sprintf('%s-%d.png', TRAZA__.nombre, k);
 carpeta = fullfile(TRAZA__.raiz, 'datos', 'figuras');
 if ~exist(carpeta, 'dir'), mkdir(carpeta); end
-imwrite(A, fullfile(carpeta, nombre));   % imwrite: sin fecha dentro, la misma imagen da el mismo archivo
+% con una fecha fija dentro (imwrite pone la de ahora): la misma imagen da el mismo archivo
+imwrite(A, fullfile(carpeta, nombre), 'ImageModTime', datenum(2026, 1, 1));
 TRAZA__.figdatos = A;
 TRAZA__.fignombre = nombre;
 end

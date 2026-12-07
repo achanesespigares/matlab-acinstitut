@@ -1,0 +1,369 @@
+{
+  "codigo": "t = [0; 1; 2; 3];\ny = [1.1; 2.9; 5.2; 6.8];\nc = [ones(4, 1) t] \\ y;\nplot(t, y, \"o\")\nhold on\nplot(t, c(1) + c(2) * t)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        }
+      },
+      "orden": [
+        "t"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "1.1",
+            "2.9",
+            "5.2",
+            "6.8"
+          ],
+          "vc": [
+            "1.1000",
+            "2.9000",
+            "5.2000",
+            "6.8000"
+          ],
+          "texto": "    1.1000\n    2.9000\n    5.2000\n    6.8000\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "y"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "1.1",
+            "2.9",
+            "5.2",
+            "6.8"
+          ],
+          "vc": [
+            "1.1000",
+            "2.9000",
+            "5.2000",
+            "6.8000"
+          ],
+          "texto": "    1.1000\n    2.9000\n    5.2000\n    6.8000\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "1.0899999999999996",
+            "1.9400000000000004"
+          ],
+          "vc": [
+            "1.0900",
+            "1.9400"
+          ],
+          "texto": "    1.0900\n    1.9400\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "y",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "1.1",
+            "2.9",
+            "5.2",
+            "6.8"
+          ],
+          "vc": [
+            "1.1000",
+            "2.9000",
+            "5.2000",
+            "6.8000"
+          ],
+          "texto": "    1.1000\n    2.9000\n    5.2000\n    6.8000\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "1.0899999999999996",
+            "1.9400000000000004"
+          ],
+          "vc": [
+            "1.0900",
+            "1.9400"
+          ],
+          "texto": "    1.0900\n    1.9400\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "y",
+        "c"
+      ],
+      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "figura": "12-graficos-1-5.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "1.1",
+            "2.9",
+            "5.2",
+            "6.8"
+          ],
+          "vc": [
+            "1.1000",
+            "2.9000",
+            "5.2000",
+            "6.8000"
+          ],
+          "texto": "    1.1000\n    2.9000\n    5.2000\n    6.8000\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "1.0899999999999996",
+            "1.9400000000000004"
+          ],
+          "vc": [
+            "1.0900",
+            "1.9400"
+          ],
+          "texto": "    1.0900\n    1.9400\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "y",
+        "c"
+      ],
+      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "figura": "12-graficos-1-6.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "vc": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "texto": "     0\n     1\n     2\n     3\n\n"
+        },
+        "y": {
+          "c": "double",
+          "tam": [
+            4,
+            1
+          ],
+          "v": [
+            "1.1",
+            "2.9",
+            "5.2",
+            "6.8"
+          ],
+          "vc": [
+            "1.1000",
+            "2.9000",
+            "5.2000",
+            "6.8000"
+          ],
+          "texto": "    1.1000\n    2.9000\n    5.2000\n    6.8000\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "1.0899999999999996",
+            "1.9400000000000004"
+          ],
+          "vc": [
+            "1.0900",
+            "1.9400"
+          ],
+          "texto": "    1.0900\n    1.9400\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "y",
+        "c"
+      ],
+      "salida": "Warning: Graphics acceleration hardware is unavailable. Graphics quality and\nperformance might be diminished. See MATLAB System Requirements.\n",
+      "figura": "12-graficos-1-7.png"
+    }
+  ]
+}
