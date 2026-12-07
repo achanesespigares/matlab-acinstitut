@@ -759,6 +759,11 @@ function dibujaTraza(el, C, D, archivo) {
           : fn === "gcf" ? code("gcf") + " (<i>get current figure</i>) devuelve la <b>figura</b> abierta"
           : code(fn) + " dibuja y, además, devuelve lo que ha dibujado") + ". Se guarda en " + code(n) + ": " + quees(v) + ".";
       }
+      else if (!b && /=\s*odeset\s*\(/.test(lt) && v.c === "struct") {
+        const pares = argsTop((lt.match(/odeset\s*\((.*)\)\s*;?$/) || [])[1] || ""), dadas = [];
+        for (let i = 0; i + 1 < pares.length; i += 2) dadas.push(code(pares[i].replace(/["']/g, "")) + " = " + code(pares[i + 1]));
+        txt = code("odeset") + " prepara las <b>opciones</b> de los resolvedores. Se crea " + code(n) + ", una estructura con " + (v.campos || []).length + " campos, uno por opción" + (dadas.length ? "; aquí se dan " + dadas.join(" y ") + ", y los demás quedan vacíos: valen lo de serie." : ", todos vacíos: valen lo de serie.");
+      }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
         txt = (resolutor(lt) ? resolutor(lt) + " " : "") + "Se crea " + code(n) + ": " + quees(v) + ".";
@@ -910,12 +915,16 @@ function dibujaTraza(el, C, D, archivo) {
     }
     if (v.tam.length === 2) {                             // una matriz: filas y columnas, con sus índices
       const [nf, nc] = v.tam;
+      // muchas filas: solo las primeras (y solo las que se conocen enteras: la traza guarda 200 casillas)
+      const conocidas = nf ? Math.max(0, Math.min(nf, vals.length - (nc - 1) * nf)) : 0, vis = Math.min(nf > 12 ? 8 : nf, conocidas);
+      if (!vis && nf) return '<div class="otro">' + nf + " × " + nc + ": demasiadas casillas para dibujarlas aquí.</div>";
       let h = '<div class="rejilla"><table class="mat"><thead><tr><th></th>' + Array.from({ length: nc }, (_, j) => "<th>(:, " + (j + 1) + ")</th>").join("") + "</tr></thead><tbody>";
-      for (let i = 0; i < nf; i++) {
+      for (let i = 0; i < vis; i++) {
         h += "<tr><th>(" + (i + 1) + ", :)</th>";
         for (let j = 0; j < nc; j++) { const x = i + j * nf; h += '<td class="' + (cambia(x) ? "cambia" : "") + '">' + esc(vals[x] ?? "") + "</td>"; }
         h += "</tr>";
       }
+      if (vis < nf) h += '<tr><th>⋮</th><td colspan="' + nc + '">… y ' + (nf - vis) + " filas más</td></tr>";
       return h + "</tbody></table></div>";
     }
     return '<div class="otro">' + esc(v.texto) + "</div>";
