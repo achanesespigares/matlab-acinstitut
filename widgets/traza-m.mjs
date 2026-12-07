@@ -569,7 +569,7 @@ function dibujaTraza(el, C, D) {
   // la casilla k (en el orden de las columnas) de una matriz, como (fila, columna)
   const sub = (v, k) => v.tam.length === 2 && v.tam[0] > 1 && v.tam[1] > 1 ? (((k - 1) % v.tam[0]) + 1) + ", " + (Math.floor((k - 1) / v.tam[0]) + 1) : String(k);
   function queLee(n, i, est) {
-    if (i.trim() === ":") return "Se leen todas las casillas de " + code(n) + ", columna tras columna, y se ponen en una sola columna";
+    if (i.trim() === ":") return "Se leen todas las casillas de " + code(n) + ", columna tras columna, puestas en una sola columna";
     const t = trozo(i);
     if (t) return (t.una ? "Se lee " : "Se lee ") + t.txt + " de " + code(n);
     if (esMascara(i, est)) return "Se eligen con una <b>máscara</b> las casillas de " + code(n) + " donde " + code(i) + " vale 1";
