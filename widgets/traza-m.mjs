@@ -710,7 +710,7 @@ function dibujaTraza(el, C, D, archivo) {
         // dentro de una función, una variable que se llama como una del programa principal es otra
         if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
       }
-      else if (!igual(b, v) && !esEscalar(v) && v.c !== "char" && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
+      else if (!igual(b, v) && !esEscalar(v) && v.c !== "char" && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + (/^\d+×\d+$/.test(dice(v)) ? "." : ": ahora es " + code(dice(v)) + ".");
       else if (b.objeto && v.objeto && b.c === v.c) {
         const cs = (v.campos || []).filter((c, i) => !igual(v.el[i], b.el[(b.campos || []).indexOf(c)]));
         const met = lt.match(/=\s*(?:([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\(|([A-Za-z]\w*)\s*\(\s*([A-Za-z]\w*)\s*[,)])/);
@@ -729,7 +729,7 @@ function dibujaTraza(el, C, D, archivo) {
       const todos = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(Boolean), ns = todos.filter(x => x !== "~");
       const tiradas = todos.map((x, i) => x === "~" ? i + 1 : 0).filter(Boolean), ord = ["", "primero", "segundo", "tercero", "cuarto"];
       txt = "Se piden " + todos.length + " resultados" + (tiradas.length ? "; " + tiradas.map(i => "el " + (ord[i] || i + "º")).join(" y ") + (tiradas.length === 1 ? " se tira" : " se tiran") + " con " + code("~") + ", y " + (ns.length === 1 ? "el otro va" : "los demás van") + " a su nombre: " : ", y cada uno va a su nombre: ") +
-        ns.filter(m => est[m]).map(m => code(m) + " = " + code(dice(est[m]))).join(" y ") + ".";
+        ns.filter(m => est[m]).map((m, i, t) => (i && i === t.length - 1 ? (/^[yi]/i.test(m) ? " e " : " y ") : i ? ", " : "") + code(m) + " = " + code(dice(est[m]))).join("") + ".";
     } else if (asigCas && est[asigCas[1]]) {
       const n = asigCas[1], v = est[n], b = ant[n], borra = /^\[\s*\]$/.test(asigCas[3]);
       if (!b) txt = "Se crea " + code(n) + " al asignar una casilla: " + quees(v) + ".";

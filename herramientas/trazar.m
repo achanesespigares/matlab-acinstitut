@@ -50,6 +50,8 @@ salida = regexprep(salida, '<a [^>]*>|</a>', '');      % los enlaces de ayuda de
 % un aviso (warning) sale como «[\bWarning: …]\b» con la pila de llamadas de la herramienta debajo:
 % se deja solo «Warning: …», como lo ve quien ejecuta el programa
 salida = regexprep(salida, '\[\x08(Warning: .*?)\]\x08 *\n(\[\x08> In .*?\]\x08 *\n)?', '$1\n');
+% en GitHub no hay tarjeta gráfica, y MATLAB avisa al abrir la primera figura: no es del programa
+salida = regexprep(salida, 'Warning: Graphics acceleration hardware is unavailable\..*?System Requirements\.\n', '');
 
 % la consola de cada paso: todo lo escrito hasta su marca
 marcas = regexp(salida, [char(1) '(\d+)' char(2)], 'tokenExtents');

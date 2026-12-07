@@ -9,6 +9,8 @@ for i = 1:numel(f)
     txt = regexprep(txt, '<a [^>]*>|</a>', '');
     % un aviso: solo «Warning: …», sin la pila de llamadas, que cambia en cada ejecución
     txt = regexprep(txt, '\[\x08(Warning: .*?)\]\x08 *\n(\[\x08> In .*?\]\x08 *\n)?', '$1\n');
+    % en GitHub no hay tarjeta gráfica, y MATLAB avisa al abrir la primera figura: no es del programa
+    txt = regexprep(txt, 'Warning: Graphics acceleration hardware is unavailable\..*?System Requirements\.\n', '');
     fid = fopen([archivo(1:end-2) '.txt'], 'w', 'n', 'UTF-8');
     fprintf(fid, '%% %s\n%s', motor(), txt);
     fclose(fid);
