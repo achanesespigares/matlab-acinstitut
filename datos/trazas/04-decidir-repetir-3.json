@@ -1,0 +1,658 @@
+{
+  "codigo": "aprobados = 0;\nfor n = [6.5 8 4 9.5 3]\n    if n >= 5\n        aprobados = aprobados + 1;\n    end\nend\naprobados",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "aprobados"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6.5"
+          ],
+          "vc": [
+            "6.5000"
+          ],
+          "texto": "    6.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 3,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6.5"
+          ],
+          "vc": [
+            "6.5000"
+          ],
+          "texto": "    6.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6.5"
+          ],
+          "vc": [
+            "6.5000"
+          ],
+          "texto": "    6.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 3,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 3,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "4"
+          ],
+          "vc": [
+            "4"
+          ],
+          "texto": "     4\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9.5"
+          ],
+          "vc": [
+            "9.5000"
+          ],
+          "texto": "    9.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 3,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9.5"
+          ],
+          "vc": [
+            "9.5000"
+          ],
+          "texto": "    9.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "9.5"
+          ],
+          "vc": [
+            "9.5000"
+          ],
+          "texto": "    9.5000\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 3,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "aprobados": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        },
+        "n": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "aprobados",
+        "n"
+      ],
+      "salida": "\naprobados =\n\n     3\n\n"
+    }
+  ]
+}

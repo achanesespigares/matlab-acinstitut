@@ -1,0 +1,121 @@
+{
+  "codigo": "dia = 'sábado';\nswitch dia\n    case {'sábado', 'domingo'}\n        tipo = 'fin de semana';\n    otherwise\n        tipo = 'laborable';\nend\ntipo",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "dia": {
+          "c": "char",
+          "tam": [
+            1,
+            6
+          ],
+          "v": [
+            "sábado"
+          ],
+          "texto": "sábado\n"
+        }
+      },
+      "orden": [
+        "dia"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "dia": {
+          "c": "char",
+          "tam": [
+            1,
+            6
+          ],
+          "v": [
+            "sábado"
+          ],
+          "texto": "sábado\n"
+        }
+      },
+      "orden": [
+        "dia"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "dia": {
+          "c": "char",
+          "tam": [
+            1,
+            6
+          ],
+          "v": [
+            "sábado"
+          ],
+          "texto": "sábado\n"
+        },
+        "tipo": {
+          "c": "char",
+          "tam": [
+            1,
+            13
+          ],
+          "v": [
+            "fin de semana"
+          ],
+          "texto": "fin de semana\n"
+        }
+      },
+      "orden": [
+        "dia",
+        "tipo"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "dia": {
+          "c": "char",
+          "tam": [
+            1,
+            6
+          ],
+          "v": [
+            "sábado"
+          ],
+          "texto": "sábado\n"
+        },
+        "tipo": {
+          "c": "char",
+          "tam": [
+            1,
+            13
+          ],
+          "v": [
+            "fin de semana"
+          ],
+          "texto": "fin de semana\n"
+        }
+      },
+      "orden": [
+        "dia",
+        "tipo"
+      ],
+      "salida": "\ntipo =\n\n    'fin de semana'\n\n"
+    }
+  ]
+}

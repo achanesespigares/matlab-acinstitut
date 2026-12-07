@@ -31,3 +31,5 @@ for k = 1:10, fprintf('7 x %d = %d\n', k, 7 * k), end
 10:-2:1, numel(10:-2:1), size(5:1)
 f = 1; for k = 1:6, f = f * k; end, f, factorial(6)
 s = 0; n = 0; while s <= 100, n = n + 1; s = s + n; end, n, s, sum(1:13)
+fprintf('%.2f\n', capital)
+capital

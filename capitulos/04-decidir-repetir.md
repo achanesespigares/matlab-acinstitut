@@ -117,7 +117,9 @@ capital
 {"archivo":"datos/trazas/04-decidir-repetir-4.json","config":{"columnas":["anios","capital"],"etiqueta":"while · hasta que","fila_en":3,"idea":"Antes de cada vuelta, el while comprueba su condición. Mientras el capital no llega a 2000, da otra vuelta. Cuando la condición es falsa, el bucle termina.","titulo":"Mientras no se doble"}}
 ```
 
-Hacen falta **11 años**: tras el décimo, el capital es de 1967,15 €, y todavía no llega. El `while` comprueba la condición **antes** de cada vuelta, así que la comprueba una vez más que las vueltas que da: la última vez, la condición es falsa y el bucle termina.
+Hacen falta **11 años**: tras el décimo, el capital es de 1967,15 €, y todavía no llega.
+
+Fíjate en cómo escribe MATLAB el capital en la ventana de comandos: `2.1049e+03`, que significa 2,1049 · 10³, es decir, 2104,9. Con el formato `short`, los números de 1000 en adelante que no son enteros se escriben así, con potencias de diez. No es un error ni una pérdida de precisión: lo guardado es el número entero, con todas sus cifras. Para verlo con dos decimales, como dinero, se usa `fprintf('%.2f\n', capital)`, que escribe `2104.85`. El `while` comprueba la condición **antes** de cada vuelta, así que la comprueba una vez más que las vueltas que da: la última vez, la condición es falsa y el bucle termina.
 
 Cuidado con una trampa: si el cuerpo nunca hace falsa la condición, el bucle no termina nunca. Si olvidaras la línea `capital = capital * 1.07`, el programa se quedaría dando vueltas para siempre. En MATLAB se para con **Ctrl + C**.
 
@@ -184,7 +186,7 @@ Las tres vueltas se dan igual, y `k` vale 1, 2 y 3 al empezar cada una. Al salir
 
 Otros detalles del `for` y del `if` que conviene conocer:
 
-- Si el vector está **vacío**, como `1:0`, el `for` no da ninguna vuelta, y la variable se queda como un vector vacío.
+- Si el vector está **vacío**, como `1:0`, el `for` no da ninguna vuelta, y la variable se queda vacía: `[]`, de tamaño 0×0.
 - Si el `for` recorre una **matriz**, cada vuelta toma una **columna** entera, no una casilla.
 - La condición de un `if` o un `while` puede ser un vector, y entonces solo es verdadera si **todas** sus casillas lo son: `if [1 1 0]` no ejecuta su cuerpo. Y una condición vacía, `if []`, es falsa. Para que no haya dudas, usa `all` o `any`.
 

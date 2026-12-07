@@ -1,0 +1,187 @@
+{
+  "codigo": "nota = 7.5;\nif nota >= 9\n    calificacion = 'sobresaliente';\nelseif nota >= 7\n    calificacion = 'notable';\nelseif nota >= 5\n    calificacion = 'aprobado';\nelse\n    calificacion = 'suspenso';\nend\ndisp(calificacion)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.5"
+          ],
+          "vc": [
+            "7.5000"
+          ],
+          "texto": "    7.5000\n\n"
+        }
+      },
+      "orden": [
+        "nota"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "condicion",
+      "linea": 2,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.5"
+          ],
+          "vc": [
+            "7.5000"
+          ],
+          "texto": "    7.5000\n\n"
+        }
+      },
+      "orden": [
+        "nota"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0
+    },
+    {
+      "tipo": "condicion",
+      "linea": 4,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.5"
+          ],
+          "vc": [
+            "7.5000"
+          ],
+          "texto": "    7.5000\n\n"
+        }
+      },
+      "orden": [
+        "nota"
+      ],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.5"
+          ],
+          "vc": [
+            "7.5000"
+          ],
+          "texto": "    7.5000\n\n"
+        },
+        "calificacion": {
+          "c": "char",
+          "tam": [
+            1,
+            7
+          ],
+          "v": [
+            "notable"
+          ],
+          "texto": "notable\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "calificacion"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "nota": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.5"
+          ],
+          "vc": [
+            "7.5000"
+          ],
+          "texto": "    7.5000\n\n"
+        },
+        "calificacion": {
+          "c": "char",
+          "tam": [
+            1,
+            7
+          ],
+          "v": [
+            "notable"
+          ],
+          "texto": "notable\n"
+        }
+      },
+      "orden": [
+        "nota",
+        "calificacion"
+      ],
+      "salida": "notable\n"
+    }
+  ]
+}

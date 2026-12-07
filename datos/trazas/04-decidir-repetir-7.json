@@ -1,0 +1,181 @@
+{
+  "codigo": "for k = 1:3\n    k = 10;\nend\nk",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "3"
+          ],
+          "vc": [
+            "3"
+          ],
+          "texto": "     3\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "k": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "k"
+      ],
+      "salida": "\nk =\n\n    10\n\n"
+    }
+  ]
+}
