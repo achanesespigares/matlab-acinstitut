@@ -78,7 +78,7 @@ exacta = 20 + 70 * exp(-3)
 
 La ley se escribe como función anónima de **dos** argumentos, `t` y `T`, aunque aquí no use `t`: `ode45` siempre llama a `f(t, y)`. Las dos salidas son dos columnas: los instantes `t` y la temperatura `T` en cada uno.
 
-La figura marca cada punto con un círculo: 45 instantes para media hora. No son 45 pasos: `ode45` da ⟦NS⟧ pasos y, dentro de cada uno, calcula tres puntos más para que la curva se vea lisa. A los 30 minutos da 23.4851 °C, y la exacta también es 23.4851: se diferencian en una cienmilésima, 1.08·10⁻⁵.
+La figura marca cada punto con un círculo: 45 instantes para media hora. No son 45 pasos: `ode45` da 11 pasos y, dentro de cada uno, calcula tres puntos más para que la curva se vea lisa. A los 30 minutos da 23.4851 °C, y la exacta también es 23.4851: se diferencian en una cienmilésima, 1.08·10⁻⁵.
 
 ### 3 · Dos ecuaciones a la vez: el oscilador
 
@@ -247,7 +247,7 @@ La solución del péndulo, o la de los conejos, es una lista de números en el t
 
 ::::{div}
 :class: afondo
-7. `ode23` da ⟦E7a⟧ pasos y `ode45`, ⟦E7b⟧. `ode23` es de orden menor: necesita pasos más cortos para la misma tolerancia. Ojo: contando las filas de `t` saldría al revés, 135 frente a 173, porque `ode45` añade tres puntos dentro de cada paso y `ode23` no.
+7. `ode23` da 134 pasos y `ode45`, 43: tres veces menos. `ode23` es de orden menor, y necesita pasos más cortos para la misma tolerancia. Ojo: contando las filas de `t` saldría al revés, 135 frente a 173, porque `ode45` añade tres puntos dentro de cada paso y `ode23` no.
 
 8. `4*sqrt(1/9.81)*ellipke(sin(0.2/2)^2)` da 2.0111 s, y con 2.5 rad, 3.2959 s: más de un 60 % más largo. Para ángulos pequeños, K vale casi π/2 y queda el 2π√(L/g) = 2.0061 de siempre.
 ::::
