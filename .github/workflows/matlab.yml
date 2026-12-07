@@ -25,6 +25,11 @@ jobs:
           release: R2026b
       - name: Trazar y comprobar con MATLAB
         uses: matlab-actions/run-command@v3
+        # MATLAB hace el álgebra lineal con MKL, que elige el camino más rápido para el procesador de
+        # cada máquina: en dos máquinas distintas, las últimas cifras pueden cambiar. COMPATIBLE fija
+        # un mismo camino en todas, para que las trazas no cambien de una ejecución a otra.
+        env:
+          MKL_CBWR: COMPATIBLE
         with:
           command: addpath('herramientas'); addpath('clases'); trazar_todo; comprobar_todo
       - uses: actions/upload-artifact@v4
