@@ -27,6 +27,13 @@ if ~exist('OCTAVE_VERSION', 'builtin')
     set(groot, 'defaultAxesFontSize', 12);
 end
 [c, hay_funciones] = instrumenta(lineas);
+% un programa de un proyecto (programas/NOMBRE.carpeta dice cuál) se ejecuta en la carpeta del
+% proyecto y con el proyecto abierto, como lo ejecutaría el lector: su ruta, sus datos
+antes = pwd; proyecto = [];
+if exist(fullfile(raiz, 'programas', [nombre '.carpeta']), 'file')
+    cd(fullfile(raiz, strtrim(fileread(fullfile(raiz, 'programas', [nombre '.carpeta'])))));
+    if ~exist('OCTAVE_VERSION', 'builtin') && exist('matlab.toml', 'file'), proyecto = openProject(pwd); end
+end
 if hay_funciones
     % eval no puede definir funciones: el programa instrumentado se escribe en un guion con sus
     % funciones locales, en una carpeta temporal, y se ejecuta por su nombre (en el mismo sitio)
@@ -45,6 +52,8 @@ if hay_funciones
 else
     salida = correr__(c);
 end
+if ~isempty(proyecto), close(proyecto); end
+cd(antes);
 if ~exist('OCTAVE_VERSION', 'builtin'), close all force, end
 salida = regexprep(salida, '<a [^>]*>|</a>', '');      % los enlaces de ayuda de la ventana de comandos
 % un aviso (warning) sale como «[\bWarning: …]\b» con la pila de llamadas de la herramienta debajo:

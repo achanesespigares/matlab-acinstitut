@@ -42,6 +42,7 @@ jobs:
           path: |
             datos/trazas/
             datos/figuras/
+            datos/proyectos/*/datos/*.wav
             comprobaciones/*.txt
       - name: ¿Coincide MATLAB con lo guardado?
         run: |

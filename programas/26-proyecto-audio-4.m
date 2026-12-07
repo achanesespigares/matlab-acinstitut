@@ -1,0 +1,10 @@
+[x, fs] = audioread("datos/grabacion.wav");
+melodia = audioread("datos/melodia.wav");
+snr0 = snrDb(melodia, x)
+[b, a] = ranura(50, fs);
+y = filter(b, a, x);
+[b, a] = ranura(150, fs);
+y = filter(b, a, y);
+snr1 = snrDb(melodia, y)
+y = pasaBajos(y, fs, 600);
+snr2 = snrDb(melodia, y)

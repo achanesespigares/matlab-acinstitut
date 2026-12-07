@@ -62,6 +62,12 @@ def main(archivos):
                 sys.exit(f"{ruta}: el visualizador {datos['archivo']} no tiene un programa encima")
             nombre = pathlib.Path(datos["archivo"]).stem
             (destino / f"{nombre}.m").write_text(previo.rstrip("\n") + "\n", encoding="utf-8")
+            # un programa de un proyecto se ejecuta dentro de su carpeta, con el proyecto abierto
+            carpeta = destino / f"{nombre}.carpeta"
+            if "carpeta" in datos:
+                carpeta.write_text(datos["carpeta"] + "\n", encoding="utf-8")
+            elif carpeta.exists():
+                carpeta.unlink()
             escritos.append(nombre)
             previo = None
     print("Programas:", ", ".join(escritos) if escritos else "ninguno")

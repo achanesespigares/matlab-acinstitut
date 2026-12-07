@@ -1,0 +1,8 @@
+name = "Audio"
+
+[project]
+summary = "Filtrar una señal de audio: quitar el zumbido de la red y el siseo de una grabación"
+
+[folders]
+path = ["src"]
+test = ["pruebas"]
