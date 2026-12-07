@@ -50,11 +50,11 @@ d = z - 0.3
 {"archivo":"datos/trazas/21-precision-1.json","config":{"etiqueta":"double · binario","idea":"sprintf con 20 decimales enseña el 0.1 que se guarda de verdad, y num2hex sus 64 bits en hexadecimal. 0.5 y 0.25 son potencias de 2, y la cuenta sale exacta. 0.1 y 0.2 no, y la suma se pasa de 0.3 por muy poco.","titulo":"El 0.1 que se guarda"}}
 ```
 
-`sprintf('%.20f', x)` pide 20 decimales, y enseña lo que se guarda de verdad: `0.10000000000000000555`. No es 0.1, sino el `double` más cercano a 0.1. `num2hex` da sus 64 bits en hexadecimal, `3fb999999999999a`: los nueves repetidos son el periodo binario de 0.1, cortado y redondeado en la última cifra, la `a`.
+`sprintf('%.20f', x)` pide 20 decimales, y enseña lo que se guarda de verdad: `0.10000000000000000555`. No es 0.1, sino el `double` más cercano a 0.1. Ni siquiera `format long` lo enseña: escribe `0.100000000000000`, con 15 cifras, y las que difieren empiezan en la decimoctava. `num2hex` da sus 64 bits en hexadecimal, `3fb999999999999a`: los nueves repetidos son el periodo binario de 0.1, cortado y redondeado en la última cifra, la `a`.
 
 0.5 y 0.25 son potencias de 2: en binario tienen una sola cifra, y se guardan exactos. Su suma, 0.75, también. Por eso `y == 0.75` da `1`.
 
-Con 0.1 y 0.2 no pasa: los dos llegan redondeados, y la suma redondea otra vez. El resultado se pasa de 0.3 en `d` = ⟦d1⟧, una diferencia del tamaño del último bit. MATLAB escribe `z` como `0.3000`, y el visualizador enseña lo guardado, con todas sus cifras.
+Con 0.1 y 0.2 no pasa: los dos llegan redondeados, y la suma redondea otra vez. El resultado se pasa de 0.3 en `d` = `5.5511e-17`, una diferencia del tamaño del último bit. MATLAB escribe `z` como `0.3000`, y el visualizador enseña lo guardado, con todas sus cifras.
 
 ### 2 · Los huecos entre doubles
 
@@ -76,11 +76,11 @@ m + 1 == m
 {"archivo":"datos/trazas/21-precision-2.json","config":{"etiqueta":"eps · flintmax","idea":"eps(x) es el hueco entre x y el double siguiente, y crece con x: cerca de 1e16 ya mide 2. Sumar 1 cae en mitad del hueco, y el resultado se redondea al mismo número. flintmax es el último entero a partir del cual ya no caben todos.","titulo":"El hueco crece con el número"}}
 ```
 
-`eps(x)` es la distancia entre `x` y el siguiente `double`. Cerca de 1 mide ⟦e1⟧; cerca de 1000, ⟦e2⟧, 512 veces más: el hueco se duplica cada vez que el número pasa una potencia de 2. La precisión no es fija en cifras decimales tras la coma, sino **relativa**: unas 16 cifras significativas, sea cual sea el tamaño.
+`eps(x)` es la distancia entre `x` y el siguiente `double`. Cerca de 1 mide `2.2204e-16`; cerca de 1000, `1.1369e-13`, 512 veces más: el hueco se duplica cada vez que el número pasa una potencia de 2. La precisión no es fija en cifras decimales tras la coma, sino **relativa**: unas 16 cifras significativas, sea cual sea el tamaño.
 
-Cerca de 10¹⁶, el hueco ya mide ⟦e3⟧. Sumar 1 cae justo en mitad del hueco, y el resultado se redondea otra vez a `a`: `a + 1 == a` da `1`. No hay error ni aviso; la cuenta simplemente se pierde.
+Cerca de 10¹⁶, el hueco ya mide `2`. Sumar 1 cae justo en mitad del hueco, y el resultado se redondea otra vez a `a`: `a + 1 == a` da `1`. No hay error ni aviso; la cuenta simplemente se pierde.
 
-`flintmax` es 2⁵³, ⟦flint⟧. Hasta ahí, todos los enteros caben exactos en un `double`; a partir de ahí, ya no. `m + 1 == m` da `1`: 2⁵³ + 1 no existe como `double`. Por eso, para contar con números muy grandes, hacen falta enteros de verdad, como `int64`.
+`flintmax` es 2⁵³, 9 007 199 254 740 992 (MATLAB lo escribe `9.0072e+15`). Hasta ahí, todos los enteros caben exactos en un `double`; a partir de ahí, ya no. `m + 1 == m` da `1`: 2⁵³ + 1 no existe como `double`. Por eso, para contar con números muy grandes, hacen falta enteros de verdad, como `int64`.
 
 ### 3 · Comparar sin ==
 
@@ -103,7 +103,7 @@ isapprox(s, 1)
 {"archivo":"datos/trazas/21-precision-3.json","config":{"columnas":["k","s"],"etiqueta":"tolerancia · isapprox","fila_en":2,"idea":"Cada vuelta suma un 0.1 redondeado y redondea otra vez. Al final, s se queda un poco por debajo de 1, y == lo nota. Una tolerancia, o isapprox, dice si dos números están cerca.","titulo":"Diez veces 0.1"}}
 ```
 
-Cada vuelta suma un 0.1 que no es 0.1, y redondea el resultado. Los errores se acumulan, y `s` acaba en 0.9999999999999999: `s == 1` da `0`. La diferencia, `dif`, es ⟦dif⟧: un solo hueco de los de la sección anterior.
+Cada vuelta suma un 0.1 que no es 0.1, y redondea el resultado. Los errores se acumulan, y `s` acaba en 0.9999999999999999: `s == 1` da `0`. La diferencia, `dif`, es `1.1102e-16`: un solo hueco de los de la sección anterior.
 
 La solución es preguntar otra cosa: no si son iguales, sino si están **cerca**. `abs(s - 1) < 1e-12` da `1`. Esa es una tolerancia **absoluta**: sirve para números del tamaño de 1, pero no para números de 10¹⁰, donde el hueco ya mide más que 1e-12. Para cualquier tamaño, la tolerancia debe ser **relativa**: `abs(a - b) <= 1e-12 * max(abs(a), abs(b))`.
 
@@ -130,9 +130,9 @@ r = uint8(5) - uint8(10)
 
 Las imágenes se guardan en `uint8`: un byte por píxel, de 0 a 255, en lugar de los 8 bytes de un `double`. Una foto de 12 megapíxeles en color ocupa 36 MB así, y 288 MB en `double`.
 
-Pero las cuentas con enteros saturan. `p(1) + p(2)` debería dar 300, y se queda en ⟦s1⟧. Dividir eso entre 2 da 127.5, que se redondea a ⟦m1⟧: una media que no es la media. `mean` no tiene el problema: convierte a `double` por dentro, y devuelve ⟦m2⟧, de clase `double`.
+Pero las cuentas con enteros saturan. `p(1) + p(2)` debería dar 300, y se queda en `255`. Dividir eso entre 2 da 127.5, que se redondea a `128`: una media que no es la media. `mean` no tiene el problema: convierte a `double` por dentro, y devuelve `150`, de clase `double`.
 
-`m3` divide antes de sumar: 100 + 50 = ⟦m3⟧, bien, pero solo porque los dos píxeles son pares; con 201 y 101, cada mitad se redondearía por su lado. La regla segura es pasar a `double` antes de calcular, con `double(p)`, y volver a `uint8` al final. Y la última línea lo confirma por abajo: `uint8(5) - uint8(10)` no da −5, sino ⟦r⟧.
+`m3` divide antes de sumar: 100 + 50 = `150`, bien, pero solo porque los dos píxeles son pares. Con 201 y 101, cada mitad se redondea por su lado, 101 y 51, y la suma da 152 en lugar de 151. La regla segura es pasar a `double` antes de calcular, con `double(p)`, y volver a `uint8` al final. Y la última línea lo confirma por abajo: `uint8(5) - uint8(10)` no da −5, sino `0`.
 
 ### 5 · single: la mitad de memoria, la mitad de cifras
 
@@ -149,11 +149,11 @@ k = class(d)
 {"archivo":"datos/trazas/21-precision-5.json","config":{"etiqueta":"single","idea":"Un single ocupa 4 bytes y guarda unas 7 cifras. double(a) no recupera el 0.1: enseña el 0.1 redondeado a 24 cifras binarias. A partir de 2^24, sumar 1 a un single ya no cambia nada. Un single con un double da single.","titulo":"El 0.1 en cuatro bytes"}}
 ```
 
-Un `single` ocupa 4 bytes: 24 cifras binarias en vez de 53, unas 7 decimales. MATLAB escribe `a` como `0.1000`, igual que un `double`, pero lo guardado es otro número. Al pasarlo a `double`, MATLAB vuelve a escribir `0.1000`, pero el visualizador enseña lo guardado en `b`: ⟦b⟧. El error está en la octava cifra, no en la decimoséptima.
+Un `single` ocupa 4 bytes: 24 cifras binarias en vez de 53, unas 7 decimales. MATLAB escribe `a` como `0.1000`, igual que un `double`, pero lo guardado es otro número. Al pasarlo a `double`, MATLAB vuelve a escribir `0.1000`, pero el visualizador enseña lo guardado en `b`: 0.100000001490116. El error está en la octava cifra, no en la decimoséptima.
 
-`eps('single')` es ⟦es⟧, frente a los 2.2204e-16 del `double`. Y el último entero seguro es 2²⁴ = 16 777 216: sumarle 1 da otra vez ⟦c⟧.
+`eps('single')` es `1.1921e-07`, frente a los 2.2204e-16 del `double`. Y el último entero seguro es 2²⁴ = 16 777 216: sumarle 1 da otra vez `16777216`.
 
-Al mezclar, gana el `single`: `a + 0.2` es de clase ⟦k⟧. MATLAB elige la clase de menos precisión, igual que con los enteros, que ganan a los `double`. Los `single` se usan cuando la memoria o la velocidad importan más que las cifras: imágenes, audio, tarjetas gráficas. Para calcular, el `double`.
+Al mezclar, gana el `single`: `a + 0.2` es de clase `single`. MATLAB elige la clase de menos precisión, igual que con los enteros, que ganan a los `double`. Los `single` se usan cuando la memoria o la velocidad importan más que las cifras: imágenes, audio, tarjetas gráficas. Para calcular, el `double`.
 
 ::::{div}
 :class: afondo
@@ -175,13 +175,13 @@ g2 = expm1(1e-10)
 {"archivo":"datos/trazas/21-precision-6.json","config":{"etiqueta":"a fondo · cancelación","idea":"cos(1e-8) es tan cercano a 1 que se guarda como 1, y la resta da 0. La misma fórmula, escrita sin restar dos números casi iguales, da 0.5. expm1 calcula exp(x) - 1 sin pasar por el 1.","titulo":"Cuando restar se lo come todo"}}
 ```
 
-La fórmula es correcta, y el resultado, ⟦f1⟧, no tiene ni una cifra buena. `cos(1e-8)` vale 1 − 5·10⁻¹⁷, y el `double` más cercano a eso es el propio 1. La resta `1 - cos(x)` da 0 exacto: las 16 cifras de los dos números eran iguales, y al restar no queda ninguna. Es la **cancelación catastrófica**.
+La fórmula es correcta, y el resultado, `0`, no tiene ni una cifra buena. `cos(1e-8)` vale 1 − 5·10⁻¹⁷, y el `double` más cercano a eso es el propio 1. La resta `1 - cos(x)` da 0 exacto: las 16 cifras de los dos números eran iguales, y al restar no queda ninguna. Es la **cancelación catastrófica**.
 
-No se arregla con más cuidado en las cuentas, sino con otra fórmula. Como 1 − cos x = 2 sen²(x/2), `f2` calcula lo mismo sin restar nada, y da ⟦f2⟧. Para los casos más comunes, MATLAB ya trae la fórmula buena: `expm1(x)` calcula eˣ − 1 y `log1p(x)` calcula ln(1 + x) sin pasar por el 1. `g1` y `g2` se escriben igual, `1.0000e-10`, pero lo guardado no: `g1` tiene mal la octava cifra.
+No se arregla con más cuidado en las cuentas, sino con otra fórmula. Como 1 − cos x = 2 sen²(x/2), `f2` calcula lo mismo sin restar nada, y da `0.5000`, exactamente 0.5. Para los casos más comunes, MATLAB ya trae la fórmula buena: `expm1(x)` calcula eˣ − 1 y `log1p(x)` calcula ln(1 + x) sin pasar por el 1. `g1` y `g2` se escriben igual, `1.0000e-10`, pero lo guardado no: `g1` tiene mal la octava cifra.
 
-El orden de las sumas también cuenta. La serie 1 + 1/2 + … + 1/10⁶, sumada en un bucle de principio a fin, se equivoca en ⟦arm1⟧; sumada al revés, de los términos pequeños a los grandes, en ⟦arm2⟧, unas quince veces menos. Sumando primero los pequeños, estos se juntan entre sí antes de perderse en el hueco de un total grande.
+El orden de las sumas también cuenta. La serie 1 + 1/2 + … + 1/10⁶, sumada en un bucle de principio a fin, se equivoca en 7.4·10⁻¹³; sumada al revés, de los términos pequeños a los grandes, en 4.8·10⁻¹⁴, unas quince veces menos. Sumando primero los pequeños, estos se juntan entre sí antes de perderse en el hueco de un total grande.
 
-Y en los extremos, los `double` tienen límites: `realmax`, ⟦realmax⟧; por encima, `Inf`. `realmin`, ⟦realmin⟧, es el positivo más pequeño con todas sus cifras; por debajo quedan números con menos cifras, hasta `eps(0)`, ⟦eps0⟧. Incluso hay un cero con signo: `-0 == 0` da `1`, pero `1 / -0` da `-Inf`.
+Y en los extremos, los `double` tienen límites: `realmax`, `1.7977e+308`; por encima, `Inf`. `realmin`, `2.2251e-308`, es el positivo más pequeño con todas sus cifras; por debajo quedan números con menos cifras, hasta `eps(0)`, `4.9407e-324`. Incluso hay un cero con signo: `-0 == 0` da `1`, pero `1 / -0` da `-Inf`.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -237,21 +237,21 @@ Con lo que acabamos de ver, comprobar un programa ya no es mirar si el resultado
 
 ## Solucionario
 
-1. `0.1 * 3 == 0.3` da `0`: 0.1 llega redondeado, y la multiplicación redondea otra vez, a ⟦s1n⟧. `0.25 * 3 == 0.75` da `1`: 0.25 y 0.75 tienen pocas cifras en binario y todo es exacto.
+1. `0.1 * 3 == 0.3` da `0`: 0.1 llega redondeado, y la multiplicación redondea otra vez, a 0.30000000000000004. `0.25 * 3 == 0.75` da `1`: 0.25 y 0.75 tienen pocas cifras en binario y todo es exacto.
 
 2. 2⁵³ + 1 = 9 007 199 254 740 993. `flintmax` es 2⁵³, y `flintmax + 1 == flintmax` da `1`: el número siguiente a 2⁵³ que existe como `double` es 2⁵³ + 2.
 
-3. `sum(p)` da ⟦s3a⟧, de clase ⟦s3c⟧. ⟦s3t⟧ `(p(1) + p(2) + p(3)) / 3` da ⟦s3b⟧: la suma satura en 255 antes de dividir. `mean(p)` da ⟦s3m⟧, la media de verdad, en `double`.
+3. `sum(p)` da `720`, de clase `double`. No satura: `sum` suma los enteros en `double` y devuelve un `double`. En cambio, `(p(1) + p(2) + p(3)) / 3` da `85`: la suma satura en 255 antes de dividir. `mean(p)` da `240`, la media de verdad, en `double`.
 
-4. `int16(100) * 400` se queda en 32767, el máximo de un `int16`; entre 400 da 81,9, que se redondea a ⟦s4a⟧. La otra da ⟦s4b⟧: `int16(100) / 400` es 0,25, que se redondea a 0, y 0 por 400 es 0. Con enteros, el orden de las operaciones cambia el resultado.
+4. `int16(100) * 400` se queda en 32767, el máximo de un `int16`; entre 400 da 81,9, que se redondea a `82`. La otra da `0`: `int16(100) / 400` es 0,25, que se redondea a 0, y 0 por 400 es 0. Con enteros, el orden de las operaciones cambia el resultado.
 
-5. `x + 1 == x` da `1`. El hueco de `x`, `eps(x)`, es ⟦s5⟧: un `single` cerca de 10⁸ salta de 8 en 8, y sumar 1 se pierde en el redondeo.
+5. `x + 1 == x` da `1`. El hueco de `x`, `eps(x)`, es `8`: un `single` cerca de 10⁸ salta de 8 en 8, y sumar 1 se pierde en el redondeo.
 
-6. `a` es ⟦s6a⟧, no 3e9: `a == b` da `0`, y `abs(a - b) < 1e-12` también, porque la diferencia es ⟦s6d⟧, mayor que 1e-12. `isapprox(a, b)` da `1`. La buena es la relativa: cerca de 3·10⁹, el hueco entre dos `double` ya mide ⟦s6e⟧, y ninguna cuenta puede acercarse más que eso.
+6. `a` es 3000000000.0000005, no 3e9: `a == b` da `0`, y `abs(a - b) < 1e-12` también, porque la diferencia es `4.7684e-07`, mucho mayor que 1e-12. `isapprox(a, b)` da `1`. La buena es la relativa: la diferencia es justo un hueco, porque cerca de 3·10⁹ el hueco entre dos `double` ya mide `4.7684e-07`, y ninguna cuenta puede acercarse más que eso.
 
 ::::{div}
 :class: afondo
-7. De 1 a 10⁶ da ⟦s7a⟧; de 10⁶ a 1, ⟦s7b⟧; `sum`, ⟦s7c⟧. La suma al revés es la más precisa: se equivoca en ⟦arm2⟧ frente a ⟦arm1⟧ (comparadas con la suma exacta, calculada con más precisión). Al empezar por los grandes, el total crece enseguida, y cada 1/k pequeño pierde sus últimas cifras en el hueco del total. ⟦s7s⟧
+7. De 1 a 10⁶ da 14.392726722864989; de 10⁶ a 1, 14.392726722865772; `sum`, 14.392726722865719. La suma al revés es la más precisa: se equivoca en 4.8·10⁻¹⁴ frente a 7.4·10⁻¹³ (comparadas con la suma exacta, calculada con más precisión). Al empezar por los grandes, el total crece enseguida, y cada 1/k pequeño pierde sus últimas cifras en el hueco del total. Y `sum` acierta todavía más: se equivoca en 5.3·10⁻¹⁵. MathWorks no documenta en qué orden suma `sum` por dentro, pero no lo hace de uno en uno como un bucle.
 
-8. `realmax * 2` da `Inf`, y `Inf / 2` sigue siendo `Inf`: lo que se desborda no vuelve. `realmin / 2 > 0` da `1`: por debajo de `realmin` aún hay números, con menos cifras. Y `(1 + x) - 1` da ⟦s8⟧, no 1e-20: 1 + 10⁻²⁰ se redondea a 1, porque el hueco cerca de 1 mide 2·10⁻¹⁶.
+8. `realmax * 2` da `Inf`, y `Inf / 2` sigue siendo `Inf`: lo que se desborda no vuelve. `realmin / 2 > 0` da `1`: por debajo de `realmin` aún hay números, con menos cifras. Y `(1 + x) - 1` da `0`, no 1e-20: 1 + 10⁻²⁰ se redondea a 1, porque el hueco cerca de 1 mide 2·10⁻¹⁶.
 ::::

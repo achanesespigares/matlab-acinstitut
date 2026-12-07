@@ -741,7 +741,7 @@ function dibujaTraza(el, C, D, archivo) {
     } else if (asig) {
       const n = asig[1], v = est[n], b = ant[n];
       const lee = lt.match(/^[A-Za-z]\w*\s*=\s*([A-Za-z]\w*)\((.+)\)\s*;?$/);
-      const deVar = lee && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
+      const deVar = lee && equilibrado(lee[2]) && ant[lee[1]] && est[lee[1]] && lee[1] !== n;
       if (!b && deVar && ant[lee[1]].c === "table") txt = queLee(lee[1], lee[2], est) + ", y se guarda en " + code(n) + ": " + quees(v) + ". Con paréntesis, lo que sale de una tabla sigue siendo una <b>tabla</b>, con los nombres de sus columnas.";
       else if (!b && deVar && ant[lee[1]].c === "dictionary") txt = "Se busca la clave " + code(lee[2]) + " en el diccionario " + code(lee[1]) + ", y su valor se guarda en " + code(n) + ": " + code(dice(v)) + ". No hace falta recorrer la lista: el diccionario va directo a la clave.";
       else if (!b && deVar && ant[lee[1]].c === "cell") txt = "Con paréntesis, se toma la casilla " + code("(" + lee[2] + ")") + " de " + code(lee[1]) + " <b>con su caja</b>: " + code(n) + " es otra celda, de " + tamTxt(v) + (v.el && v.el[0] && numel(v) === 1 ? ", que guarda " + code(dice(v.el[0])) : "") + ". Para sacar lo que hay dentro, se usan llaves: " + code(lee[1] + "{" + lee[2] + "}") + ".";
@@ -801,7 +801,7 @@ function dibujaTraza(el, C, D, archivo) {
         const fuera = (b.campos || []).filter(c => !(v.campos || []).includes(c)), dentro = (v.campos || []).filter(c => !(b.campos || []).includes(c));
         txt = code(n) + (fuera.length ? " pierde " + (fuera.length === 1 ? "el campo " : "los campos ") + fuera.map(code).join(", ") : "") + (fuera.length && dentro.length ? " y " : "") + (dentro.length ? " gana " + (dentro.length === 1 ? "el campo " : "los campos ") + dentro.map(code).join(", ") : "") + ": ahora es " + quees(v) + ".";
       }
-      else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
+      else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (esEscalar(v) && masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
     } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
       const todos = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(Boolean), ns = todos.filter(x => x !== "~");
@@ -848,7 +848,7 @@ function dibujaTraza(el, C, D, archivo) {
       // ¿había otra variable con el mismo valor? Sigue como estaba: b = a había hecho una copia
       const gemelas = b ? nombres(ant, va.orden).filter(m => m !== n && igual(ant[m], b) && igual(est[m], b)) : [];
       if (gemelas.length && !C.compartir) txt += " " + gemelas.map(code).join(" y ") + (gemelas.length === 1 ? " no cambia" : " no cambian") + ": en MATLAB, asignar una variable a otra hace una <b>copia</b>, y cada una sigue su camino.";
-    } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
+    } else if ((nuevas.includes("ans") || cambian.includes("ans")) && /^([A-Za-z]\w*)\((.+)\)$/.test(lt) && equilibrado(lt.match(/^[A-Za-z]\w*\((.+)\)$/)[1]) && ant[lt.match(/^([A-Za-z]\w*)/)[1]]) {
       const [, n, i] = lt.match(/^([A-Za-z]\w*)\((.+)\)$/);
       txt = queLee(n, i, est) + ": " + (esEscalar(est.ans) ? "vale " : "") + code(dice(est.ans)) + ". El resultado no tiene nombre, y va a " + code("ans") + ".";
     } else if (/^fclose\s*\(/.test(lt)) {
@@ -877,15 +877,30 @@ function dibujaTraza(el, C, D, archivo) {
     } else if (nuevas.length || cambian.length) {
       txt = nuevas.concat(cambian).map(n => code(n) + " vale ahora " + code(corto(est[n]))).join("; ") + ".";
     } else if (/^delete\s*\(/.test(lt)) txt = code("delete") + " borra el archivo del disco. No crea ni cambia ninguna variable.";
-    else if (/^[A-Za-z]\w*\s*\(/.test(lt) && est.ans && /^ans =/m.test((p.salida || "").trim())) txt = "La línea no da nombre al resultado, así que va a " + code("ans") + ": " + code(dice(est.ans)) + ", el mismo valor que ya tenía " + code("ans") + ".";
+    else if (est.ans && /^\s*ans =/m.test((p.salida || "").slice((a.salida || "").length))) txt = "La línea no da nombre al resultado, así que va a " + code("ans") + ": " + code(dice(est.ans)) + ", el mismo valor que ya tenía " + code("ans") + ".";
     else if (/^[A-Za-z]\w*\s*\(/.test(lt)) txt = code(lt.match(/^\w+/)[0]) + " hace su trabajo sin devolver nada: no crea ni cambia ninguna variable.";
     else txt = "Se ejecuta la línea " + p.linea + ".";
+    txt += notaEntero(lt, asig ? asig[1] : (nuevas.includes("ans") || cambian.includes("ans")) ? "ans" : null, est);
     if (a.tipo === "devuelve" && !marcoDe(p)) txt = "Ya de vuelta, la línea " + p.linea + " sigue donde se había quedado. " + txt;
     if (muestra && !calla && !escribe) txt += " La línea no termina en punto y coma, así que MATLAB enseña el resultado en la ventana de comandos.";
     else if (calla && asig && k === primerCalla) txt += " El punto y coma del final calla la ventana de comandos.";
     return txt;
   }
 
+  // los paréntesis de un índice, bien cerrados: en «p(1) + p(2)» no lo están
+  const equilibrado = t => { let d = 0; for (const ch of t) { if (ch === "(") d++; else if (ch === ")" && --d < 0) return false; } return d === 0; };
+  // una cuenta con enteros: si el resultado está en el borde de su clase, ha saturado; si divide, redondea
+  const BORDES = { int8: ["-128", "127"], uint8: ["0", "255"], int16: ["-32768", "32767"], uint16: ["0", "65535"],
+    int32: ["-2147483648", "2147483647"], uint32: ["0", "4294967295"], int64: ["-9223372036854775808", "9223372036854775807"], uint64: ["0", "18446744073709551615"] };
+  function notaEntero(lt, n, est) {
+    const v = n && est[n];
+    if (!v || !BORDES[v.c] || !esEscalar(v) || !v.v) return "";
+    const der = lt.includes("=") && !/^[^=]*==/.test(lt) ? lt.slice(lt.indexOf("=") + 1) : lt;
+    if (!/[+*\/^]|[^eE\s]\s*-|\s-\s/.test(der.replace(/;\s*$/, ""))) return "";
+    const [lo, hi] = BORDES[v.c], borde = v.v[0] === hi ? "máximo" : v.v[0] === lo ? "mínimo" : null;
+    return (borde ? " Ojo: " + code(v.v[0]) + " es el " + borde + " de un " + code(v.c) + ". Si la cuenta se pasa, MATLAB no avisa ni da la vuelta: se queda en el borde. Los enteros <b>saturan</b>." : "") +
+      (/\//.test(der) ? (borde ? " Y con" : " Con") + " enteros, cada división da un entero: el resultado exacto se redondea al más cercano." : "");
+  }
   // qué casillas se leen con «n(i)»: una, varias por su número, o las que marca una máscara
   const esMascara = (i, est) => (est[i] && est[i].c === "logical") || /[<>]|==|~=|&|\|/.test(i) || /^~/.test(i);
   // «r, c»: dos índices, fila y columna (separados por la coma de primer nivel)
