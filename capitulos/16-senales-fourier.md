@@ -71,7 +71,7 @@ picos = f(k)
 
 `fft(x)` da 100 números **complejos**, uno por frecuencia: 0, 1, 2… Hz, porque la resolución es fs/n = 100/100 = 1 Hz. Cada uno guarda dos cosas, la amplitud (su módulo, `abs`) y la fase (su ángulo).
 
-Solo sirve la primera mitad, hasta Nyquist, 50 Hz: la otra mitad es su reflejo. Multiplicada por 2 y dividida entre n, el módulo da la amplitud de cada sinusoide. `stem` dibuja una línea por frecuencia, y salen **dos picos**: ⟦A5⟧ en 5 Hz y ⟦A12⟧ en 12 Hz. Las frecuencias y las amplitudes de la receta, leídas de la señal. `maxk` da los dos mayores, y `picos` sus frecuencias: ⟦PK⟧.
+Solo sirve la primera mitad, hasta Nyquist, 50 Hz: la otra mitad es su reflejo. Multiplicada por 2 y dividida entre n, el módulo da la amplitud de cada sinusoide. `stem` dibuja una línea por frecuencia, y salen **dos picos**: **1** en 5 Hz y **0.5** en 12 Hz. Todas las demás frecuencias valen del orden de 10⁻¹⁶: cero, salvo redondeos. Son las frecuencias y las amplitudes de la receta, leídas de la señal. `maxk` da los dos valores mayores, y `picos`, sus frecuencias: `[5 12]`.
 
 ### 3 · Con ruido
 
@@ -95,7 +95,7 @@ stem(0:49, 2 * abs(Y(1:50)) / 100)
 
 `randn` añade ruido normal con desviación típica 1: tan fuerte como la señal. Arriba, en el tiempo, la onda de 5 Hz casi no se reconoce.
 
-Abajo, en el espectro, sí. El ruido se **reparte** entre todas las frecuencias, un poco en cada una, mientras que cada sinusoide concentra su energía en una sola. El pico de 5 Hz destaca claramente; el de 12 Hz, más pequeño, ⟦R12⟧. Así se encuentra una emisora de radio o un latido en un electrocardiograma: buscando el pico que sobresale del ruido.
+Abajo, en el espectro, sí. El ruido se **reparte** entre todas las frecuencias, un poco en cada una, mientras que cada sinusoide concentra su energía en una sola. El pico de 5 Hz destaca claramente, con 0.90. El de 12 Hz lo tiene más difícil: mide 0.37, y el ruido, por puro azar, levanta en 25 Hz un pico algo más alto. Con tanto ruido, una componente débil puede quedar escondida. Así se encuentra una emisora de radio o un latido en un electrocardiograma: buscando el pico que sobresale del ruido.
 
 ### 4 · Suavizar: la media móvil
 
@@ -113,7 +113,7 @@ plot(t, s, "LineWidth", 2)
 {"archivo":"datos/trazas/16-senales-fourier-4.json","config":{"etiqueta":"movmean","idea":"movmean cambia cada punto por la media de los 15 que lo rodean. El ruido sube y baja, y en la media se compensa; la onda lenta sobrevive.","titulo":"Quitar el temblor"}}
 ```
 
-`movmean(y, 15)` cambia cada punto por la media de una **ventana** de 15 puntos centrada en él. El ruido, que sube y baja al azar, se compensa dentro de la ventana; la onda lenta, que apenas cambia en 15 puntos, sobrevive.
+`movmean(y, 15)` cambia cada punto por la media de una **ventana** de 15 puntos centrada en él. El ruido, que sube y baja al azar, se compensa dentro de la ventana; la onda lenta, que apenas cambia en 15 puntos, sobrevive. El ruido se apartaba del seno con una desviación típica de 0.30; tras suavizar, lo que queda se aparta 0.095.
 
 Hay un precio: una ventana más ancha suaviza más, pero también aplana los picos de la propia señal. En frecuencias, la media móvil es un **filtro paso bajo**: deja pasar lo lento y frena lo rápido. En los extremos, donde no caben 15 puntos, `movmean` usa los que hay.
 
@@ -138,9 +138,9 @@ hora = -p(2) / (2 * p(1))
 {"archivo":"datos/trazas/16-senales-fourier-5.json","config":{"etiqueta":"polyfit · polyval","idea":"polyfit busca la parábola que mejor pasa por las seis medidas, por mínimos cuadrados. Su vértice es la hora del máximo.","titulo":"La parábola de las temperaturas"}}
 ```
 
-`polyfit(h, T, 2)` busca el polinomio de grado 2 que pasa más cerca de las seis medidas, por **mínimos cuadrados**: lo mismo que la barra invertida del capítulo 11, pero con una columna más, la de h². Da los coeficientes del grado mayor al menor, como `roots`: ⟦P⟧, es decir, T ≈ ⟦PE⟧.
+`polyfit(h, T, 2)` busca el polinomio de grado 2 que pasa más cerca de las seis medidas, por **mínimos cuadrados**: lo mismo que la barra invertida del capítulo 11, pero con una columna más, la de h². Da los coeficientes del grado mayor al menor, como `roots`: `[-0.7768 4.0411 12.0679]`, es decir, T ≈ −0.7768 h² + 4.0411 h + 12.0679.
 
-`polyval` evalúa la parábola en 100 horas para dibujarla lisa. Su vértice, −b/(2a), está en ⟦HORA⟧: la hora más cálida, entre dos medidas, que ninguna medida da por sí sola.
+`polyval` evalúa la parábola en 100 horas para dibujarla lisa. Su vértice, −b/(2a), está en h = 2.6011, con 17.32 grados: la hora más cálida, entre dos medidas, que ninguna medida da por sí sola.
 
 ### 6 · Entre dos medidas: interp1
 
@@ -161,7 +161,7 @@ v = interp1(x, y, 2.5)
 
 **Interpolar** no es ajustar: la curva pasa **exactamente** por cada medida, y estima lo que hay entre ellas. La interpolación lineal une los puntos con segmentos, como `plot`. La *spline* usa trozos de cúbica que encajan sin esquinas, con la misma pendiente y la misma curvatura en cada punto.
 
-`interp1(x, y, 2.5)` da ⟦V⟧, el punto medio entre 1 y 3: la lineal es la de serie. Ajustar (`polyfit`) se usa cuando las medidas tienen ruido y no conviene pasar por todas; interpolar, cuando son exactas y solo faltan valores intermedios.
+`interp1(x, y, 2.5)` da 2, el punto medio entre 1 y 3: la lineal es la de serie. Ajustar (`polyfit`) se usa cuando las medidas tienen ruido y no conviene pasar por todas; interpolar, cuando son exactas y solo faltan valores intermedios.
 
 ::::{div}
 :class: afondo
@@ -171,8 +171,9 @@ En el capítulo anterior, el péndulo soltado desde 2.5 rad tenía un periodo de
 
 ```matlab
 f = @(t, y) [y(2); -9.81 * sin(y(1))];
+o = odeset("RelTol", 1e-10, "AbsTol", 1e-10);
 fs = 20;
-[t, Y] = ode45(f, (0:1199) / fs, [2.5; 0]);
+[t, Y] = ode45(f, (0:1199) / fs, [2.5; 0], o);
 n = numel(t);
 A = 2 * abs(fft(Y(:, 1))) / n;
 fr = (0:n-1) * fs / n;
@@ -186,11 +187,11 @@ periodo = 1 / frecuencia
 {"archivo":"datos/trazas/16-senales-fourier-7.json","config":{"etiqueta":"a fondo · fft de una solución","idea":"ode45 da el ángulo en 1200 instantes equiespaciados, 60 segundos. El pico del espectro es la frecuencia del péndulo; y aparece otro, pequeño, al triple: el péndulo grande no es una sinusoide pura.","titulo":"El periodo, desde el espectro"}}
 ```
 
-Para la FFT, las muestras deben estar **equiespaciadas**. Por eso se le pide a `ode45` la solución en 1200 instantes fijos, de 0 a 59.95 s, cada 0.05 s.
+Para la FFT, las muestras deben estar **equiespaciadas**. Por eso se le pide a `ode45` la solución en 1200 instantes fijos, de 0 a 59.95 s, cada 0.05 s. Y con tolerancias finas: con las de serie, el capítulo anterior vio que la energía se escapa poco a poco, el péndulo oscila cada vez menos y su frecuencia sube. En este espectro, eso movería el pico a 0.3167 Hz.
 
-El pico más alto cae en ⟦FR⟧ Hz, un periodo de ⟦PE7⟧ s. No es exactamente 3.2959: la resolución en frecuencia es fs/n = 20/1200 = 1/60 Hz, y la FFT solo ve frecuencias múltiplos de eso. Para afinar, hay que medir más tiempo: con una señal de T segundos, la resolución es 1/T.
+El pico más alto cae en 0.3 Hz, un periodo de 3.3333 s. No es exactamente 3.2959: la resolución en frecuencia es fs/n = 20/1200 = 1/60 Hz, y la FFT solo ve frecuencias múltiplos de eso. La de verdad, 1/3.2959 = 0.3034 Hz, cae entre 0.3 y 0.3167, y el pico se queda en la casilla más cercana. Para afinar, hay que medir más tiempo: con una señal de T segundos, la resolución es 1/T.
 
-Y el espectro enseña algo que la gráfica en el tiempo esconde: un segundo pico, pequeño, ⟦ARM⟧. Un péndulo de ángulos pequeños sería una sinusoide pura, con un solo pico. El de 2.5 rad no lo es: su forma se aparta de la sinusoide, y esa diferencia aparece como **armónicos**, frecuencias múltiplo de la fundamental.
+Y el espectro enseña algo que la gráfica en el tiempo esconde: un segundo pico, pequeño, en 0.9167 Hz, cerca de tres veces la frecuencia del péndulo. Mide 0.099, frente a los 2.46 del principal. Un péndulo de ángulos pequeños sería una sinusoide pura, con un solo pico. El de 2.5 rad no lo es: su forma se aparta de la sinusoide, y esa diferencia aparece como **armónicos**, frecuencias múltiplo de la fundamental.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -251,7 +252,7 @@ Ni un solo bucle en todo el capítulo: la FFT de cien muestras, la media móvil 
 
 5. `NaN`. 5 está fuera del rango de las medidas, de 0 a 4, e `interp1` no **extrapola** salvo que se le pida con `"extrap"`. Extrapolar es mucho más arriesgado que interpolar: no hay medidas que lo sujeten.
 
-6. ⟦E6⟧: la ida y la vuelta devuelven la señal, salvo redondeos del orden de 10⁻¹⁶. Y `ifft` devuelve números **reales**: MATLAB detecta que el espectro es simétrico y quita la parte imaginaria.
+6. 8.9·10⁻¹⁶: la ida y la vuelta devuelven la señal, salvo redondeos del orden de 10⁻¹⁶. Y `ifft` devuelve números **reales**: MATLAB detecta que el espectro es simétrico y quita la parte imaginaria.
 
 ::::{div}
 :class: afondo
@@ -261,7 +262,7 @@ Ni un solo bucle en todo el capítulo: la FFT de cien muestras, la media móvil 
    limpia = ifft(X);
    max(abs(limpia - sin(2*pi*5*t)))
    ```
-   La casilla 13 es la frecuencia 12 Hz (la casilla 1 es 0 Hz), y la 89, su reflejo, 100 − 12 = 88 Hz. Queda el seno de 5 Hz solo: la diferencia es ⟦E7⟧. Es un filtro perfecto, porque 12 Hz cae justo en una casilla; con una señal de verdad, las frecuencias se reparten entre casillas vecinas.
+   La casilla 13 es la frecuencia 12 Hz (la casilla 1 es 0 Hz), y la 89, su reflejo, 100 − 12 = 88 Hz. Queda el seno de 5 Hz solo: la diferencia es 3.2·10⁻¹⁵. Es un filtro perfecto, porque 12 Hz cae justo en una casilla; con una señal de verdad, las frecuencias se reparten entre casillas vecinas.
 
-8. Una onda cuadrada es simétrica: su segunda mitad es la primera con el signo cambiado, y eso anula todas las frecuencias pares. La teoría dice que las impares miden 4/(πk): 1.27, 0.42, 0.25… Con 100 muestras sale ⟦E8⟧.
+8. Una onda cuadrada es simétrica: su segunda mitad es la primera con el signo cambiado, y eso anula todas las frecuencias pares. La teoría dice que las impares miden 4/(πk): 1.27, 0.42, 0.25… Con 100 muestras salen 1.2734, 0.4250 y 0.2557, y ceros en las pares: casi lo mismo, cada vez un poco por encima de la teoría, por el muestreo.
 ::::

@@ -21,6 +21,9 @@ n = numel(t7), A7 = 2 * abs(fft(Y7(:, 1))) / n; fr = (0:n-1) * 20 / n;
 [~, k7] = max(A7(2:n/2)); frecuencia = fr(k7 + 1), periodo = 1 / frecuencia
 fprintf('%.4f %.4f\n', A7(k7 + 1), max(A7(3*k7-1 : 3*k7+3)))
 [~, k3] = max(A7(3*k7-1 : 3*k7+3)); fr(3*k7 - 2 + k3)
+o = odeset("RelTol", 1e-10, "AbsTol", 1e-10); [t8, Y8] = ode45(f7, (0:1199) / 20, [2.5; 0], o);
+A8 = 2 * abs(fft(Y8(:, 1))) / 1200; [~, k8] = max(A8(2:600)); fino = fr(k8 + 1), 1 / fino, A8(k8 + 1)
+[m8, j8] = max(A8(50:60)); fr(49 + j8), m8, 3 * 0.3034
 4 * sqrt(1 / 9.81) * ellipke(sin(2.5 / 2)^2), 1 / ans
 % Ejercicios
 fs = 50; t1 = (0:49) / fs; a1 = 2 * abs(fft(3 * cos(2*pi*7*t1))) / 50; [m1, k1] = max(a1(1:25)); k1 - 1, m1
