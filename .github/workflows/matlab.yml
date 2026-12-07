@@ -45,5 +45,6 @@ jobs:
             comprobaciones/*.txt
       - name: ¿Coincide MATLAB con lo guardado?
         run: |
-          git add -N datos/trazas datos/figuras comprobaciones
-          git diff --stat --exit-code datos/trazas datos/figuras comprobaciones || { echo "::error::MATLAB da otra cosa: descarga el artefacto «matlab» y guárdalo"; exit 1; }
+          # los números, con una tolerancia relativa de 1e-6 (las máquinas de GitHub no son todas
+          # iguales y las últimas cifras de un cálculo delicado cambian); todo lo demás, exacto
+          python3 herramientas/coincide.py || { echo "::error::MATLAB da otra cosa: descarga el artefacto «matlab» y guárdalo"; exit 1; }

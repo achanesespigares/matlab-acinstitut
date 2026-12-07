@@ -245,7 +245,7 @@ Julia copió la barra invertida de MATLAB, con el mismo significado, también pa
 
 ::::{div}
 :class: afondo
-7. `cond(hilb(12))` es del orden de 10¹⁶: se pierden las 16 cifras de un `double`. MATLAB avisa, *Matrix is close to singular or badly scaled*, y el error llega a 0,36 en una solución que vale 1: el resultado ya no es de fiar.
+7. `cond(hilb(12))` es del orden de 10¹⁶: se pierden las 16 cifras de un `double`. MATLAB avisa, *Matrix is close to singular or badly scaled*, y el error llega a décimas (0,36 en el MATLAB de este libro) en una solución que vale 1: el resultado ya no es de fiar.
 
-8. El de `H \ b` es más pequeño: 4 · 10⁻⁷, frente a 8 · 10⁻⁷ con la inversa. Calcular la inversa añade operaciones y redondeos, y con una matriz mal condicionada se nota.
+8. El de `H \ b` es más pequeño: 4 · 10⁻⁷, frente a 6 u 8 · 10⁻⁷ con la inversa. Calcular la inversa añade operaciones y redondeos, y con una matriz mal condicionada se nota. Tanto, que el error de la inversa **cambia de un ordenador a otro**: en las máquinas que comprueban este libro sale unas veces 7.7 · 10⁻⁷ y otras 6.0 · 10⁻⁷, según el procesador. Con una matriz así, las últimas cifras dependen hasta del orden en que el procesador hace las sumas.
 ::::
