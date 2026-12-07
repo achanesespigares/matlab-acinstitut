@@ -1,0 +1,225 @@
+{
+  "codigo": "A = [1 2; 2 4];\nr = rank(A)\nd = det(A)\nx = A \\ [3; 6]",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "A": {
+          "c": "double",
+          "tam": [
+            2,
+            2
+          ],
+          "v": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "texto": "     1     2\n     2     4\n\n"
+        }
+      },
+      "orden": [
+        "A"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "A": {
+          "c": "double",
+          "tam": [
+            2,
+            2
+          ],
+          "v": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "texto": "     1     2\n     2     4\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "A",
+        "r"
+      ],
+      "salida": "\nr =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "A": {
+          "c": "double",
+          "tam": [
+            2,
+            2
+          ],
+          "v": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "texto": "     1     2\n     2     4\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "-0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "A",
+        "r",
+        "d"
+      ],
+      "salida": "\nr =\n\n     1\n\n\nd =\n\n     0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "A": {
+          "c": "double",
+          "tam": [
+            2,
+            2
+          ],
+          "v": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "vc": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "texto": "     1     2\n     2     4\n\n"
+        },
+        "r": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "-0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "x": {
+          "c": "double",
+          "tam": [
+            2,
+            1
+          ],
+          "v": [
+            "NaN",
+            "NaN"
+          ],
+          "vc": [
+            "NaN",
+            "NaN"
+          ],
+          "texto": "   NaN\n   NaN\n\n"
+        }
+      },
+      "orden": [
+        "A",
+        "r",
+        "d",
+        "x"
+      ],
+      "salida": "\nr =\n\n     1\n\n\nd =\n\n     0\n\nWarning: Matrix is singular to working precision.\n\nx =\n\n   NaN\n   NaN\n\n"
+    }
+  ]
+}

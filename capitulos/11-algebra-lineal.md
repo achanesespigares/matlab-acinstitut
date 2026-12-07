@@ -190,11 +190,11 @@ La regla práctica: con un número de condición de 10ᵏ, se pierden unas `k` c
 | Resolver `A x = b` | `A \ b` | `np.linalg.solve(A, b)` | `A \ b` |
 | Mínimos cuadrados | `A \ b` | `np.linalg.lstsq(A, b)` | `A \ b` |
 | Inversa | `inv(A)` | `np.linalg.inv(A)` | `inv(A)` |
-| Determinante | `det(A)` | `np.linalg.det(A)` | `det(A)`, con `using LinearAlgebra` |
-| Autovalores | `eig(A)` | `np.linalg.eig(A)` | `eigen(A)` |
+| Determinante | `det(A)` | `np.linalg.det(A)` | `det(A)` |
+| Autovalores | `eig(A)` | `np.linalg.eigvals(A)` | `eigvals(A)` |
 | Número de condición | `cond(A)` | `np.linalg.cond(A)` | `cond(A)` |
 
-Julia copió la barra invertida de MATLAB, con el mismo significado. En NumPy, cada operación es una función de `np.linalg`, y el sistema cuadrado y el de mínimos cuadrados tienen funciones distintas.
+Julia copió la barra invertida de MATLAB, con el mismo significado, también para mínimos cuadrados; `det`, `eigvals` y `cond` piden antes `using LinearAlgebra`. En NumPy, cada operación es una función de `np.linalg`, y el sistema cuadrado y el de mínimos cuadrados tienen funciones distintas. Ojo con el redondeo: NumPy da el determinante de la `A` de la sección 2 como −2,9999999999999996, no −3.
 :::
 
 ## Conexiones

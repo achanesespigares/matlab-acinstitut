@@ -23,7 +23,3 @@ eig(diag([4 7 1]))
 dot([1 2 3], [3 0 -1]), acosd(dot([1 2 3], [3 0 -1]) / (norm([1 2 3]) * norm([3 0 -1])))
 H = hilb(12); c12 = cond(H), x0 = ones(12, 1); bh = H * x0;
 lastwarn(''); xh = H \ bh; err12 = max(abs(xh - x0)), [msg, id] = lastwarn
-% Tiempos, a título informativo
-M = rand(1000); bm = rand(1000, 1);
-tic; for k = 1:5, xm = M \ bm; end, t_barra = toc / 5
-tic; for k = 1:5, xm = inv(M) * bm; end, t_inv = toc / 5

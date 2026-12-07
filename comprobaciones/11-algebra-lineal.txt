@@ -227,12 +227,3 @@ id =
     'MATLAB:nearlySingularMatrix'
 
 
-t_barra =
-
-    0.0191
-
-
-t_inv =
-
-    0.0433
-
