@@ -237,7 +237,7 @@ Todos los datos de este capítulo los has escrito a mano: las notas, las alturas
 :class: afondo
 7. **La rejilla a mano.** ¿Qué dan `[X, Y] = meshgrid(1:2, 1:3)`? ¿De qué tamaño son `X` e `Y`?
 
-8. **Curvas de nivel.** Con la `Z` de la sección 7, `contour(X, Y, Z)` dibuja las curvas de nivel. ¿Qué son, y por qué salen de dos en dos?
+8. **Curvas de nivel.** Con la `Z` de la sección 7, `contour(X, Y, Z)` dibuja las curvas de nivel. ¿Qué son? ¿Por qué casi todas salen de dos en dos?
 ::::
 
 ## Solucionario
@@ -246,7 +246,7 @@ Todos los datos de este capítulo los has escrito a mano: las notas, las alturas
 
 2. Une (1, 2) con (2, 4), y (2, 4) con (3, 1): dos segmentos, uno que sube y otro que baja.
 
-3. `x` tiene 10 elementos e `y`, 9: no se pueden emparejar. MATLAB dice *Vectors must be the same length.*
+3. `x` tiene 10 elementos e `y`, 9: no se pueden emparejar. MATLAB se para con el error `MATLAB:samelen`: *Specify the coordinates as vectors or matrices of the same size, or as a vector and a matrix that share the same length in at least one dimension.*
 
 4. ```matlab
    x = linspace(0, 2*pi, 100);
@@ -261,11 +261,11 @@ Todos los datos de este capítulo los has escrito a mano: las notas, las alturas
 
 5. `histogram(d, 0.5:1:6.5)`. El 1 salió 2 veces; el 2, 1; el 3, 2; el 4, 1; el 5, 3, y el 6, 3. Lo da `h.Values` con `h = histogram(d, 0.5:1:6.5)`: `[2 1 2 1 3 3]`.
 
-6. `p.Color` es `[0 0.4470 0.7410]`, el azul, primer color de la lista de MATLAB. `q.Color` es `[0.8500 0.3250 0.0980]`, el naranja, el segundo.
+6. `p.Color` es `[0.0660 0.4430 0.7450]`, el azul, primer color de la paleta *gem*, la de serie con el tema claro. `q.Color` es `[0.8660 0.3290 0]`, el naranja, el segundo. Con el tema oscuro, que las figuras siguen desde R2025a, la paleta es otra, *glow*, y los números cambian.
 
 ::::{div}
 :class: afondo
 7. `X` es `[1 2; 1 2; 1 2]` e `Y`, `[1 1; 2 2; 3 3]`. Las dos son de 3 × 2: tantas filas como valores de y, y tantas columnas como valores de x.
 
-8. Una curva de nivel une los puntos que están a la misma altura, como en un mapa topográfico. Salen de dos en dos porque la superficie es simétrica: por cada curva de la colina, a una altura positiva, hay otra en el valle, a la misma altura con signo menos.
+8. Una curva de nivel une los puntos que están a la misma altura, como en un mapa topográfico. MATLAB elige nueve alturas, de −0.4 a 0.4 de 0.1 en 0.1 (lo dice `LevelList`). Salen de dos en dos porque la superficie es simétrica: por cada curva de la colina, a una altura positiva, hay otra en el valle, a la misma altura con signo menos. La de altura 0 va sola: es la recta x = 0, donde `Z` vale 0.
 ::::

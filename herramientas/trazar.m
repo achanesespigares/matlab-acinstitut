@@ -23,7 +23,8 @@ if exist(figuras, 'dir'), delete(fullfile(figuras, [nombre '-*.png'])); end
 if ~exist('OCTAVE_VERSION', 'builtin')
     close all force
     % un tamaño pensado para el móvil: la imagen se ve a lo ancho de la pantalla y el texto se lee
-    set(groot, 'defaultFigurePosition', [100 100 480 360]);
+    set(groot, 'defaultFigurePosition', [100 100 440 340]);
+    set(groot, 'defaultAxesFontSize', 12);
 end
 [c, hay_funciones] = instrumenta(lineas);
 if hay_funciones

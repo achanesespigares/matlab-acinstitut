@@ -1,0 +1,237 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+c =
+
+    1.0900
+    1.9400
+
+
+ans =
+
+    'o'
+
+
+ans =
+
+    'none'
+
+
+ans =
+
+    0.8660    0.3290         0
+
+
+ans =
+
+     2
+
+
+ans =
+
+     7
+
+
+ans =
+
+    1.0472
+
+
+ans =
+
+     1
+
+
+ans =
+
+     2
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+    '--'
+
+
+ans =
+
+    0.0660    0.4430    0.7450
+
+
+ans =
+
+    0.8660    0.3290         0
+
+
+ans =
+
+  1×2 cell array
+
+    {'sin(x)'}    {'cos(x)'}
+
+
+ans =
+
+    'matlab.graphics.layout.TiledChartLayout'
+
+
+ans =
+
+     8
+
+
+ans =
+
+     1     1     2     2     1     1
+
+
+ans =
+
+    3.5000    4.5000    5.5000    6.5000    7.5000    8.5000    9.5000
+
+
+ans =
+
+    50    55    63    70    72    82
+
+
+ans =
+
+    'matlab.graphics.chart.primitive.Scatter'
+
+
+ans =
+
+   150   190
+
+
+ans =
+
+    'matlab.graphics.chart.primitive.Line'
+
+
+ans =
+
+    0.5000
+
+
+ans =
+
+     1     0     0
+
+
+ans =
+
+    'matlab.graphics.axis.Axes'
+
+
+ans =
+
+    -1     1
+
+
+ans =
+
+    -2     2
+
+
+ans =
+
+    'matlab.ui.Figure'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+X =
+
+     1     2     3
+     1     2     3
+
+
+Y =
+
+     1     1     1
+     2     2     2
+
+
+ans =
+
+    17    17
+
+
+ans =
+
+    0.4273   -0.4273
+
+
+ans =
+
+    'matlab.graphics.chart.primitive.Surface'
+
+
+ans =
+
+    'matlab.graphics.illustration.ColorBar'
+
+
+ans =
+
+  Columns 1 through 7
+
+   -0.4000   -0.3000   -0.2000   -0.1000         0    0.1000    0.2000
+
+  Columns 8 through 9
+
+    0.3000    0.4000
+
+
+x =
+
+    -2    -1     0     1     2
+
+MATLAB:samelen
+Specify the coordinates as vectors or matrices of the same size, or as a vector and a matrix that share the same length in at least one dimension.
+
+ans =
+
+     2     1     2     1     3     3
+
+
+ans =
+
+    0.0660    0.4430    0.7450
+
+
+ans =
+
+    0.8660    0.3290         0
+
+
+X =
+
+     1     2
+     1     2
+     1     2
+
+
+Y =
+
+     1     1
+     2     2
+     3     3
+
