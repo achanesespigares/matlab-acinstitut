@@ -15,19 +15,19 @@ dia =
      5
 
 markdown: salida_markdown.md
-~ 426 bytes
+~ 425 bytes
 html: salida_html.html
-~ 31263 bytes
+~ 31370 bytes
 latex: salida_latex.tex
-~ 1194 bytes
+~ 1193 bytes
 pdf: salida_pdf.pdf
-~ 170660 bytes
+~ 170650 bytes
 docx: salida_docx.docx
-~ 25428 bytes
+~ 25430 bytes
 m: salida_m.m
-~ 234 bytes
+~ 233 bytes
 ipynb: salida_ipynb.ipynb
-~ 193327 bytes
+~ 193335 bytes
 # Temperaturas de una semana
 
 Las máximas de cada día, en grados.
@@ -57,7 +57,8 @@ dia = 5
 # La gráfica
 ```matlab
 plot(t, "-o")
-xlabel("Día"), ylabel("°C")
+xlabel("Día")
+ylabel("°C")
 ```
 
 ![figure_0.png](salida_markdown_media/figure_0.png)
@@ -72,7 +73,8 @@ media = mean(t)
 %% La gráfica
 
 plot(t, "-o")
-xlabel("Día"), ylabel("°C")
+xlabel("Día")
+ylabel("°C")
 
 ans =
 
@@ -106,7 +108,8 @@ media = mean(t)
 %%
 %[text] ## La gráfica
 plot(t, "-o")
-xlabel("Día"), ylabel("°C")
+xlabel("Día")
+ylabel("°C")
 
 %[appendix]{"version":"1.0"}
 %---

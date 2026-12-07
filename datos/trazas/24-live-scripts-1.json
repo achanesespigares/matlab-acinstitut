@@ -1,5 +1,5 @@
 {
-  "codigo": "%[text] # Temperaturas de una semana\n%[text] Las máximas de cada día, en grados.\nt = [14 16 15 19 21 18 17];\n%%\n%[text] ## La media y el día más caluroso\nmedia = mean(t)\n[maxima, dia] = max(t)\n%%\n%[text] ## La gráfica\nplot(t, \"-o\")\nxlabel(\"Día\"), ylabel(\"°C\")",
+  "codigo": "%[text] # Temperaturas de una semana\n%[text] Las máximas de cada día, en grados.\nt = [14 16 15 19 21 18 17];\n%%\n%[text] ## La media y el día más caluroso\nmedia = mean(t)\n[maxima, dia] = max(t)\n%%\n%[text] ## La gráfica\nplot(t, \"-o\")\nxlabel(\"Día\")\nylabel(\"°C\")",
   "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
   "pasos": [
     {
@@ -340,6 +340,88 @@
       ],
       "salida": "\nmedia =\n\n   17.1429\n\n\nmaxima =\n\n    21\n\n\ndia =\n\n     5\n\n",
       "figura": "24-live-scripts-1-6.png"
+    },
+    {
+      "tipo": "linea",
+      "linea": 12,
+      "estado": {
+        "t": {
+          "c": "double",
+          "tam": [
+            1,
+            7
+          ],
+          "v": [
+            "14",
+            "16",
+            "15",
+            "19",
+            "21",
+            "18",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "16",
+            "15",
+            "19",
+            "21",
+            "18",
+            "17"
+          ],
+          "texto": "    14    16    15    19    21    18    17\n\n"
+        },
+        "media": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "17.142857142857142"
+          ],
+          "vc": [
+            "17.1429"
+          ],
+          "texto": "   17.1429\n\n"
+        },
+        "dia": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        },
+        "maxima": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "21"
+          ],
+          "vc": [
+            "21"
+          ],
+          "texto": "    21\n\n"
+        }
+      },
+      "orden": [
+        "t",
+        "media",
+        "dia",
+        "maxima"
+      ],
+      "salida": "\nmedia =\n\n   17.1429\n\n\nmaxima =\n\n    21\n\n\ndia =\n\n     5\n\n",
+      "figura": "24-live-scripts-1-7.png"
     }
   ]
 }
