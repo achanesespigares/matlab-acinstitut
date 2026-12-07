@@ -14,5 +14,6 @@ zumbido = 0.2 * sin(2*pi*50*t) + 0.1 * sin(2*pi*150*t);
 rng(26)
 siseo = 0.05 * randn(size(t));
 x = melodia + zumbido + siseo;
+if ~isfolder("datos"), mkdir("datos"); end
 audiowrite("datos/grabacion.wav", x, fs);
 audiowrite("datos/melodia.wav", melodia, fs);
