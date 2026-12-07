@@ -486,7 +486,7 @@ function dibujaTraza(el, C, D, archivo) {
     if (v.c === "char" && v.tam.length === 2) return "una matriz de caracteres de " + v.tam[0] + " filas y " + v.tam[1] + " columnas, con un texto en cada fila: " + v.v.map(f => code("'" + f + "'")).join(", ") + deTexto;
     if (v.c === "string" && esEscalar(v)) return "un " + code("string") + ", " + code(corto(v)) + deTexto;
     if (v.c === "logical" && esEscalar(v)) return "un valor " + code("logical") + " que vale " + code(v.v[0]) + (v.v[0] === "1" ? ", verdadero" : ", falso");
-    if (esEscalar(v)) return "un " + code(v.c) + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
+    if (esEscalar(v)) return "un " + code(v.c) + ((v.v || []).some(x => /\di$/.test(x)) ? " <b>complejo</b>" : "") + " que vale " + code(corto(v)) + (masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + dicho;
     const n = numel(v), de = " (" + code(v.c) + ", " + tamTxt(v) + ")" + (dicho ? ". Cada casilla es " + CLASES[v.c].replace(/^un /, "un ") : "");
     if (n === 0) return "un vector vacío, sin ningún elemento" + de;
     const l = lista(v), conLista = l ? ", " + code(l) : "";
@@ -838,6 +838,7 @@ function dibujaTraza(el, C, D, archivo) {
         const fuera = (b.campos || []).filter(c => !(v.campos || []).includes(c)), dentro = (v.campos || []).filter(c => !(b.campos || []).includes(c));
         txt = code(n) + (fuera.length ? " pierde " + (fuera.length === 1 ? "el campo " : "los campos ") + fuera.map(code).join(", ") : "") + (fuera.length && dentro.length ? " y " : "") + (dentro.length ? " gana " + (dentro.length === 1 ? "el campo " : "los campos ") + dentro.map(code).join(", ") : "") + ": ahora es " + quees(v) + ".";
       }
+      else if (!igual(b, v) && !esEscalar(v) && dice(b) === dice(v) && /^\d+×\d+$/.test(dice(v))) txt = code(n) + " cambia por dentro: sigue teniendo " + dice(v) + " casillas, pero con valores nuevos.";
       else if (!igual(b, v)) txt = code(n) + " valía " + code(dice(b)) + " y ahora vale " + code(dice(v)) + (esEscalar(v) && masCifras(v) ? " (lo guardado, con todas sus cifras, es " + code(v.v[0]) + ")" : "") + (b.c !== v.c ? ", y su clase pasa de " + code(b.c) + " a " + code(v.c) : "") + ".";
       else txt = code(n) + " recibe " + code(corto(v)) + ", el valor que ya tenía: la memoria no cambia.";
     } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
