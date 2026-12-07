@@ -26,6 +26,23 @@ elseif isstring(x)
     for i = 1:n
         if ismissing(x(i)), d.v{i} = '<missing>'; else, d.v{i} = char(x(i)); end
     end
+elseif isa(x, 'categorical')
+    % cada casilla, con el nombre de su categoría
+    d.v = cellstr(x(1:n));
+    d.v = d.v(:)';
+elseif isa(x, 'datetime') || isa(x, 'duration')
+    d.v = cellstr(string(x(1:n)));
+    d.v = d.v(:)';
+elseif isa(x, 'table') && nivel <= 3
+    % una tabla: el nombre de cada variable (columna) y la columna entera, descrita (hasta 50 filas)
+    d.cols = x.Properties.VariableNames;
+    m = min(height(x), 50);
+    d.el = cell(1, width(x));
+    for j = 1:width(x)
+        col = x.(j);
+        d.el{j} = describe__(col(1:m, :), nivel + 1);
+    end
+    if ~isempty(x.Properties.RowNames), d.filas = x.Properties.RowNames(1:m)'; end
 elseif iscell(x) && nivel <= 3
     % cada casilla, en orden de columnas
     m = min(numel(x), 50);
