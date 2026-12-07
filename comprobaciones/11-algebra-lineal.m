@@ -24,4 +24,4 @@ eig(diag([4 7 1]))
 dot([1 2 3], [3 0 -1]), acosd(dot([1 2 3], [3 0 -1]) / (norm([1 2 3]) * norm([3 0 -1])))
 % con hilb(12), cond, el error y el RCOND del aviso cambian de una máquina a otra: solo su orden y el aviso
 H = hilb(12); c12 = cond(H); orden_c12 = floor(log10(c12)), x0 = ones(12, 1); bh = H * x0;
-lastwarn(''); xh = H \ bh; err12 = max(abs(xh - x0)); orden_err12 = floor(log10(err12)), [~, id] = lastwarn
+aviso = evalc('xh = H \ bh;'); avisa_casi_singular = contains(aviso, 'Matrix is close to singular or badly scaled'), err12 = max(abs(xh - x0)); orden_err12 = floor(log10(err12))
