@@ -801,7 +801,16 @@ function dibujaTraza(el, C, D, archivo) {
       else {
         const cambiadas = (v.v || []).map((x, i) => x !== b.v[i] ? i + 1 : 0).filter(Boolean);
         const enMat = cambiadas.map(k => "(" + sub(v, k) + ")");
-        if (esMascara(asigCas[2], ant)) txt = "Se asigna a las casillas de " + code(n) + " que marca la máscara " + code(asigCas[2]) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + ".";
+        const res = resuelve(asigCas[2], ant);
+        if (res && cambiadas.length <= 1) {
+          // índices con variables (k, k + 1, i, j): qué casilla es, con los valores de ahora
+          const lin = res.nums.length === 1 ? res.nums[0] : res.nums.length === 2 ? (res.nums[1] - 1) * v.tam[0] + res.nums[0] : 0;
+          const val = lin && v.v && v.v[lin - 1] !== undefined ? (v.v[lin - 1].length <= 7 ? v.v[lin - 1] : v.vc[lin - 1]) : null;
+          txt = (cambiadas.length ? "Cambia la casilla " : "Se asigna a la casilla ") + code("(" + asigCas[2].trim() + ")") + " de " + code(n) + ", que es la " + code("(" + res.nums.join(", ") + ")") + " porque " + res.vars.map(([x, y]) => code(x) + " vale " + code(y)).join(" y ") +
+            (val === null ? "" : cambiadas.length ? ": ahora vale " + code(val) : ": recibe " + code(val) + ", el valor que ya tenía, así que no cambia nada") + (cambiadas.length ? "; las demás siguen igual." : ".");
+        }
+        else if (!cambiadas.length) txt = "Se asigna a " + code(n + "(" + asigCas[2] + ")") + " el valor que ya tenía: " + code(n) + " no cambia.";
+        else if (esMascara(asigCas[2], ant)) txt = "Se asigna a las casillas de " + code(n) + " que marca la máscara " + code(asigCas[2]) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + ".";
         else if (trozo(asigCas[2]) && !trozo(asigCas[2]).una) txt = "Se asigna a " + trozo(asigCas[2]).txt + " de " + code(n) + ": " + (cambiadas.length === 1 ? "cambia la casilla " + code(enMat[0]) : "cambian las casillas " + enMat.slice(0, -1).map(code).join(", ") + " y " + code(enMat[enMat.length - 1])) + "; las demás siguen igual.";
         else if (trozo(asigCas[2])) txt = "Cambia " + trozo(asigCas[2]).txt + " de " + code(n) + "; las demás siguen igual.";
         else if (cambiadas.length > 1) txt = "Cambian las casillas " + code("(" + cambiadas.join(", ") + ")") + " de " + code(n) + "; las demás siguen igual.";
@@ -864,6 +873,25 @@ function dibujaTraza(el, C, D, archivo) {
   const unNum = x => /^(\d+|end(\s*-\s*\d+)?)$/.test(x);
   const unNombre = x => /^"[^"]*"$/.test(x), variosNombres = x => /^\[\s*("[^"]*"\s*)+\]$/.test(x);
   // qué trozo de una matriz nombran «r, c»
+  // un índice hecho de variables escalares y números (k, k + 1, i, j): sus valores ahora
+  function resuelve(i, ant) {
+    const partes = argsTop(i), nums = [], vars = [];
+    for (const t of partes) {
+      if (!/^[\w\s+\-*]+$/.test(t) || /\bend\b/.test(t)) return null;
+      let mal = false;
+      const ex = t.replace(/\b([A-Za-z]\w*)\b/g, (m, x) => {
+        const w = ant[x];
+        if (!w || !esEscalar(w) || !w.v || !/^-?\d+$/.test(w.v[0])) { mal = true; return "0"; }
+        if (!vars.some(z => z[0] === x)) vars.push([x, w.v[0]]);
+        return "(" + w.v[0] + ")";
+      });
+      if (mal) return null;
+      const r = Function("return (" + ex + ")")();
+      if (!Number.isInteger(r) || r < 1) return null;
+      nums.push(r);
+    }
+    return vars.length && nums.length <= 2 ? { nums, vars } : null;
+  }
   function trozo(i) {
     const d = dosIndices(i); if (!d) return null;
     const [r, c] = d;
