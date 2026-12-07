@@ -41,11 +41,18 @@ def bloques(texto):
 def main(archivos):
     destino = RAIZ / "programas"
     destino.mkdir(exist_ok=True)
-    escritos = []
+    escritos, clases = [], []
     for ruta in archivos:
         previo = None
         for clase, contenido in bloques(pathlib.Path(ruta).read_text(encoding="utf-8")):
             if clase == "codigo":
+                # una clase (classdef) va a clases/Nombre.m, donde MATLAB la encuentra; no es un programa
+                m = re.match(r"\s*classdef\s+(?:\([^)]*\)\s*)?(\w+)", contenido)
+                if m:
+                    (RAIZ / "clases").mkdir(exist_ok=True)
+                    (RAIZ / "clases" / f"{m.group(1)}.m").write_text(contenido.rstrip("\n") + "\n", encoding="utf-8")
+                    clases.append(m.group(1))
+                    continue
                 previo = contenido
                 continue
             datos = json.loads(contenido or "{}")
@@ -58,6 +65,8 @@ def main(archivos):
             escritos.append(nombre)
             previo = None
     print("Programas:", ", ".join(escritos) if escritos else "ninguno")
+    if clases:
+        print("Clases:", ", ".join(clases))
 
 
 if __name__ == "__main__":

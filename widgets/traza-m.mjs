@@ -253,6 +253,10 @@ const ESTILOS_M = `
 .tz .campo > .nomc::before{ content:"."; color:var(--banda); }
 .tz .campo.cambia > .nomc{ color:var(--acento); }
 .tz .fichas{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.tz .ficha.obj{ border-left-color:var(--acento); }
+.tz .ficha.obj > .clase{ font:600 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--acento); }
+.tz .ficha.obj.handle{ border-style:solid; border-left-style:double; border-left-width:7px; }
+.tz .mismo{ font:600 12px/1.3 var(--mono); color:#fff; background:var(--acento); padding:3px 8px; align-self:flex-start; }
 /* una tabla: cabecera con el nombre de cada variable, una fila por observación */
 .tz .tabla-m{ overflow-x:auto; max-width:100%; }
 .tz table.tm{ border-collapse:collapse; font:500 13.5px/1.25 var(--mono); }
@@ -426,6 +430,11 @@ function dibujaTraza(el, C, D) {
       const cs = (v.cols || []).map(code), lc = cs.length > 1 ? cs.slice(0, -1).join(", ") + (/^[yi]/i.test((v.cols || []).slice(-1)[0]) ? " e " : " y ") + cs[cs.length - 1] : cs[0] || "";
       return "una tabla de " + v.tam[0] + (v.tam[0] === 1 ? " fila" : " filas") + " y " + v.tam[1] + (v.tam[1] === 1 ? " variable" : " variables") + (cs.length ? ", " + lc : "") + (dicho ? " (" + CLASES.table + ")" : "");
     }
+    if (v.objeto) {
+      const ps = (v.campos || []).map(code), lp = ps.length > 1 ? ps.slice(0, -1).join(", ") + (/^[yi]/i.test(v.campos.slice(-1)[0]) ? " e " : " y ") + ps[ps.length - 1] : ps[0] || "";
+      return "un objeto de la clase " + code(v.c) + (v.handle ? ", de tipo " + code("handle") : "") + (ps.length ? ", con " + (ps.length === 1 ? "la propiedad " : "las propiedades ") + lp + ": " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") : "") +
+        (v.mismo ? ". Es <b>el mismo objeto</b> que " + code(v.mismo) + ": no se ha copiado, son dos nombres para él" : "");
+    }
     if (v.c === "dictionary") return "un " + code("dictionary") + ", un diccionario que guarda parejas de clave y valor: " + code(v.texto.replace(/\s+/g, " ").replace(/^.*?entries?:\s*/, "").trim());
     if (v.c === "cell") return numel(v) === 0 ? "una celda vacía, de " + tamTxt(v) + deTexto
       : "una celda de " + tamTxt(v) + ", con " + numel(v) + (numel(v) === 1 ? " casilla" : " casillas") + (numel(v) <= 6 ? ", " + code(dice(v)) : "") + deTexto;
@@ -552,6 +561,12 @@ function dibujaTraza(el, C, D) {
     } else if (leeCampo && !leeCampo[3] && ant[leeCampo[2]] && ant[leeCampo[2]].c === "table") {
       const v = est[leeCampo[1]];
       txt = "Se lee la columna " + code(leeCampo[4]) + " de la tabla " + code(leeCampo[2]) + ", entera, y se guarda en " + code(leeCampo[1]) + ": " + quees(v) + ". Con un punto, sale el contenido de la columna, no otra tabla.";
+    } else if (asigCampo && !asigCampo[2] && asigCampo[3] && (est[asigCampo[1]] || {}).objeto) {
+      const n = asigCampo[1], c = asigCampo[3], v = est[n], b = ant[n] || {};
+      const i = (v.campos || []).indexOf(c), j = (b.campos || []).indexOf(c);
+      const cambiadas = (v.campos || []).filter((cc, k) => cc !== c && !igual(v.el[k], (b.el || [])[(b.campos || []).indexOf(cc)]));
+      txt = "Se cambia la propiedad " + code(n + "." + c) + ": valía " + code(j >= 0 ? dice(b.el[j]) : "") + " y ahora vale " + code(i >= 0 ? dice(v.el[i]) : "") + "." +
+        (cambiadas.length ? " Y con ella cambia " + cambiadas.map(cc => code(n + "." + cc) + ", que ahora vale " + code(dice(v.el[v.campos.indexOf(cc)]))).join(", ") + ": es una propiedad que se calcula a partir de las otras." : "");
     } else if (asigCampo && est[asigCampo[1]]) {
       const n = asigCampo[1], k = asigCampo[2] ? +asigCampo[2] : 0, v = est[n], b = ant[n];
       const c = asigCampo[3] || (est[asigCampo[4]] && est[asigCampo[4]].v ? est[asigCampo[4]].v[0] : asigCampo[4]);
@@ -590,7 +605,8 @@ function dibujaTraza(el, C, D) {
       else if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
       else if (!b && /^[A-Za-z]\w*\s*=\s*[A-Za-z]\w*\s*;?$/.test(lt) && ant[lt.split("=")[1].replace(";", "").trim()]) {
         const m = lt.split("=")[1].replace(";", "").trim();
-        txt = "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
+        txt = v.handle && v.mismo === m ? "Se crea " + code(n) + ", pero <b>no es una copia</b>: con un objeto " + code("handle") + ", " + code(n + " = " + m) + " le da otro nombre al mismo objeto. Lo que se le haga desde " + code(m) + " se verá desde " + code(n) + ", y al revés."
+          : "Se crea " + code(n) + ", una <b>copia</b> de " + code(m) + ": " + quees(v) + ". Desde ahora son dos variables distintas, cada una con lo suyo.";
       }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
@@ -599,6 +615,14 @@ function dibujaTraza(el, C, D) {
         if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
       }
       else if (!igual(b, v) && !esEscalar(v) && v.c !== "char" && !igual(b.tam, v.tam)) txt = code(n) + " pasa de " + tamTxt(b) + " a " + tamTxt(v) + ": ahora es " + code(dice(v)) + ".";
+      else if (b.objeto && v.objeto && b.c === v.c) {
+        const cs = (v.campos || []).filter((c, i) => !igual(v.el[i], b.el[(b.campos || []).indexOf(c)]));
+        const met = lt.match(/=\s*(?:([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\(|([A-Za-z]\w*)\s*\(\s*([A-Za-z]\w*)\s*[,)])/);
+        const metodo = met ? (met[2] || met[3]) : null;
+        txt = (metodo && metodo !== v.c ? "El método " + code(metodo) + " devuelve " + code(n) + " cambiado, y se guarda encima: " : "") +
+          (cs.length ? cs.map(c => { const i = v.campos.indexOf(c), j = b.campos.indexOf(c); return "la propiedad " + code(n + "." + c) + " pasa de " + code(dice(b.el[j])) + " a " + code(dice(v.el[i])); }).join("; ") + "." : code(n) + " no cambia.");
+        txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+      }
       else if (b.c === "struct" && v.c === "struct" && esEscalar(b) && esEscalar(v) && !igual(b.campos, v.campos)) {
         const fuera = (b.campos || []).filter(c => !(v.campos || []).includes(c)), dentro = (v.campos || []).filter(c => !(b.campos || []).includes(c));
         txt = code(n) + (fuera.length ? " pierde " + (fuera.length === 1 ? "el campo " : "los campos ") + fuera.map(code).join(", ") : "") + (fuera.length && dentro.length ? " y " : "") + (dentro.length ? " gana " + (dentro.length === 1 ? "el campo " : "los campos ") + dentro.map(code).join(", ") : "") + ": ahora es " + quees(v) + ".";
@@ -642,6 +666,17 @@ function dibujaTraza(el, C, D) {
       txt = code("fclose") + " cierra el archivo y lo deja guardado en el disco. Devuelve un 0 si todo ha ido bien, y como la línea no le da nombre, va a " + code("ans") + ".";
     } else if (nuevas.includes("ans") || cambian.includes("ans")) {
       txt = "La línea no da nombre al resultado, así que MATLAB lo guarda en " + code("ans") + " (de <i>answer</i>): " + quees(est.ans) + ".";
+      const mm = lt.match(/^([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\(/);
+      if (mm && est[mm[1]] && est[mm[1]].objeto && !est[mm[1]].handle && est.ans.objeto)
+        txt += " Ojo: " + code(mm[1]) + " <b>no cambia</b>. En una clase de valor, el método " + code(mm[2]) + " devuelve un objeto nuevo, y si no se guarda, el cambio se queda en " + code("ans") + ". Para que se quede en " + code(mm[1]) + ", hay que escribir " + code(mm[1] + " = " + lt.replace(/;\s*$/, "")) + ".";
+    } else if (cambian.length && cambian.every(n => est[n].handle)) {
+      // un método de un objeto handle lo cambia por dentro: se ve desde todos sus nombres
+      const quien = lt.match(/^(?:([A-Za-z]\w*)\s*\(\s*([A-Za-z]\w*)|([A-Za-z]\w*)\.([A-Za-z]\w*)\s*\()/);
+      const metodo = quien ? quien[1] || quien[4] : "el método", obj = quien ? quien[2] || quien[3] : cambian[0];
+      const props = n => { const v = est[n], b = ant[n]; return (v.campos || []).filter((c, i) => !igual(v.el[i], b.el[b.campos.indexOf(c)])).map(c => code(n + "." + c) + " pasa de " + code(dice(b.el[b.campos.indexOf(c)])) + " a " + code(dice(est[n].el[est[n].campos.indexOf(c)]))); };
+      const otros = cambian.filter(n => n !== obj);
+      txt = code(metodo) + " cambia el objeto <b>por dentro</b>, sin devolver nada: " + props(obj).join("; ") + "." +
+        (otros.length ? " Y " + otros.map(code).join(" y ") + (otros.length === 1 ? " cambia" : " cambian") + " igual, porque " + (otros.length === 1 ? "es" : "son") + " el mismo objeto: " + otros.map(n => props(n).join("; ")).join("; ") + "." : "");
     } else if (/^[A-Za-z]\w*$/.test(lt) && est[lt]) {
       txt = "Escribir solo el nombre de una variable enseña su valor. La memoria no cambia.";
     } else if (nuevas.length || cambian.length) {
@@ -700,6 +735,7 @@ function dibujaTraza(el, C, D) {
   const matLit = v => v.vc && v.tam.length === 2 && v.tam[0] > 1 && v.tam[1] > 1 && v.tam[0] <= 5 && v.tam[1] <= 6 && v.v
     ? "[" + Array.from({ length: v.tam[0] }, (_, i) => Array.from({ length: v.tam[1] }, (_, j) => { const k = i + j * v.tam[0]; return v.v[k].length <= 7 ? v.v[k] : v.vc[k]; }).join(" ")).join("; ") + "]" : null;
   const dice = v => v.c === "cell" ? (v.el && numel(v) <= 6 && v.el.length === numel(v) ? "{" + v.el.map(dice).join(v.tam[0] > 1 && v.tam[1] === 1 ? "; " : ", ") + "}" : "una celda de " + tamTxt(v))
+    : v.objeto ? "un objeto " + v.c
     : v.c === "table" ? "una tabla de " + tamTxt(v)
     : v.c === "categorical" && v.v ? (esEscalar(v) ? v.v[0] : "[" + v.v.join(" ") + "]")
     : v.c === "struct" ? (esEscalar(v) ? "una estructura con " + (v.campos || []).length + " campos" : "un vector de " + numel(v) + " estructuras")
@@ -765,6 +801,14 @@ function dibujaTraza(el, C, D) {
     }
     return ficha(v, a && a.c === "struct" && esEscalar(a) ? a : null, "", false);
   }
+  // Un objeto: una ficha con el nombre de su clase y sus propiedades; si es handle, se dice, y si
+  // otra variable es el mismo objeto, se marca
+  function objeto(v, a) {
+    const ac = a && a.objeto && a.c === v.c ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
+    return (v.mismo ? '<span class="mismo">el mismo objeto que ' + esc(v.mismo) + "</span>" : "") +
+      '<div class="ficha obj' + (v.handle ? " handle" : "") + '"><span class="clase">' + esc(v.c) + (v.handle ? " · handle" : "") + "</span>" +
+      (v.campos || []).map((c, i) => { const x = v.el[i], b = ac && ac[c]; return '<div class="campo' + (ac && !igual(b, x) ? " cambia" : "") + '"><span class="nomc">' + esc(c) + "</span>" + valor(x, b) + "</div>"; }).join("") + "</div>";
+  }
   function ficha(v, a, idx, cambia) {
     const ac = a ? Object.fromEntries((a.campos || []).map((c, i) => [c, a.el[i]])) : null;
     return '<div class="ficha' + (cambia ? " cambia" : "") + '">' + (idx ? '<span class="idx">' + idx + "</span>" : "") +
@@ -804,6 +848,7 @@ function dibujaTraza(el, C, D) {
   }
 
   function valor(v, a) {
+    if (v.objeto) return objeto(v, a);
     if (v.c === "table") return tabla(v, a);
     if (v.c === "cell") return celda(v, a);
     if (v.c === "struct") return estructura(v, a);

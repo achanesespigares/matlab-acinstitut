@@ -12,4 +12,16 @@ est = struct();
 for i = 1:numel(orden)
     est.(orden{i}) = describe__(valores{strcmp(nombres, orden{i})});
 end
+% dos variables con el mismo objeto handle: la segunda apunta al nombre de la primera (mismo)
+for i = 2:numel(orden)
+    x = valores{strcmp(nombres, orden{i})};
+    if ~(isa(x, 'handle') && isscalar(x)), continue, end
+    for j = 1:i - 1
+        y = valores{strcmp(nombres, orden{j})};
+        if isa(y, 'handle') && isscalar(y) && strcmp(class(x), class(y)) && eq(x, y)
+            est.(orden{i}).mismo = orden{j};
+            break
+        end
+    end
+end
 end

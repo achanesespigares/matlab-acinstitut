@@ -43,6 +43,19 @@ elseif isa(x, 'table') && nivel <= 3
         d.el{j} = describe__(col(1:m, :), nivel + 1);
     end
     if ~isempty(x.Properties.RowNames), d.filas = x.Properties.RowNames(1:m)'; end
+elseif isobject(x) && isscalar(x) && ~isa(x, 'dictionary') && nivel <= 3 && ~isempty(properties(x))
+    % un objeto de una clase: el valor de cada propiedad pública, como los campos de una estructura
+    d.campos = properties(x)';
+    d.el = cell(1, numel(d.campos));
+    for i = 1:numel(d.campos)
+        try
+            d.el{i} = describe__(x.(d.campos{i}), nivel + 1);
+        catch
+            d.el{i} = struct('c', '?', 'tam', [0 0], 'texto', '');
+        end
+    end
+    d.objeto = 1;
+    if isa(x, 'handle'), d.handle = 1; end
 elseif iscell(x) && nivel <= 3
     % cada casilla, en orden de columnas
     m = min(numel(x), 50);

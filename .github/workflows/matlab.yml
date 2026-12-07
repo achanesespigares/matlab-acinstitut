@@ -17,15 +17,16 @@ jobs:
       - name: Sacar los programas de los capítulos
         run: |
           python3 herramientas/extraer.py
-          git add -N programas
-          git diff --stat --exit-code programas || { echo "::error::programas/ no está al día con los capítulos"; exit 1; }
+          mkdir -p clases
+          git add -N programas clases
+          git diff --stat --exit-code programas clases || { echo "::error::programas/ o clases/ no están al día con los capítulos"; exit 1; }
       - uses: matlab-actions/setup-matlab@v3
         with:
           release: R2026b
       - name: Trazar y comprobar con MATLAB
         uses: matlab-actions/run-command@v3
         with:
-          command: addpath('herramientas'); trazar_todo; comprobar_todo
+          command: addpath('herramientas'); addpath('clases'); trazar_todo; comprobar_todo
       - uses: actions/upload-artifact@v4
         if: always()
         with:
