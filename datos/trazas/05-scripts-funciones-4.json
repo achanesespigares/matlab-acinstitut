@@ -1,0 +1,578 @@
+{
+  "codigo": "texto = califica(9.5)\ntexto = califica(4)\n\nfunction t = califica(n)\n    if n >= 9\n        t = 'excelente';\n        return\n    end\n    if n >= 5\n        t = 'aprobado';\n    else\n        t = 'suspenso';\n    end\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 4,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9.5"
+              ],
+              "vc": [
+                "9.5000"
+              ],
+              "texto": "    9.5000\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 5,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "1"
+        ],
+        "vc": [
+          "1"
+        ],
+        "texto": "   1\n\n"
+      },
+      "cumple": 1,
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9.5"
+              ],
+              "vc": [
+                "9.5000"
+              ],
+              "texto": "    9.5000\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9.5"
+              ],
+              "vc": [
+                "9.5000"
+              ],
+              "texto": "    9.5000\n\n"
+            },
+            "t": {
+              "c": "char",
+              "tam": [
+                1,
+                9
+              ],
+              "v": [
+                "excelente"
+              ],
+              "texto": "excelente\n"
+            }
+          },
+          "orden": [
+            "n",
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 7,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "salidas": [
+        "t"
+      ],
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "9.5"
+              ],
+              "vc": [
+                "9.5000"
+              ],
+              "texto": "    9.5000\n\n"
+            },
+            "t": {
+              "c": "char",
+              "tam": [
+                1,
+                9
+              ],
+              "v": [
+                "excelente"
+              ],
+              "texto": "excelente\n"
+            }
+          },
+          "orden": [
+            "n",
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 4,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 5,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "condicion",
+      "linea": 9,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "valor": {
+        "c": "logical",
+        "tam": [
+          1,
+          1
+        ],
+        "v": [
+          "0"
+        ],
+        "vc": [
+          "0"
+        ],
+        "texto": "   0\n\n"
+      },
+      "cumple": 0,
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 12,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "t": {
+              "c": "char",
+              "tam": [
+                1,
+                8
+              ],
+              "v": [
+                "suspenso"
+              ],
+              "texto": "suspenso\n"
+            }
+          },
+          "orden": [
+            "n",
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 14,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            9
+          ],
+          "v": [
+            "excelente"
+          ],
+          "texto": "excelente\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n",
+      "salidas": [
+        "t"
+      ],
+      "marcos": [
+        {
+          "nombre": "califica",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "n": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "t": {
+              "c": "char",
+              "tam": [
+                1,
+                8
+              ],
+              "v": [
+                "suspenso"
+              ],
+              "texto": "suspenso\n"
+            }
+          },
+          "orden": [
+            "n",
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "texto": {
+          "c": "char",
+          "tam": [
+            1,
+            8
+          ],
+          "v": [
+            "suspenso"
+          ],
+          "texto": "suspenso\n"
+        }
+      },
+      "orden": [
+        "texto"
+      ],
+      "salida": "\ntexto =\n\n    'excelente'\n\n\ntexto =\n\n    'suspenso'\n\n"
+    }
+  ]
+}

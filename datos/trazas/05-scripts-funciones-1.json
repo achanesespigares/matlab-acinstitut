@@ -1,0 +1,418 @@
+{
+  "codigo": "notas = [7 5 9 8];\nm = media(notas)\n\nfunction m = media(v)\n    total = sum(v);\n    m = total / numel(v);\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 4,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "media",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "texto": "     7     5     9     8\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "media",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "texto": "     7     5     9     8\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "29"
+              ],
+              "vc": [
+                "29"
+              ],
+              "texto": "    29\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "total"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "media",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "texto": "     7     5     9     8\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "29"
+              ],
+              "vc": [
+                "29"
+              ],
+              "texto": "    29\n\n"
+            },
+            "m": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7.25"
+              ],
+              "vc": [
+                "7.2500"
+              ],
+              "texto": "    7.2500\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "total",
+            "m"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 7,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "salidas": [
+        "m"
+      ],
+      "marcos": [
+        {
+          "nombre": "media",
+          "linea": 4,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                4
+              ],
+              "v": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "vc": [
+                "7",
+                "5",
+                "9",
+                "8"
+              ],
+              "texto": "     7     5     9     8\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "29"
+              ],
+              "vc": [
+                "29"
+              ],
+              "texto": "    29\n\n"
+            },
+            "m": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "7.25"
+              ],
+              "vc": [
+                "7.2500"
+              ],
+              "texto": "    7.2500\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "total",
+            "m"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            4
+          ],
+          "v": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "vc": [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          "texto": "     7     5     9     8\n\n"
+        },
+        "m": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "7.25"
+          ],
+          "vc": [
+            "7.2500"
+          ],
+          "texto": "    7.2500\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "m"
+      ],
+      "salida": "\nm =\n\n    7.2500\n\n"
+    }
+  ]
+}

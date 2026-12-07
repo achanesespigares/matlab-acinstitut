@@ -1,0 +1,161 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+m =
+
+    7.2500
+
+
+d =
+
+     6
+
+
+total =
+
+   100
+
+
+alto =
+
+    23
+
+
+bajo =
+
+    11
+
+
+solo =
+
+    23
+
+
+valor =
+
+    23
+
+
+donde =
+
+     4
+
+
+donde2 =
+
+     4
+
+nargout = 2
+nargout = 1
+nargout = 0
+
+texto =
+
+    'excelente'
+
+
+texto =
+
+    'suspenso'
+
+
+nuevas =
+
+     5     7     9
+
+
+notas2 =
+
+     4     6     8
+
+MATLAB:unassignedOutputs
+Output argument "t" (and possibly others) not assigned a value in the execution with "c__05_scripts_funciones>sin_salida" function.
+MATLAB:minrhs
+Not enough input arguments.
+MATLAB:minrhs
+Not enough input arguments.
+media
+    55
+
+
+a =
+
+     6
+
+
+b =
+
+    16
+
+MATLAB:validators:mustBePositive
+Invalid argument at position 1. Value must be positive.
+MATLAB:validators:mustBePositive
+Invalid argument at position 2. Value must be positive.
+MATLAB:validation:IncompatibleSize
+Invalid argument at position 1. Value must be a scalar.
+
+ans =
+
+     8
+
+  <strong>cubo</strong>  El cubo de un número.
+    v = cubo(x) devuelve x elevado a 3.
+
+
+ans =
+
+    20
+
+MATLAB:UndefinedFunction
+
+ans =
+
+   212
+
+
+ans =
+
+   98.6000
+
+
+y =
+
+    15
+
+
+s =
+
+     9
+
+
+p =
+
+    24
+
+
+s =
+
+     9
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+    'logical'
+
+Hola, mundo
+Hola, Ana
+Hola, mundo
+Hola, Ana

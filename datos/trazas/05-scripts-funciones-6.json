@@ -1,0 +1,528 @@
+{
+  "codigo": "a = area(3, 2)\nb = area(4)\nc = area(-1, 2)\n\nfunction A = area(base, altura)\n    arguments\n        base (1,1) double {mustBePositive}\n        altura (1,1) double {mustBePositive} = base\n    end\n    A = base * altura;\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            "A": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 11,
+      "estado": {},
+      "orden": [],
+      "salida": "",
+      "salidas": [
+        "A"
+      ],
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 1,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            "A": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na =\n\n     6\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na =\n\n     6\n\n",
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na =\n\n     6\n\n",
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "A": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "16"
+              ],
+              "vc": [
+                "16"
+              ],
+              "texto": "    16\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 11,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na =\n\n     6\n\n",
+      "salidas": [
+        "A"
+      ],
+      "marcos": [
+        {
+          "nombre": "area",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "base": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "altura": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            "A": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "16"
+              ],
+              "vc": [
+                "16"
+              ],
+              "texto": "    16\n\n"
+            }
+          },
+          "orden": [
+            "base",
+            "altura",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "b": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "16"
+          ],
+          "vc": [
+            "16"
+          ],
+          "texto": "    16\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": "\na =\n\n     6\n\n\nb =\n\n    16\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "b": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "16"
+          ],
+          "vc": [
+            "16"
+          ],
+          "texto": "    16\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": "\na =\n\n     6\n\n\nb =\n\n    16\n\n",
+      "error": "Invalid argument at position 1. Value must be positive.",
+      "id": "MATLAB:validators:mustBePositive"
+    }
+  ]
+}

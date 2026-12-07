@@ -1,0 +1,397 @@
+{
+  "codigo": "total = 100;\nd = duplica(3)\ntotal\n\nfunction r = duplica(x)\n    total = 2 * x;\n    r = total;\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "total"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "total"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "duplica",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            }
+          },
+          "orden": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "total"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "duplica",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "total"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "total"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "duplica",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "total",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 8,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "total"
+      ],
+      "salida": "",
+      "salidas": [
+        "r"
+      ],
+      "marcos": [
+        {
+          "nombre": "duplica",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "x": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            "total": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            },
+            "r": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          },
+          "orden": [
+            "x",
+            "total",
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "total",
+        "d"
+      ],
+      "salida": "\nd =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        },
+        "d": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "total",
+        "d"
+      ],
+      "salida": "\nd =\n\n     6\n\n\ntotal =\n\n   100\n\n"
+    }
+  ]
+}

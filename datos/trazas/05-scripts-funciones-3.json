@@ -1,0 +1,998 @@
+{
+  "codigo": "temps = [14 19 11 23 17];\n[alto, bajo] = extremos(temps)\nsolo = extremos(temps)\n\nfunction [alto, bajo] = extremos(v)\n    alto = max(v);\n    bajo = min(v);\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        }
+      },
+      "orden": [
+        "temps"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        }
+      },
+      "orden": [
+        "temps"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 2,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        }
+      },
+      "orden": [
+        "temps"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 2,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        }
+      },
+      "orden": [
+        "temps"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 2,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            },
+            "bajo": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "11"
+              ],
+              "vc": [
+                "11"
+              ],
+              "texto": "    11\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto",
+            "bajo"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 8,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        }
+      },
+      "orden": [
+        "temps"
+      ],
+      "salida": "",
+      "salidas": [
+        "alto",
+        "bajo"
+      ],
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 2,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            },
+            "bajo": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "11"
+              ],
+              "vc": [
+                "11"
+              ],
+              "texto": "    11\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto",
+            "bajo"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n"
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n",
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            },
+            "bajo": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "11"
+              ],
+              "vc": [
+                "11"
+              ],
+              "texto": "    11\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto",
+            "bajo"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 8,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n",
+      "salidas": [
+        "alto",
+        "bajo"
+      ],
+      "marcos": [
+        {
+          "nombre": "extremos",
+          "linea": 5,
+          "desde": 3,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                5
+              ],
+              "v": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "vc": [
+                "14",
+                "19",
+                "11",
+                "23",
+                "17"
+              ],
+              "texto": "    14    19    11    23    17\n\n"
+            },
+            "alto": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "23"
+              ],
+              "vc": [
+                "23"
+              ],
+              "texto": "    23\n\n"
+            },
+            "bajo": {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "11"
+              ],
+              "vc": [
+                "11"
+              ],
+              "texto": "    11\n\n"
+            }
+          },
+          "orden": [
+            "v",
+            "alto",
+            "bajo"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "temps": {
+          "c": "double",
+          "tam": [
+            1,
+            5
+          ],
+          "v": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "vc": [
+            "14",
+            "19",
+            "11",
+            "23",
+            "17"
+          ],
+          "texto": "    14    19    11    23    17\n\n"
+        },
+        "alto": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        },
+        "bajo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "11"
+          ],
+          "vc": [
+            "11"
+          ],
+          "texto": "    11\n\n"
+        },
+        "solo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "23"
+          ],
+          "vc": [
+            "23"
+          ],
+          "texto": "    23\n\n"
+        }
+      },
+      "orden": [
+        "temps",
+        "alto",
+        "bajo",
+        "solo"
+      ],
+      "salida": "\nalto =\n\n    23\n\n\nbajo =\n\n    11\n\n\nsolo =\n\n    23\n\n"
+    }
+  ]
+}

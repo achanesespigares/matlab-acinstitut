@@ -1,0 +1,315 @@
+{
+  "codigo": "notas = [4 6 8];\nnuevas = sube(notas)\nnotas\n\nfunction v = sube(v)\n    v = v + 1;\nend",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "llamada",
+      "linea": 5,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "sube",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "4",
+                "6",
+                "8"
+              ],
+              "vc": [
+                "4",
+                "6",
+                "8"
+              ],
+              "texto": "     4     6     8\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "marcos": [
+        {
+          "nombre": "sube",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "5",
+                "7",
+                "9"
+              ],
+              "vc": [
+                "5",
+                "7",
+                "9"
+              ],
+              "texto": "     5     7     9\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "devuelve",
+      "linea": 7,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        }
+      },
+      "orden": [
+        "notas"
+      ],
+      "salida": "",
+      "salidas": [
+        "v"
+      ],
+      "marcos": [
+        {
+          "nombre": "sube",
+          "linea": 5,
+          "desde": 2,
+          "nargout": 1,
+          "vars": {
+            "v": {
+              "c": "double",
+              "tam": [
+                1,
+                3
+              ],
+              "v": [
+                "5",
+                "7",
+                "9"
+              ],
+              "vc": [
+                "5",
+                "7",
+                "9"
+              ],
+              "texto": "     5     7     9\n\n"
+            }
+          },
+          "orden": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        },
+        "nuevas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "5",
+            "7",
+            "9"
+          ],
+          "vc": [
+            "5",
+            "7",
+            "9"
+          ],
+          "texto": "     5     7     9\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "nuevas"
+      ],
+      "salida": "\nnuevas =\n\n     5     7     9\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "notas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "4",
+            "6",
+            "8"
+          ],
+          "vc": [
+            "4",
+            "6",
+            "8"
+          ],
+          "texto": "     4     6     8\n\n"
+        },
+        "nuevas": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "5",
+            "7",
+            "9"
+          ],
+          "vc": [
+            "5",
+            "7",
+            "9"
+          ],
+          "texto": "     5     7     9\n\n"
+        }
+      },
+      "orden": [
+        "notas",
+        "nuevas"
+      ],
+      "salida": "\nnuevas =\n\n     5     7     9\n\n\nnotas =\n\n     4     6     8\n\n"
+    }
+  ]
+}
