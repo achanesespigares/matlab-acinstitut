@@ -158,7 +158,7 @@ end
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/18-copia-al-escribir-6.json","config":{"compartir":true,"etiqueta":"a fondo · en el sitio","idea":"La salida de escala se guarda en la misma variable que entra, a. Dentro de una función, MATLAB puede aprovecharlo: como el valor viejo de a no se volverá a usar, trabaja sobre la misma memoria, sin copia.","titulo":"a = escala(a)"}}
+{"archivo":"datos/trazas/18-copia-al-escribir-5.json","config":{"compartir":true,"etiqueta":"a fondo · en el sitio","idea":"La salida de escala se guarda en la misma variable que entra, a. Dentro de una función, MATLAB puede aprovecharlo: como el valor viejo de a no se volverá a usar, trabaja sobre la misma memoria, sin copia.","titulo":"a = escala(a)"}}
 ```
 
 Fíjate en el patrón: la función se llama `x = escala(x)`, con la misma variable a la entrada y a la salida, y se usa como `a = escala(a)`. Como el valor viejo de `a` no se va a volver a usar, MATLAB puede trabajar **en el sitio**, sobre la misma memoria. La documentación de MathWorks llama a esto *in-place optimization*.

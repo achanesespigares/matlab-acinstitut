@@ -9,7 +9,7 @@ a = [1 2 3]; a = escala(a)
 % Tiempos
 [tA, t1, t2] = mideEscritura(1e7);
 fprintf('~ 80 MB: b = a %.3g ms, b(1) = 0 %.3g ms, b(2) = 0 %.3g ms\n', 1000 * [tA t1 t2])
-v = rand(1, 1e7); tl = timeit(@() lee(v)); te = timeit(@() escribe(v));
+[tl, te] = mideFunciones(1e7);
 fprintf('~ función que lee %.3g ms, que escribe %.3g ms\n', 1000 * [tl te])
 [ts, tu] = mideEstructura(1e7);
 fprintf('~ estructura con dos campos de 80 MB: t.a(1) = 0 %.3g ms; un vector de 80 MB: %.3g ms\n', 1000 * [ts tu])
@@ -55,6 +55,15 @@ function [tA, t1, t2] = mideEscritura(n)
         clear b
     end
     m = median(r); tA = m(1); t1 = m(2); t2 = m(3);
+end
+function [tl, te] = mideFunciones(n)
+    r = zeros(5, 2);
+    for k = 1:5
+        v = rand(1, n);
+        tic; lee(v); r(k, 1) = toc;
+        tic; escribe(v); r(k, 2) = toc;
+    end
+    m = median(r); tl = m(1); te = m(2);
 end
 function [ts, tu] = mideEstructura(n)
     r = zeros(5, 2);
