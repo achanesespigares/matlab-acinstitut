@@ -1,0 +1,180 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+media =
+
+   17.1429
+
+
+maxima =
+
+    21
+
+
+dia =
+
+     5
+
+markdown: salida_markdown.md
+~ 426 bytes
+html: salida_html.html
+~ 31263 bytes
+latex: salida_latex.tex
+~ 1194 bytes
+pdf: salida_pdf.pdf
+~ 170660 bytes
+docx: salida_docx.docx
+~ 25428 bytes
+m: salida_m.m
+~ 234 bytes
+ipynb: salida_ipynb.ipynb
+~ 193327 bytes
+# Temperaturas de una semana
+
+Las máximas de cada día, en grados.
+
+```matlab
+t = [14 16 15 19 21 18 17];
+```
+
+# La media y el día más caluroso
+```matlab
+media = mean(t)
+```
+
+```matlabTextOutput
+media = 17.1429
+```
+
+```matlab
+[maxima, dia] = max(t)
+```
+
+```matlabTextOutput
+maxima = 21
+dia = 5
+```
+
+# La gráfica
+```matlab
+plot(t, "-o")
+xlabel("Día"), ylabel("°C")
+```
+
+![figure_0.png](salida_markdown_media/figure_0.png)
+%% Temperaturas de una semana
+% Las máximas de cada día, en grados.
+
+t = [14 16 15 19 21 18 17];
+%% La media y el día más caluroso
+
+media = mean(t)
+[maxima, dia] = max(t)
+%% La gráfica
+
+plot(t, "-o")
+xlabel("Día"), ylabel("°C")
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   0
+
+La media es $\bar{t} =\frac{1}{n}\sum t_i$.
+
+```matlab
+n = 7
+```
+
+```matlabTextOutput
+n = 7
+```
+%[text] # Temperaturas de una semana
+%[text] Las máximas de cada día, en grados.
+t = [14 16 15 19 21 18 17];
+%%
+%[text] ## La media y el día más caluroso
+media = mean(t)
+[maxima, dia] = max(t)
+%%
+%[text] ## La gráfica
+plot(t, "-o")
+xlabel("Día"), ylabel("°C")
+
+%[appendix]{"version":"1.0"}
+%---
+
+
+picos =
+
+     3
+
+
+f =
+
+     3
+
+
+picos =
+
+     3
+
+
+ans =
+
+     6
+
+
+ans =
+
+     5
+
+Mueve el deslizador para cambiar la frecuencia.
+
+```matlab
+f = 3;
+x = linspace(0, 1, 200);
+y = sin(2*pi*f*x);
+picos = sum(islocalmax(y))
+```
+
+```matlabTextOutput
+picos = 3
+```
+
+total =
+
+    50
+
+
+total =
+
+   100
+
+
+ans =
+
+    6.7500
+
+publish: clasico.html
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+

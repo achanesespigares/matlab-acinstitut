@@ -1,0 +1,896 @@
+{
+  "codigo": "%% Sección 1: los datos\ncompras = [12 30 8];\ntotal = 0;\n%% Sección 2: sumar\nfor c = compras\n    total = total + c;\nend\ntotal\n%% Sección 2, otra vez\nfor c = compras\n    total = total + c;\nend\ntotal",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        }
+      },
+      "orden": [
+        "compras"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "     0\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "30"
+          ],
+          "vc": [
+            "30"
+          ],
+          "texto": "    30\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "30"
+          ],
+          "vc": [
+            "30"
+          ],
+          "texto": "    30\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "42"
+          ],
+          "vc": [
+            "42"
+          ],
+          "texto": "    42\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "50"
+          ],
+          "vc": [
+            "50"
+          ],
+          "texto": "    50\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 8,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "50"
+          ],
+          "vc": [
+            "50"
+          ],
+          "texto": "    50\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "50"
+          ],
+          "vc": [
+            "50"
+          ],
+          "texto": "    50\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "62"
+          ],
+          "vc": [
+            "62"
+          ],
+          "texto": "    62\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "12"
+          ],
+          "vc": [
+            "12"
+          ],
+          "texto": "    12\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "62"
+          ],
+          "vc": [
+            "62"
+          ],
+          "texto": "    62\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "30"
+          ],
+          "vc": [
+            "30"
+          ],
+          "texto": "    30\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "92"
+          ],
+          "vc": [
+            "92"
+          ],
+          "texto": "    92\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "30"
+          ],
+          "vc": [
+            "30"
+          ],
+          "texto": "    30\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 10,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "92"
+          ],
+          "vc": [
+            "92"
+          ],
+          "texto": "    92\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 11,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 13,
+      "estado": {
+        "compras": {
+          "c": "double",
+          "tam": [
+            1,
+            3
+          ],
+          "v": [
+            "12",
+            "30",
+            "8"
+          ],
+          "vc": [
+            "12",
+            "30",
+            "8"
+          ],
+          "texto": "    12    30     8\n\n"
+        },
+        "total": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        },
+        "c": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "8"
+          ],
+          "vc": [
+            "8"
+          ],
+          "texto": "     8\n\n"
+        }
+      },
+      "orden": [
+        "compras",
+        "total",
+        "c"
+      ],
+      "salida": "\ntotal =\n\n    50\n\n\ntotal =\n\n   100\n\n"
+    }
+  ]
+}
