@@ -66,20 +66,22 @@ limpia23(which("geo.area"), base)
 % import: en archivos que se escriben ahora (un import con nombre completo se resuelve al leer el archivo)
 writelines(["function usaImport23()", "import geo.*", "perimetro(2)", "area(2)", "end"], fullfile(base, "usaImport23.m"))
 addpath(base)
-usaImport23()
+try, usaImport23(), catch e, e.message, end
 % ejercicio 6: conv.kmAMillas
 mkdir(fullfile(raiz, "+conv"));
 writelines(["function m = kmAMillas(km)", "m = km / 1.609344;", "end"], fullfile(raiz, "+conv", "kmAMillas.m"))
+try, conv.kmAMillas(42.195), catch e, e.message, end
+rehash   % una carpeta + nueva en una carpeta que ya estaba en la ruta: MATLAB la ve al volver a leer la ruta
 conv.kmAMillas(42.195)
 writelines(["function importaUna23()", "import conv.kmAMillas", "kmAMillas(42.195)", "end"], fullfile(base, "importaUna23.m"))
-importaUna23()
+try, importaUna23(), catch e, e.message, end
 rmpath(raiz), rmpath(base)
 % 6 · carpetas private
 util = fullfile(base, "utilidades"); mkdir(fullfile(util, "private"));
 writelines(["function y = principal(x)", "y = ayuda(x) + 1;", "end"], fullfile(util, "principal.m"))
 writelines(["function y = ayuda(x)", "y = 10*x;", "end"], fullfile(util, "private", "ayuda.m"))
 addpath(util)
-principal(3)
+try, principal(3), catch e, e.message, end
 exist("ayuda")
 try, ayuda(3), catch e, e.identifier, e.message, end
 rmpath(util)
