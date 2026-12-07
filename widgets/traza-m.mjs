@@ -1143,7 +1143,7 @@ function dibujaTraza(el, C, D, archivo) {
     const M = P[i].marcos || [];
     return [...G].filter(([key, x]) => x === g && key !== d + ":" + n).map(([key]) => {
       const [e, m] = key.split(":");
-      return +e === d ? code(m) : code(m) + (+e === 0 ? ", la del programa principal" : ", la de dentro de " + code(M[+e - 1].nombre));
+      return +e === d ? code(m) : code(m) + (+e === 0 ? " (la del programa principal)" : " (la de dentro de " + code(M[+e - 1].nombre) + ")");
     });
   }
   const yLista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
@@ -1165,7 +1165,7 @@ function dibujaTraza(el, C, D, archivo) {
       const escribe = new RegExp("^" + n + "\\s*[({.]").test(lt);
       txt += escribe
         ? " Hasta este paso, " + code(n) + " compartía la memoria de " + yLista(eran) + ". Para cambiar una parte, MATLAB tiene que hacer <b>ahora sí</b> la copia: es la <b>copia al escribir</b>. " + yLista(eran) + (eran.length === 1 ? " se queda" : " se quedan") + " con la memoria de antes, sin tocar."
-        : " " + code(n) + " compartía la memoria de " + yLista(eran) + ", pero aquí <b>no se copia nada</b>: " + code(n) + " recibe un valor nuevo, en memoria nueva, y " + yLista(eran) + (eran.length === 1 ? " se queda" : " se quedan") + " con la de antes.";
+        : " " + code(n) + " compartía la memoria de " + yLista(eran) + ", pero aquí <b>no se copia nada</b>: " + code(n) + " recibe un valor nuevo, en memoria nueva. " + yLista(eran) + (eran.length === 1 ? " se queda" : " se quedan") + " con la de antes.";
     }
     return txt;
   }

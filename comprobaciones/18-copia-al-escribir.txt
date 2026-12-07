@@ -1,0 +1,117 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+a =
+
+    10    20    30    40
+
+
+b =
+
+    10     0    30    40
+
+
+c =
+
+    10    20    30    40
+
+
+m =
+
+    6.3750
+
+
+nuevas =
+
+    5.0000    7.0000    5.5000    9.0000
+
+
+notas =
+
+    4.0000    7.0000    5.5000    9.0000
+
+
+y =
+
+     1     2     3
+
+
+x =
+
+     2     4     6
+
+
+ans =
+
+     7     5     9
+
+
+ans =
+
+     7    10     9
+
+
+a =
+
+    1.1000    2.2000    3.3000
+
+~ 80 MB: b = a 0.021 ms, b(1) = 0 41.7 ms, b(2) = 0 0.017 ms
+~ función que lee 0.115 ms, que escribe 46.4 ms
+~ estructura con dos campos de 80 MB: t.a(1) = 0 42.4 ms; un vector de 80 MB: 42.7 ms
+~ x = x .* 1.1: a = escala(a) 5.55 ms, b = escala(a) 39.6 ms
+~ x(1) = 0: a = pon(a) 0.057 ms, b = pon(a) 42.3 ms
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+u =
+
+     5     6     7
+
+
+q =
+
+     1     2
+
+
+p =
+
+     1     2     3
+
+
+r2 =
+
+     2     2     2
+
+
+r =
+
+     1     1     1
+
+
+ans =
+
+     1     2
+
+
+ans =
+
+     9     2
+

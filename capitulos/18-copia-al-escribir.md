@@ -50,7 +50,7 @@ b
 
 Después de `b = a` y `c = a`, las cuatro casillas están guardadas **una sola vez**, y tres nombres apuntan a ellas. El visualizador lo marca con «comparte memoria con…».
 
-`b(2) = 0` va a escribir en `b`. Si escribiera en la memoria compartida, `a` y `c` cambiarían también, y eso no puede pasar. Así que MATLAB copia primero las casillas, le da la copia a `b` y escribe en ella. `a` y `c` siguen compartiendo la memoria de antes, que nadie ha tocado: ⟦A1⟧.
+`b(2) = 0` va a escribir en `b`. Si escribiera en la memoria compartida, `a` y `c` cambiarían también, y eso no puede pasar. Así que MATLAB copia primero las casillas, le da la copia a `b` y escribe en ella. `a` y `c` siguen compartiendo la memoria de antes, que nadie ha tocado: `a` y `c` valen `[10 20 30 40]`, y `b`, `[10 0 30 40]`.
 
 ### 2 · Las funciones leen sin copiar
 
@@ -73,9 +73,9 @@ end
 {"archivo":"datos/trazas/18-copia-al-escribir-2.json","config":{"compartir":true,"etiqueta":"argumentos · copia al escribir","idea":"Pasar un argumento no copia nada: v comparte la memoria de notas. media solo lee, y nunca copia. aprueba escribe en v, y en ese momento sí se copia; notas, fuera, no cambia.","titulo":"Leer no cuesta; escribir, sí"}}
 ```
 
-Cuando la línea 2 llama a `media`, la `v` de dentro comparte la memoria de `notas`, la de fuera. `media` solo lee: suma y cuenta. Así que no se copia nada en toda la llamada, y la media sale ⟦M2⟧.
+Cuando la línea 2 llama a `media`, la `v` de dentro comparte la memoria de `notas`, la de fuera. `media` solo lee: suma y cuenta. Así que no se copia nada en toda la llamada, y la media sale 6.3750.
 
-`aprueba` sí escribe: `v(v < 5) = 5` cambia la primera nota. En ese momento, y no antes, MATLAB copia las casillas de `v`. La función devuelve ⟦N2⟧, y `notas`, fuera, sigue igual. Es la regla del capítulo 5, «las funciones reciben una copia», pero con la copia hecha solo cuando hace falta.
+`aprueba` sí escribe: `v(v < 5) = 5` cambia la primera nota. En ese momento, y no antes, MATLAB copia las casillas de `v`. La función devuelve `[5 7 5.5 9]`, y `notas`, fuera, sigue igual. Es la regla del capítulo 5, «las funciones reciben una copia», pero con la copia hecha solo cuando hace falta.
 
 ### 3 · Reasignar no es escribir
 
@@ -94,7 +94,7 @@ y
 {"archivo":"datos/trazas/18-copia-al-escribir-3.json","config":{"compartir":true,"etiqueta":"reasignar · memoria nueva","idea":"x = x * 2 no escribe en las casillas de x: calcula un vector nuevo, en memoria nueva, y le da a x ese nombre. y se queda sola con la memoria de antes. No hay copia al escribir.","titulo":"Un valor nuevo no es una copia"}}
 ```
 
-`x * 2` no toca las casillas de `x`: calcula un vector **nuevo**, `[2 4 6]`, en memoria nueva. Después, `x = …` le da ese nombre al vector nuevo. La memoria de antes no ha cambiado, y ahora es solo de `y`, que sigue valiendo ⟦Y3⟧.
+`x * 2` no toca las casillas de `x`: calcula un vector **nuevo**, `[2 4 6]`, en memoria nueva. Después, `x = …` le da ese nombre al vector nuevo. La memoria de antes no ha cambiado, y ahora es solo de `y`, que sigue valiendo `[1 2 3]`.
 
 Aquí no hay copia al escribir, porque nadie escribe dentro de una memoria compartida. La copia se dispara al cambiar **una parte** de una variable compartida (una casilla, un campo, el contenido de una celda), no al darle un valor entero nuevo.
 
@@ -115,7 +115,7 @@ t.notas
 
 `t = s` no copia la estructura: `t` y `s` comparten todo. `t.notas(2) = 10` escribe en una parte de `t`, y MATLAB hace la copia. Pero no la copia entera. Por dentro, cada campo de una estructura es un valor aparte, con su propia memoria, y solo se copia lo que hace falta para escribir: el campo `notas`. El nombre `"Ana"` sigue guardado una sola vez para las dos.
 
-El resultado es el de siempre: ⟦S4⟧. Que solo se copie el campo que cambia no se ve en los valores; se ve en el tiempo, y se mide en la sección siguiente.
+El resultado es el de siempre: `s.notas` sigue siendo `[7 5 9]`, y `t.notas` es `[7 10 9]`. Que solo se copie el campo que cambia no se ve en los valores; se ve en el tiempo, y se mide en la sección siguiente.
 
 ### 5 · Medir la copia
 
@@ -132,15 +132,17 @@ Este programa no lleva visualizador, porque los tiempos cambian de un ordenador 
 
 | Paso | Tiempo |
 |---|---|
-| `b = a` | ⟦TA⟧ |
-| `b(1) = 0`, la primera escritura | ⟦T1⟧ |
-| `b(2) = 0`, la segunda | ⟦T2⟧ |
-| Llamar a una función que solo **lee** el vector | ⟦TL⟧ |
-| Llamar a una función que **escribe** en él | ⟦TE⟧ |
-| `t.a(1) = 0`, con `t = s` y dos campos de 80 MB | ⟦TS⟧ |
-| Lo mismo con un vector suelto de 80 MB | ⟦TU⟧ |
+| `b = a` | 0.02 ms |
+| `b(1) = 0`, la primera escritura | 42 ms |
+| `b(2) = 0`, la segunda | 0.02 ms |
+| Llamar a una función que solo **lee** el vector | 0.1 ms |
+| Llamar a una función que **escribe** en él | 46 ms |
+| `t.a(1) = 0`, con `t = s` y dos campos de 80 MB | 42 ms |
+| Lo mismo con un vector suelto de 80 MB | 43 ms |
 
-⟦LECCION5⟧
+`b = a` con 80 MB es instantáneo: no se copia nada. La **primera** escritura tarda unas dos mil veces más, 42 ms: ahí está la copia. La segunda vuelve a ser instantánea, porque `b` ya tiene su memoria propia.
+
+Con las funciones pasa lo mismo: una que solo lee el vector tarda una décima de milisegundo, y una que escribe en **una** casilla, 46 ms. Y en la estructura, escribir en un campo de 80 MB tarda lo mismo que copiar un vector suelto de 80 MB: MATLAB copia el campo que cambia, no el otro.
 
 ::::{div}
 :class: afondo
@@ -163,14 +165,16 @@ end
 
 Fíjate en el patrón: la función se llama `x = escala(x)`, con la misma variable a la entrada y a la salida, y se usa como `a = escala(a)`. Como el valor viejo de `a` no se va a volver a usar, MATLAB puede trabajar **en el sitio**, sobre la misma memoria. La documentación de MathWorks llama a esto *in-place optimization*.
 
-Tiene condiciones. Según esa documentación, MATLAB no lo hace en scripts, en la línea de comandos, dentro de `eval` ni dentro de un `try`, porque si la función diera un error a medias, el valor viejo podría seguir haciendo falta. Tampoco lo hace si la asignación de dentro usa índices, como `x(1) = 0`. Este visualizador ejecuta el programa como un script, así que aquí la optimización no se aplica. Medido dentro de una función, con 80 MB:
+Tiene condiciones. Según esa documentación, MATLAB no lo hace en scripts, en la línea de comandos, dentro de `eval` ni dentro de un `try`, porque si la función diera un error a medias, el valor viejo podría seguir haciendo falta. Y avisa de que algunas asignaciones con índices, como `X{i} = X{i}*1.1` en una celda, también lo impiden. Este visualizador ejecuta el programa como un script, así que aquí la optimización no se aplica. Medido dentro de una función, con 80 MB:
 
 | Llamada | `x = x .* 1.1` | `x(1) = 0` |
 |---|---|---|
-| `a = escala(a)` o `a = pon(a)`, en el sitio | ⟦TSIT⟧ | ⟦PSIT⟧ |
-| `b = escala(a)` o `b = pon(a)`, a otra variable | ⟦TNUE⟧ | ⟦PNUE⟧ |
+| `a = escala(a)` o `a = pon(a)`, en el sitio | 5.6 ms | 0.06 ms |
+| `b = escala(a)` o `b = pon(a)`, a otra variable | 40 ms | 42 ms |
 
-⟦LECCION6⟧
+Con `x = x .* 1.1`, en el sitio tarda 5.6 ms, lo que cuesta multiplicar diez millones de números; con el resultado en otra variable, 40 ms, porque hace falta reservar 80 MB nuevos. Con `x(1) = 0` la diferencia es enorme: 0.06 ms en el sitio, frente a los 42 ms de la copia al escribir.
+
+La documentación pone como excepción una asignación con índices en una celda, `X{i} = X{i}*1.1`. Con un vector y `x(1) = 0`, R2026b sí trabaja en el sitio, como enseña la tabla. Si una función así importa en tu programa, no lo supongas: mídelo.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -235,7 +239,7 @@ Con la semántica de valor, una función no puede cambiar nada de fuera: si quie
 
 ::::{div}
 :class: afondo
-7. No: en un script, MATLAB no aplica la optimización. Hay que poner el trabajo dentro de una función, por ejemplo `function principal()`, que cree `datos` y llame a `datos = limpia(datos)`. Y dentro de `limpia`, la asignación no debe usar índices (mejor `datos = datos .* 2` que `datos(:) = datos(:) .* 2`).
+7. No: en un script, MATLAB no aplica la optimización. Hay que poner el trabajo dentro de una función, por ejemplo `function principal()`, que cree `datos` y llame a `datos = limpia(datos)`. Y conviene medirlo con `tic` y `toc`: la documentación avisa de que algunas asignaciones con índices impiden la optimización.
 
 8. Si la función diera un error a medias, el `catch` podría seguir usando la variable. Trabajando en el sitio, la variable estaría ya medio cambiada; con la copia, sigue intacta. Por eso, dentro de un `try`, MATLAB prefiere pagar la copia.
 ::::
