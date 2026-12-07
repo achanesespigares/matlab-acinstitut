@@ -499,9 +499,10 @@ function dibujaTraza(el, C, D, archivo) {
   const parametros = v => ((formula(v).match(/^@\(([^)]*)\)/) || [])[1] || "").split(",").map(x => x.trim()).filter(Boolean);
   // las funciones que buscan ceros, mínimos o raíces: qué hacen
   function resolutor(lt) {
-    const m = lt.match(/=\s*(fzero|fminbnd|fminsearch|roots|polyval|poly)\s*\((.*)\)\s*;?$/);
+    const m = lt.match(/=\s*(fzero|fminbnd|fminsearch|roots|polyval|poly|ode45|ode23|ode113|ode15s)\s*\((.*)\)\s*;?$/);
     if (!m) return null;
     const a = argsTop(m[2]), f = a[0] || "";
+    if (/^ode/.test(m[1])) return code(m[1]) + " integra la ecuación diferencial y′ = " + code(f + "(t, y)") + ", con y = " + code(a[2] || "") + " al empezar, " + (/^\[[^\]]*\s[^\]]*\]$/.test(a[1] || "") && (a[1] || "").trim().split(/\s+/).length === 2 ? "entre t = " + code(a[1].replace(/^\[\s*|\s*\]$/g, "").split(/\s+/)[0]) + " y t = " + code(a[1].replace(/^\[\s*|\s*\]$/g, "").split(/\s+/)[1]) + ". Elige él los instantes, más juntos donde la solución cambia deprisa" : "en los instantes " + code(a[1] || "")) + (a[3] ? ", con las opciones de " + code("odeset") : "") + ". Devuelve una columna de instantes y el valor de la solución en cada uno.";
     if (m[1] === "fzero") return code("fzero") + " busca un <b>cero</b> de " + code(f) + ", un x donde vale 0, " + (/^\[/.test(a[1] || "") ? "dentro del intervalo " + code(a[1]) + ", donde la función cambia de signo." : "empezando a buscar cerca de " + code(a[1] || "") + ".");
     if (m[1] === "fminbnd") return code("fminbnd") + " busca el <b>mínimo</b> de " + code(f) + " entre " + code(a[1] || "") + " y " + code(a[2] || "") + ".";
     if (m[1] === "fminsearch") return code("fminsearch") + " busca un <b>mínimo</b> de " + code(f) + " empezando en " + code(a[1] || "") + ": prueba puntos alrededor y se mueve hacia donde la función baja.";
