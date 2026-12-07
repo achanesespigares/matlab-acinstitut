@@ -8,6 +8,9 @@ matriz mal condicionada, un ajuste por mínimos cuadrados) las últimas cifras c
 otra aunque el programa sea el mismo. Todo lo demás (textos, clases, tamaños, imágenes) tiene
 que coincidir exactamente.
 
+Las líneas de las comprobaciones que empiezan por «~» son medidas que cambian en cada ejecución
+(los tiempos del capítulo 17): se guardan como referencia, pero no se comparan.
+
 Uso:  python3 herramientas/coincide.py        (sale con 1 si algo no coincide)
 """
 import json
@@ -44,6 +47,11 @@ def textos(a, b):
     return pa == pb and len(na) == len(nb) and all(cerca(x, y) for x, y in zip(na, nb))
 
 
+def sin_medidas(t):
+    """El texto sin las líneas de medidas («~ …»), que cambian en cada ejecución."""
+    return "".join(l for l in t.splitlines(keepends=True) if not l.startswith("~"))
+
+
 def valores(a, b):
     if isinstance(a, dict) and isinstance(b, dict):
         return a.keys() == b.keys() and all(valores(a[k], b[k]) for k in a)
@@ -76,7 +84,7 @@ def main():
             if ruta.endswith(".json"):
                 ok = valores(json.loads(viejo), json.loads(nuevo))
             elif ruta.endswith(".txt"):
-                ok = textos(viejo.decode("utf-8"), nuevo.decode("utf-8"))
+                ok = textos(sin_medidas(viejo.decode("utf-8")), sin_medidas(nuevo.decode("utf-8")))
             else:
                 ok = False
             if not ok:
