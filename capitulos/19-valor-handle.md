@@ -88,9 +88,9 @@ h.contenido
 {"archivo":"datos/trazas/19-valor-handle-1.json","config":{"etiqueta":"clase de valor · clase handle","idea":"Con la Caja de valor, b = a da otra caja: cambiar b no toca a. Con la CajaH, g = h da otra asa para la misma caja: cambiar g es cambiar h.","titulo":"La misma operación, dos resultados"}}
 ```
 
-Con la `Caja`, `b = a` da otra caja, y `b.contenido = 9` solo cambia la de `b`: `a.contenido` sigue valiendo ⟦A1⟧. Es lo de siempre, lo de los vectores y las estructuras.
+Con la `Caja`, `b = a` da otra caja, y `b.contenido = 9` solo cambia la de `b`: `a.contenido` sigue valiendo 1. Es lo de siempre, lo de los vectores y las estructuras.
 
-Con la `CajaH`, `g = h` no crea ninguna caja: da a `g` otra asa para la misma. El visualizador lo marca con «el mismo objeto que h». Por eso `g.contenido = 9` se ve también desde `h`: ⟦H1⟧.
+Con la `CajaH`, `g = h` no crea ninguna caja: da a `g` otra asa para la misma. El visualizador lo marca con «el mismo objeto que h». Por eso `g.contenido = 9` se ve también desde `h`: 9.
 
 ### 2 · El método que devuelve y el método que cambia
 
@@ -108,9 +108,9 @@ h.contenido
 {"archivo":"datos/trazas/19-valor-handle-2.json","config":{"etiqueta":"métodos · devolver o cambiar","idea":"El meter de la Caja devuelve una caja nueva: si no se guarda, se pierde en ans. El meter de la CajaH cambia el objeto en su sitio, y no hace falta guardar nada.","titulo":"Guardar o no guardar"}}
 ```
 
-`a.meter(5);` parece que mete 5 en la caja, pero no: el método de una clase de valor trabaja sobre una copia de `a` y la **devuelve**. Como la línea no la guarda en ningún nombre, va a `ans`, y `a` sigue con ⟦A2⟧. Es el error más típico con las clases de valor, y ya salió en el capítulo 10. Para que el cambio se quede hay que escribir `a = a.meter(5)`.
+`a.meter(5);` parece que mete 5 en la caja, pero no: el método de una clase de valor trabaja sobre una copia de `a` y la **devuelve**. Como la línea no la guarda en ningún nombre, va a `ans`, y `a` sigue con 1. Es el error más típico con las clases de valor, y ya salió en el capítulo 10. Para que el cambio se quede hay que escribir `a = a.meter(5)`.
 
-Con la `CajaH` no hace falta: `h.meter(5)` cambia el objeto en su sitio, y `h.contenido` vale ⟦H2⟧. Dos llamadas que se escriben casi igual y hacen cosas muy distintas. Por eso, al leer un programa, conviene saber de qué clase es cada objeto.
+Con la `CajaH` no hace falta: `h.meter(5)` cambia el objeto en su sitio, y `h.contenido` vale 6. Dos llamadas que se escriben casi igual y hacen cosas muy distintas. Por eso, al leer un programa, conviene saber de qué clase es cada objeto.
 
 ### 3 · Lo que una función puede cambiar
 
@@ -135,9 +135,9 @@ end
 {"archivo":"datos/trazas/19-valor-handle-3.json","config":{"compartir":true,"etiqueta":"funciones · valor y handle","idea":"Con la Caja, la c de dentro es una copia (al escribir): la caja de fuera no cambia. Con la CajaH, la c de dentro es otra asa para el mismo objeto: la función cambia la caja de fuera.","titulo":"Una función que llena cajas"}}
 ```
 
-En la primera llamada, la `c` de dentro empieza compartiendo la memoria de `a`, como en el capítulo anterior. Al escribir `c.contenido = 10`, se copia, y `a` no se entera: ⟦A3⟧.
+En la primera llamada, la `c` de dentro empieza compartiendo la memoria de `a`, como en el capítulo anterior. Al escribir `c.contenido = 10`, se copia, y `a` no se entera: `a.contenido` sigue valiendo 0.
 
-En la segunda, `c` recibe otra asa para la caja de `h`. No hay nada que copiar: `c` y `h` son el mismo objeto, y el visualizador enseña cómo cambia también la `h` del programa principal en el mismo paso. Al volver, ⟦H3⟧. Es la única manera, en MATLAB, de que una función cambie algo de fuera sin devolverlo.
+En la segunda, `c` recibe otra asa para la caja de `h`. No hay nada que copiar: `c` y `h` son el mismo objeto, y el visualizador enseña cómo cambia también la `h` del programa principal en el mismo paso. Al volver, `h.contenido` vale 10. Es la única manera, en MATLAB, de que una función cambie algo de fuera sin devolverlo.
 
 ### 4 · Iguales o el mismo
 
@@ -156,9 +156,9 @@ a == Caja(5)
 {"archivo":"datos/trazas/19-valor-handle-4.json","config":{"etiqueta":"== · isequal · identidad","idea":"Con handles, == pregunta si son el mismo objeto; isequal, si tienen el mismo contenido. Una clase de valor no trae == de serie.","titulo":"¿Iguales o el mismo?"}}
 ```
 
-`h1` y `h2` tienen el mismo contenido, 5, pero son dos cajas distintas, creadas con dos llamadas a `CajaH`. Con handles, `==` pregunta por la **identidad**, si son el mismo objeto: `h1 == h2` da ⟦E12⟧ y `h1 == h3` da ⟦E13⟧. Para comparar el contenido está `isequal`, que da ⟦IS⟧.
+`h1` y `h2` tienen el mismo contenido, 5, pero son dos cajas distintas, creadas con dos llamadas a `CajaH`. Con handles, `==` pregunta por la **identidad**, si son el mismo objeto: `h1 == h2` da falso, 0, y `h1 == h3` da verdadero, 1. Para comparar el contenido está `isequal`, que da verdadero.
 
-Una clase de valor no trae `==` de serie, porque MATLAB no sabe qué significa que dos objetos tuyos sean iguales. La última línea da un error: ⟦ERR4⟧ Si lo necesitas, defines un método `eq` en la clase, como `plus` en el capítulo 10.
+Una clase de valor no trae `==` de serie, porque MATLAB no sabe qué significa que dos objetos tuyos sean iguales. La última línea da un error: *Invalid data type. Argument must be numeric, char, or logical.* MATLAB no encuentra un `==` para la clase `Caja`, prueba el de los números, y ese no sabe qué hacer con una caja. Si lo necesitas, defines un método `eq` en la clase, como `plus` en el capítulo 10.
 
 ### 5 · Los handles que ya conocías
 
@@ -177,7 +177,7 @@ numEntries(d)
 {"archivo":"datos/trazas/19-valor-handle-5.json","config":{"etiqueta":"containers.Map · dictionary","idea":"Los dos guardan parejas clave-valor. containers.Map es un handle: m2 = m es el mismo mapa. dictionary es un valor: d2 = d es otro diccionario.","titulo":"Dos diccionarios, dos comportamientos"}}
 ```
 
-MATLAB tiene dos estructuras de datos para parejas clave-valor. La antigua, `containers.Map`, es una clase **handle**: `m2 = m` es el mismo mapa, y la clave que se añade desde `m2` aparece en `m`, que pasa a tener ⟦MC⟧ claves. La moderna, `dictionary` (desde R2022b, capítulo 8), es de **valor**: `d2 = d` se comporta como una copia, y `d` se queda con ⟦DN⟧.
+MATLAB tiene dos estructuras de datos para parejas clave-valor. La antigua, `containers.Map`, es una clase **handle**: `m2 = m` es el mismo mapa, y la clave que se añade desde `m2` aparece en `m`, que pasa a tener 3 claves. La moderna, `dictionary` (desde R2022b, capítulo 8), es de **valor**: `d2 = d` se comporta como una copia, y `d` se queda con 2.
 
 Los objetos gráficos del capítulo 12 son también handles: una línea, unos ejes o una figura existen una vez, en la pantalla, y cualquier variable que los nombre es un asa para llegar a ellos. Por eso `p.LineWidth = 3` cambia el dibujo sin tener que guardarlo en ningún sitio.
 
@@ -215,9 +215,9 @@ c.contenido
 {"archivo":"datos/trazas/19-valor-handle-6.json","config":{"etiqueta":"a fondo · copy · delete","idea":"copy crea un objeto nuevo con el mismo contenido. delete destruye el objeto: todas sus asas siguen existiendo, pero ya no llevan a ninguna parte.","titulo":"Una copia de verdad y un objeto borrado"}}
 ```
 
-`copy(a)` crea **otro** objeto, con el mismo contenido: cambiar `b` ya no toca `a`, que sigue con ⟦A6⟧. Es una copia superficial: si `contenido` guardara a su vez un handle, la copia y el original compartirían ese handle (ejercicio 7).
+`copy(a)` crea **otro** objeto, con el mismo contenido: cambiar `b` ya no toca `a`, que sigue con 1. Es una copia superficial: si `contenido` guardara a su vez un handle, la copia y el original compartirían ese handle (ejercicio 7).
 
-`delete(a)` destruye el objeto. No borra la variable: `a` y `c` siguen en el espacio de trabajo, pero el objeto al que apuntaban ya no existe. `isvalid(c)` lo confirma, ⟦IV⟧, y leer `c.contenido` da un error: ⟦ERR6⟧ Es lo que pasa con un objeto gráfico cuando se cierra su figura.
+`delete(a)` destruye el objeto. No borra la variable: `a` y `c` siguen en el espacio de trabajo, pero el objeto al que apuntaban ya no existe. `isvalid(c)` lo confirma, falso, y leer `c.contenido` da un error: *Invalid or deleted object.* Es lo que pasa con un objeto gráfico cuando se cierra su figura.
 
 Un handle que nadie nombra se destruye solo: MATLAB cuenta las asas, y cuando no queda ninguna, borra el objeto. `delete` sirve para destruirlo antes, aunque queden asas, por ejemplo para cerrar un archivo o una conexión en un momento preciso.
 ::::

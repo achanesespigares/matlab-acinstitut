@@ -1,0 +1,217 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans =
+
+     1
+
+
+ans =
+
+     9
+
+
+ans =
+
+     9
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     1
+
+
+ans =
+
+     6
+
+
+ans =
+
+     6
+
+
+ans =
+
+     6
+
+
+ans =
+
+     0
+
+
+ans =
+
+    10
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+MATLAB:math:mustBeNumericCharOrLogical
+Invalid data type. Argument must be numeric, char, or logical.
+
+ans =
+
+  uint64
+
+   3
+
+
+ans =
+
+  1×3 cell array
+
+    {'Ana'}    {'Eva'}    {'Luis'}
+
+
+ans =
+
+    'containers.Map'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     2
+
+
+ans =
+
+     3
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+     1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+     1
+
+MATLAB:class:InvalidHandle
+Invalid or deleted object.
+
+Superclasses for class CajaC:
+
+    matlab.mixin.Copyable
+    handle
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     5
+
+
+ans =
+
+     2
+
+
+ans =
+
+     5
+
+
+ans =
+
+     0
+
+
+ans =
+
+     0
+
+
+ans =
+
+     7
+
+
+ans =
+
+    11    12
+
+
+ans =
+
+     1     2
+
+
+ans =
+
+     6
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   0
+

@@ -1,0 +1,476 @@
+{
+  "codigo": "a = Caja(1);\na.meter(5);\na.contenido\na = a.meter(5);\nh = CajaH(1);\nh.meter(5);\nh.contenido",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 1\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 1\n\n"
+        },
+        "ans": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 6\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 1\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 6\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "ans"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 6\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "h": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 1\n\n",
+          "hid": 1
+        }
+      },
+      "orden": [
+        "a",
+        "ans",
+        "h"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 6\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "     1\n\n"
+        },
+        "h": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 6\n\n",
+          "hid": 1
+        }
+      },
+      "orden": [
+        "a",
+        "ans",
+        "h"
+      ],
+      "salida": "\nans =\n\n     1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 6\n\n"
+        },
+        "ans": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "h": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 6\n\n",
+          "hid": 1
+        }
+      },
+      "orden": [
+        "a",
+        "ans",
+        "h"
+      ],
+      "salida": "\nans =\n\n     1\n\n\nans =\n\n     6\n\n"
+    }
+  ]
+}

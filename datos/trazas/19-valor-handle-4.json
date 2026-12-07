@@ -1,0 +1,877 @@
+{
+  "codigo": "h1 = CajaH(5);\nh2 = CajaH(5);\nh3 = h1;\nh1 == h2\nh1 == h3\nisequal(h1, h2)\na = Caja(5);\na == Caja(5)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        }
+      },
+      "orden": [
+        "h1"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        }
+      },
+      "orden": [
+        "h1",
+        "h2"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "0"
+          ],
+          "vc": [
+            "0"
+          ],
+          "texto": "   0\n\n"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3",
+        "ans"
+      ],
+      "salida": "\nans =\n\n  logical\n\n   0\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3",
+        "ans"
+      ],
+      "salida": "\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 6,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3",
+        "ans"
+      ],
+      "salida": "\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n  logical\n\n   1\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 7,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        },
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 5\n\n"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3",
+        "ans",
+        "a"
+      ],
+      "salida": "\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n  logical\n\n   1\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 8,
+      "estado": {
+        "h1": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1
+        },
+        "h2": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 2
+        },
+        "h3": {
+          "c": "CajaH",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  CajaH with properties:\n\n    contenido: 5\n\n",
+          "hid": 1,
+          "mismo": "h1"
+        },
+        "ans": {
+          "c": "logical",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "1"
+          ],
+          "vc": [
+            "1"
+          ],
+          "texto": "   1\n\n"
+        },
+        "a": {
+          "c": "Caja",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "contenido"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Caja with properties:\n\n    contenido: 5\n\n"
+        }
+      },
+      "orden": [
+        "h1",
+        "h2",
+        "h3",
+        "ans",
+        "a"
+      ],
+      "salida": "\nans =\n\n  logical\n\n   0\n\n\nans =\n\n  logical\n\n   1\n\n\nans =\n\n  logical\n\n   1\n\n",
+      "error": "Invalid data type. Argument must be numeric, char, or logical.",
+      "id": "MATLAB:math:mustBeNumericCharOrLogical"
+    }
+  ]
+}
