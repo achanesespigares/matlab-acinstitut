@@ -1,0 +1,155 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+52.634999999999998 52.634999999999998
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     4
+
+
+ans =
+
+    6.8750
+
+
+ans =
+
+   100    70    50   100    90
+
+
+ans =
+
+   -30   -20    50   -10
+
+
+ans =
+
+     1     4     9    16    25
+
+
+D2 =
+
+         0    3.0000    6.0000
+    4.0000    5.0000    7.2111
+
+
+ans =
+
+  logical
+
+   1
+
+
+xl =
+
+    0.2000    0.5920    0.8937    0.3516    0.8435    0.4885
+
+~ suma: bucle 0.00712 s, sum 0.000202 s, 35.3 veces
+~ cuenta: bucle 0.00874 s, máscara 0.00114 s, 7.7 veces
+~ cuadrados: crece 0.00524 s, reserva 0.000134 s, vector 0.000114 s, 45.9 y 1.2 veces
+~ arrayfun 0.945 s, v.^2 0.000315 s, 2995.5 veces
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   1
+
+
+orden_dsum =
+
+    -8
+
+
+ans =
+
+   5.0032e+05
+
+
+ans =
+
+     1     4    13    28    49
+
+
+ans =
+
+     3
+
+
+ans =
+
+    5.3333
+
+
+ans =
+
+     1     2     6    24   120   720
+
+
+ans =
+
+     1     2     6    24   120   720
+
+
+ans =
+
+     0     3     8
+     3     0     5
+     8     5     0
+
+MATLAB:mpower:notScalarAndSquareMatrix
+Incorrect dimensions for raising a matrix to a power. Check that the matrix is square and the power is a scalar. To operate on each element of the matrix individually, use POWER (.^) for elementwise power.
+
+ans =
+
+     1     4     9
+
+
+ans =
+
+     2
+
+
+ans =
+
+     6     9    12
+
+
+ans =
+
+    4.5000    6.0000    9.0000   12.0000   13.5000
+
