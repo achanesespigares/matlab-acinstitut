@@ -12,7 +12,9 @@ if isempty(f), return, end
 % podía salir sin ella y la del paso siguiente con ella (una figura «nueva» sin que el programa la cambie)
 drawnow
 tmp = [tempname '.png'];
-exportgraphics(f, tmp, 'Resolution', 150, 'BackgroundColor', 'white');
+% la figura entera, sin recortar: el recorte «ajustado» de exportgraphics cambiaba 2 píxeles de
+% alto de una máquina a otra con la misma figura (proyecto 26)
+exportgraphics(f, tmp, 'Resolution', 150, 'BackgroundColor', 'white', 'Padding', 'figure');
 A = imread(tmp);
 delete(tmp);
 if isequal(A, TRAZA__.figdatos)
