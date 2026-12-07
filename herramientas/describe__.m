@@ -21,6 +21,8 @@ elseif ischar(x)
         d.v = cell(1, size(x, 1));
         for i = 1:size(x, 1), d.v{i} = x(i, :); end
     end
+elseif isa(x, 'function_handle')
+    d.v = {func2str(x)};             % la fórmula, como se escribió (sin espacios)
 elseif isstring(x)
     d.v = cell(1, n);
     for i = 1:n

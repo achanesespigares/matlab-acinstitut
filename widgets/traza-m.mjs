@@ -343,6 +343,7 @@ const CLASES = {
   categorical: "un valor de una lista fija de categorías",
   cell: "una celda: un contenedor de casillas, y cada casilla guarda un valor de cualquier clase y tamaño",
   struct: "una estructura: un valor con campos, cada uno con su nombre y su propio valor",
+  function_handle: "guarda una fórmula, sin calcular nada; se calcula cada vez que se la llama",
   int8: "un entero de 8 bits", int16: "un entero de 16 bits", int32: "un entero de 32 bits", int64: "un entero de 64 bits",
   uint8: "un entero sin signo de 8 bits", uint16: "un entero sin signo de 16 bits", uint32: "un entero sin signo de 32 bits", uint64: "un entero sin signo de 64 bits",
 };
@@ -449,6 +450,7 @@ function dibujaTraza(el, C, D, archivo) {
       return "un objeto de la clase " + code(v.c) + (v.handle ? ", de tipo " + code("handle") : "") + (ps.length ? ", con " + (ps.length === 1 ? "la propiedad " : "las propiedades ") + lp + ": " + v.campos.map((c, i) => code(c + " = " + dice(v.el[i]))).join(", ") : "") +
         (v.mismo ? ". Es <b>el mismo objeto</b> que " + code(v.mismo) + ": no se ha copiado, son dos nombres para él" : "");
     }
+    if (v.c === "function_handle") return "una <b>función anónima</b>, " + code(formula(v)) + (dicho ? ": " + CLASES.function_handle : "");
     if (v.c === "dictionary") return "un " + code("dictionary") + ", un diccionario que guarda parejas de clave y valor: " + code(v.texto.replace(/\s+/g, " ").replace(/^.*?entries?:\s*/, "").trim());
     if (v.c === "cell") return numel(v) === 0 ? "una celda vacía, de " + tamTxt(v) + deTexto
       : "una celda de " + tamTxt(v) + ", con " + numel(v) + (numel(v) === 1 ? " casilla" : " casillas") + (numel(v) <= 6 ? ", " + code(dice(v)) : "") + deTexto;
@@ -492,6 +494,21 @@ function dibujaTraza(el, C, D, archivo) {
   }
   // el primer paso que calla una asignación con punto y coma: solo ahí se explica
   const primerCalla = P.findIndex(x => x.tipo === "linea" && /^[A-Za-z]\w*\s*=(?!=).*;\s*$/.test(sinCom(L[x.linea - 1] || "")));
+  // una función anónima: su fórmula y sus parámetros
+  const formula = v => ((v.v || [])[0] || v.texto || "").trim();
+  const parametros = v => ((formula(v).match(/^@\(([^)]*)\)/) || [])[1] || "").split(",").map(x => x.trim()).filter(Boolean);
+  // las funciones que buscan ceros, mínimos o raíces: qué hacen
+  function resolutor(lt) {
+    const m = lt.match(/=\s*(fzero|fminbnd|fminsearch|roots|polyval|poly)\s*\((.*)\)\s*;?$/);
+    if (!m) return null;
+    const a = argsTop(m[2]), f = a[0] || "";
+    if (m[1] === "fzero") return code("fzero") + " busca un <b>cero</b> de " + code(f) + ", un x donde vale 0, " + (/^\[/.test(a[1] || "") ? "dentro del intervalo " + code(a[1]) + ", donde la función cambia de signo." : "empezando a buscar cerca de " + code(a[1] || "") + ".");
+    if (m[1] === "fminbnd") return code("fminbnd") + " busca el <b>mínimo</b> de " + code(f) + " entre " + code(a[1] || "") + " y " + code(a[2] || "") + ".";
+    if (m[1] === "fminsearch") return code("fminsearch") + " busca un <b>mínimo</b> de " + code(f) + " empezando en " + code(a[1] || "") + ": prueba puntos alrededor y se mueve hacia donde la función baja.";
+    if (m[1] === "roots") return code("roots") + " da las raíces del polinomio cuyos coeficientes son " + code(f) + ", del grado mayor al menor.";
+    if (m[1] === "polyval") return code("polyval") + " calcula el valor del polinomio " + code(f) + " en " + code(a[1] || "") + ".";
+    return code("poly") + " hace el camino de vuelta: de las raíces " + code(f) + " saca los coeficientes del polinomio.";
+  }
   // los argumentos de primer nivel de «f(a, b, …)»
   function argsTop(t) {
     const out = []; let nivel = 0, ini = 0, com = null;
@@ -508,7 +525,7 @@ function dibujaTraza(el, C, D, archivo) {
   // las órdenes de dibujo (capítulo 12): qué hace cada una en la figura
   function grafico(lt, p, a) {
     const f = (lt.match(/^([A-Za-z]\w*)/) || [])[1];
-    const G = ["rng", "yline", "xline", "plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
+    const G = ["fplot", "rng", "yline", "xline", "plot", "hold", "title", "subtitle", "xlabel", "ylabel", "legend", "grid", "xlim", "ylim", "axis", "tiledlayout", "nexttile", "bar", "histogram", "scatter", "surf", "mesh", "contour", "colorbar", "figure", "box"];
     if (!G.includes(f) || /^[A-Za-z]\w*\s*=/.test(lt)) return null;
     const dentro = (lt.match(/^\w+\s*\((.*)\)\s*;?$/) || [])[1], args = dentro !== undefined ? argsTop(dentro) : [];
     const palabra = (lt.match(/^\w+\s+(\w+)/) || [])[1] || (args[0] || "").replace(/["']/g, "");
@@ -536,6 +553,7 @@ function dibujaTraza(el, C, D, archivo) {
           (antes ? " Es la misma semilla que en la línea " + antes + ": la sucesión vuelve a empezar por el principio." : "");
       return t + " No crea ninguna variable.";
     }
+    if (f === "fplot") return code("fplot") + " dibuja la función " + code(args[0] || "") + (args[1] ? " entre " + code(args[1]) : "") + ": elige él los puntos, más juntos donde la curva se dobla." + (a.figura ? (enHold ? " Con " + code("hold on") + ", se añade a lo que había." : " Sin " + code("hold on") + ", borra lo que había.") : "") + abre + " No crea ninguna variable.";
     if (f === "yline" || f === "xline") return code(f) + " dibuja una recta " + (f === "yline" ? "horizontal, a la altura y = " : "vertical, en x = ") + code(args[0] || "") + ", de lado a lado de los ejes" + (args[1] && /--/.test(args[1]) ? ", discontinua" : "") + "." + abre + " No crea ninguna variable.";
     if (f === "plot") {
       t = code("plot") + (args.length >= 2 && !/^["']/.test(args[1]) ? " toma los puntos (" + code(args[0]) + ", " + code(args[1]) + "), uno por casilla, y " : args.length ? " dibuja " + code(args[0]) + " contra el número de cada casilla: el punto k es (k, " + code(args[0] + "(k)") + "). Y " : " ") +
@@ -703,6 +721,7 @@ function dibujaTraza(el, C, D, archivo) {
       if (!b && deVar && ant[lee[1]].c === "table") txt = queLee(lee[1], lee[2], est) + ", y se guarda en " + code(n) + ": " + quees(v) + ". Con paréntesis, lo que sale de una tabla sigue siendo una <b>tabla</b>, con los nombres de sus columnas.";
       else if (!b && deVar && ant[lee[1]].c === "dictionary") txt = "Se busca la clave " + code(lee[2]) + " en el diccionario " + code(lee[1]) + ", y su valor se guarda en " + code(n) + ": " + code(dice(v)) + ". No hace falta recorrer la lista: el diccionario va directo a la clave.";
       else if (!b && deVar && ant[lee[1]].c === "cell") txt = "Con paréntesis, se toma la casilla " + code("(" + lee[2] + ")") + " de " + code(lee[1]) + " <b>con su caja</b>: " + code(n) + " es otra celda, de " + tamTxt(v) + (v.el && v.el[0] && numel(v) === 1 ? ", que guarda " + code(dice(v.el[0])) : "") + ". Para sacar lo que hay dentro, se usan llaves: " + code(lee[1] + "{" + lee[2] + "}") + ".";
+      else if (!b && deVar && ant[lee[1]].c === "function_handle") txt = queLee(lee[1], lee[2], ant) + ". Devuelve " + code(dice(v)) + ", y se guarda en " + code(n) + ".";
       else if (!b && deVar) txt = queLee(lee[1], lee[2], est) + (/^Se lee /.test(queLee(lee[1], lee[2], est)) ? ", y se guarda en " : ", y se guardan en ") + code(n) + ": " + code(dice(v)) + ".";
       else if (!b && /^[A-Za-z]\w*\s*=\s*[A-Za-z]\w*\s*;?$/.test(lt) && ant[lt.split("=")[1].replace(";", "").trim()]) {
         const m = lt.split("=")[1].replace(";", "").trim();
@@ -730,7 +749,7 @@ function dibujaTraza(el, C, D, archivo) {
       }
       else if (!b && /=\s*fopen\s*\(/.test(lt)) txt = code("fopen") + " abre el archivo y devuelve un número que lo identifica, el <i>file identifier</i>: " + code(n) + " vale " + code(corto(v)) + ". Con él, las funciones siguientes saben a qué archivo escribir.";
       else if (!b) {
-        txt = "Se crea " + code(n) + ": " + quees(v) + ".";
+        txt = (resolutor(lt) ? resolutor(lt) + " " : "") + "Se crea " + code(n) + ": " + quees(v) + ".";
         if (/\b(rand|randi|randn|randperm)\s*\(/.test(lt)) txt += azar();
         // dentro de una función, una variable que se llama como una del programa principal es otra
         if (marcoDe(p) && p.estado[n]) txt += " Es una variable de la función: la " + code(n) + " del programa principal es otra, y sigue valiendo " + code(dice(p.estado[n])) + ".";
@@ -753,7 +772,7 @@ function dibujaTraza(el, C, D, archivo) {
     } else if (/^\[[\w\s,~]+\]\s*=(?!=)/.test(lt)) {
       const todos = lt.match(/^\[([\w\s,~]+)\]/)[1].split(/[\s,]+/).filter(Boolean), ns = todos.filter(x => x !== "~");
       const tiradas = todos.map((x, i) => x === "~" ? i + 1 : 0).filter(Boolean), ord = ["", "primero", "segundo", "tercero", "cuarto"];
-      txt = "Se piden " + todos.length + " resultados" + (tiradas.length ? "; " + tiradas.map(i => "el " + (ord[i] || i + "º")).join(" y ") + (tiradas.length === 1 ? " se tira" : " se tiran") + " con " + code("~") + ", y " + (ns.length === 1 ? "el otro va" : "los demás van") + " a su nombre: " : ", y cada uno va a su nombre: ") +
+      txt = (resolutor(lt) ? resolutor(lt) + " " : "") + "Se piden " + todos.length + " resultados" + (tiradas.length ? "; " + tiradas.map(i => "el " + (ord[i] || i + "º")).join(" y ") + (tiradas.length === 1 ? " se tira" : " se tiran") + " con " + code("~") + ", y " + (ns.length === 1 ? "el otro va" : "los demás van") + " a su nombre: " : ", y cada uno va a su nombre: ") +
         ns.filter(m => est[m]).map((m, i, t) => (i && i === t.length - 1 ? (/^[yi]/i.test(m) ? " e " : " y ") : i ? ", " : "") + code(m) + " = " + code(dice(est[m]))).join("") + ".";
     } else if (asigCas && est[asigCas[1]]) {
       const n = asigCas[1], v = est[n], b = ant[n], borra = /^\[\s*\]$/.test(asigCas[3]);
@@ -843,6 +862,10 @@ function dibujaTraza(el, C, D, archivo) {
   // la casilla k (en el orden de las columnas) de una matriz, como (fila, columna)
   const sub = (v, k) => v.tam.length === 2 && v.tam[0] > 1 && v.tam[1] > 1 ? (((k - 1) % v.tam[0]) + 1) + ", " + (Math.floor((k - 1) / v.tam[0]) + 1) : String(k);
   function queLee(n, i, est) {
+    if (est && est[n] && est[n].c === "function_handle") {
+      const ps = parametros(est[n]), as = argsTop(i);
+      return "Se llama a la función " + code(n) + ", " + code(formula(est[n])) + ", con " + (ps.length === as.length ? ps.map((x, j) => code(x + " = " + as[j])).join(" y ") : code(i));
+    }
     if (i.trim() === ":") return "Se leen todas las casillas de " + code(n) + ", columna tras columna, puestas en una sola columna";
     const t = trozo(i);
     if (t && /^las filas donde /.test(t.txt)) return "Se leen las filas de " + code(n) + t.txt.slice("las filas".length);
