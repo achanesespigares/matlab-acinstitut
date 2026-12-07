@@ -139,9 +139,16 @@ id =
   0×0 empty char array
 
 
-err8inv =
+orden_err8inv =
 
-   7.7486e-07
+    -7
+
+
+ans =
+
+  logical
+
+   1
 
 
 s1 =
@@ -197,24 +204,19 @@ ans =
     90
 
 
-c12 =
+orden_c12 =
 
-   1.7086e+16
-
-Warning: Matrix is close to singular or badly scaled. Results may be
-inaccurate. RCOND =  2.609829e-17.
-
-err12 =
-
-    0.3561
+    16
 
 
-msg =
+avisa_casi_singular =
 
-    'Matrix is close to singular or badly scaled. Results may be inaccurate. RCOND =  2.609829e-17.'
+  logical
+
+   1
 
 
-id =
+orden_err12 =
 
-    'MATLAB:nearlySingularMatrix'
+    -1
 
