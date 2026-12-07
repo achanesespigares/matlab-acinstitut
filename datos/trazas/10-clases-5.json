@@ -1,0 +1,635 @@
+{
+  "codigo": "u = Vec2(1, 2);\nv = Vec2(3, 4);\nw = u + v;\nsuma = [w.x w.y]\nlargo = norm(v)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "u": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 1\n    y: 2\n\n"
+        }
+      },
+      "orden": [
+        "u"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "u": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 1\n    y: 2\n\n"
+        },
+        "v": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 3\n    y: 4\n\n"
+        }
+      },
+      "orden": [
+        "u",
+        "v"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "u": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 1\n    y: 2\n\n"
+        },
+        "v": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 3\n    y: 4\n\n"
+        },
+        "w": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 4\n    y: 6\n\n"
+        }
+      },
+      "orden": [
+        "u",
+        "v",
+        "w"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "u": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 1\n    y: 2\n\n"
+        },
+        "v": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 3\n    y: 4\n\n"
+        },
+        "w": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 4\n    y: 6\n\n"
+        },
+        "suma": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "4",
+            "6"
+          ],
+          "vc": [
+            "4",
+            "6"
+          ],
+          "texto": "     4     6\n\n"
+        }
+      },
+      "orden": [
+        "u",
+        "v",
+        "w",
+        "suma"
+      ],
+      "salida": "\nsuma =\n\n     4     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "u": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 1\n    y: 2\n\n"
+        },
+        "v": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 3\n    y: 4\n\n"
+        },
+        "w": {
+          "c": "Vec2",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "x",
+            "y"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "4"
+              ],
+              "vc": [
+                "4"
+              ],
+              "texto": "     4\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Vec2 with properties:\n\n    x: 4\n    y: 6\n\n"
+        },
+        "suma": {
+          "c": "double",
+          "tam": [
+            1,
+            2
+          ],
+          "v": [
+            "4",
+            "6"
+          ],
+          "vc": [
+            "4",
+            "6"
+          ],
+          "texto": "     4     6\n\n"
+        },
+        "largo": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "5"
+          ],
+          "vc": [
+            "5"
+          ],
+          "texto": "     5\n\n"
+        }
+      },
+      "orden": [
+        "u",
+        "v",
+        "w",
+        "suma",
+        "largo"
+      ],
+      "salida": "\nsuma =\n\n     4     6\n\n\nlargo =\n\n     5\n\n"
+    }
+  ]
+}

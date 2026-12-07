@@ -1,0 +1,115 @@
+{
+  "codigo": "a = Cuenta(\"Ana\", 100);\na = a.retira(500)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "Cuenta",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "titular",
+            "saldo"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "error",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "Cuenta",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "titular",
+            "saldo"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "",
+      "error": "No hay saldo suficiente.",
+      "id": "Cuenta:sinSaldo"
+    }
+  ]
+}

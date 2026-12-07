@@ -1,0 +1,205 @@
+{
+  "codigo": "a = Cuenta(\"Ana\", 100)\ns = a.saldo\ntipo = class(a)",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "Cuenta",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "titular",
+            "saldo"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": "\na = \n\n  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "Cuenta",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "titular",
+            "saldo"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+        },
+        "s": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "s"
+      ],
+      "salida": "\na = \n\n  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n\ns =\n\n   100\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "Cuenta",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "titular",
+            "saldo"
+          ],
+          "el": [
+            {
+              "c": "string",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "Ana"
+              ],
+              "texto": "Ana\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "100"
+              ],
+              "vc": [
+                "100"
+              ],
+              "texto": "   100\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n"
+        },
+        "s": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "100"
+          ],
+          "vc": [
+            "100"
+          ],
+          "texto": "   100\n\n"
+        },
+        "tipo": {
+          "c": "char",
+          "tam": [
+            1,
+            6
+          ],
+          "v": [
+            "Cuenta"
+          ],
+          "texto": "Cuenta\n"
+        }
+      },
+      "orden": [
+        "a",
+        "s",
+        "tipo"
+      ],
+      "salida": "\na = \n\n  Cuenta with properties:\n\n    titular: \"Ana\"\n      saldo: 100\n\n\ns =\n\n   100\n\n\ntipo =\n\n    'Cuenta'\n\n"
+    }
+  ]
+}

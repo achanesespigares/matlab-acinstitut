@@ -1,0 +1,138 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+a = 
+
+  Cuenta with properties:
+
+    titular: "Ana"
+      saldo: 100
+
+
+ans =
+
+   100
+
+
+ans =
+
+    'Cuenta'
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+   100
+
+
+ans =
+
+   150
+
+
+ans =
+
+   120
+
+Cuenta:sinSaldo
+No hay saldo suficiente.
+
+ans =
+
+   120
+
+
+ans =
+
+     6
+
+
+ans =
+
+    10
+
+MATLAB:validators:mustBePositive
+Error setting property 'alto' of class 'Rectangulo'. Value must be positive.
+MATLAB:class:noSetMethod
+In class 'Rectangulo', no set method is defined for dependent property 'area'. A dependent property needs a set method to assign its value.
+
+ans =
+
+     4     6
+
+
+ans =
+
+     5
+
+
+ans =
+
+    'Vec2'
+
+
+ans =
+
+     2
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+     0
+
+
+ans =
+
+  logical
+
+   0
+
+
+ans =
+
+       -1000
+
+
+ans = 
+
+    "Luis"
+
+
+ans =
+
+    40
+
+
+ans =
+
+    'Cuenta'
+
+
+ans =
+
+    27
+
+
+ans =
+
+   12.5664
+

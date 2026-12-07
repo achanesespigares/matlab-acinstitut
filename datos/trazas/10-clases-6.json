@@ -1,0 +1,347 @@
+{
+  "codigo": "a = Contador;\nb = a;\nsuma(a);\nsuma(a);\ncuantos = b.n",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "a": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0"
+              ],
+              "vc": [
+                "0"
+              ],
+              "texto": "     0\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 0\n\n"
+        }
+      },
+      "orden": [
+        "a"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "a": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0"
+              ],
+              "vc": [
+                "0"
+              ],
+              "texto": "     0\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 0\n\n"
+        },
+        "b": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "0"
+              ],
+              "vc": [
+                "0"
+              ],
+              "texto": "     0\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 0\n\n",
+          "mismo": "a"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "a": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 1\n\n"
+        },
+        "b": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "1"
+              ],
+              "vc": [
+                "1"
+              ],
+              "texto": "     1\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 1\n\n",
+          "mismo": "a"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "a": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 2\n\n"
+        },
+        "b": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 2\n\n",
+          "mismo": "a"
+        }
+      },
+      "orden": [
+        "a",
+        "b"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 5,
+      "estado": {
+        "a": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 2\n\n"
+        },
+        "b": {
+          "c": "Contador",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "n"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            }
+          ],
+          "objeto": 1,
+          "handle": 1,
+          "texto": "  Contador with properties:\n\n    n: 2\n\n",
+          "mismo": "a"
+        },
+        "cuantos": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "2"
+          ],
+          "vc": [
+            "2"
+          ],
+          "texto": "     2\n\n"
+        }
+      },
+      "orden": [
+        "a",
+        "b",
+        "cuantos"
+      ],
+      "salida": "\ncuantos =\n\n     2\n\n"
+    }
+  ]
+}

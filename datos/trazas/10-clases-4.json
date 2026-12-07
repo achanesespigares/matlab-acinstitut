@@ -1,0 +1,445 @@
+{
+  "codigo": "r = Rectangulo(3, 2);\na1 = r.area\nr.ancho = 5;\na2 = r.area\nr.alto = -1;",
+  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "pasos": [
+    {
+      "tipo": "inicio",
+      "linea": [],
+      "estado": {},
+      "orden": [],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 1,
+      "estado": {
+        "r": {
+          "c": "Rectangulo",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "ancho",
+            "alto",
+            "area"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Rectangulo with properties:\n\n    ancho: 3\n     alto: 2\n     area: 6\n\n"
+        }
+      },
+      "orden": [
+        "r"
+      ],
+      "salida": ""
+    },
+    {
+      "tipo": "linea",
+      "linea": 2,
+      "estado": {
+        "r": {
+          "c": "Rectangulo",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "ancho",
+            "alto",
+            "area"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "3"
+              ],
+              "vc": [
+                "3"
+              ],
+              "texto": "     3\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "6"
+              ],
+              "vc": [
+                "6"
+              ],
+              "texto": "     6\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Rectangulo with properties:\n\n    ancho: 3\n     alto: 2\n     area: 6\n\n"
+        },
+        "a1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "r",
+        "a1"
+      ],
+      "salida": "\na1 =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 3,
+      "estado": {
+        "r": {
+          "c": "Rectangulo",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "ancho",
+            "alto",
+            "area"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Rectangulo with properties:\n\n    ancho: 5\n     alto: 2\n     area: 10\n\n"
+        },
+        "a1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        }
+      },
+      "orden": [
+        "r",
+        "a1"
+      ],
+      "salida": "\na1 =\n\n     6\n\n"
+    },
+    {
+      "tipo": "linea",
+      "linea": 4,
+      "estado": {
+        "r": {
+          "c": "Rectangulo",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "ancho",
+            "alto",
+            "area"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Rectangulo with properties:\n\n    ancho: 5\n     alto: 2\n     area: 10\n\n"
+        },
+        "a1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "a2": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "r",
+        "a1",
+        "a2"
+      ],
+      "salida": "\na1 =\n\n     6\n\n\na2 =\n\n    10\n\n"
+    },
+    {
+      "tipo": "error",
+      "linea": 5,
+      "estado": {
+        "r": {
+          "c": "Rectangulo",
+          "tam": [
+            1,
+            1
+          ],
+          "campos": [
+            "ancho",
+            "alto",
+            "area"
+          ],
+          "el": [
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "5"
+              ],
+              "vc": [
+                "5"
+              ],
+              "texto": "     5\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "2"
+              ],
+              "vc": [
+                "2"
+              ],
+              "texto": "     2\n\n"
+            },
+            {
+              "c": "double",
+              "tam": [
+                1,
+                1
+              ],
+              "v": [
+                "10"
+              ],
+              "vc": [
+                "10"
+              ],
+              "texto": "    10\n\n"
+            }
+          ],
+          "objeto": 1,
+          "texto": "  Rectangulo with properties:\n\n    ancho: 5\n     alto: 2\n     area: 10\n\n"
+        },
+        "a1": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "6"
+          ],
+          "vc": [
+            "6"
+          ],
+          "texto": "     6\n\n"
+        },
+        "a2": {
+          "c": "double",
+          "tam": [
+            1,
+            1
+          ],
+          "v": [
+            "10"
+          ],
+          "vc": [
+            "10"
+          ],
+          "texto": "    10\n\n"
+        }
+      },
+      "orden": [
+        "r",
+        "a1",
+        "a2"
+      ],
+      "salida": "\na1 =\n\n     6\n\n\na2 =\n\n    10\n\n",
+      "error": "Error setting property 'alto' of class '<a href=\"matlab:helpPopup Rectangulo\">Rectangulo</a>'. Value must be positive.",
+      "id": "MATLAB:validators:mustBePositive"
+    }
+  ]
+}
