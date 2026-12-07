@@ -400,7 +400,7 @@ function dibujaTraza(el, C, D) {
       return (vuelta === 1 ? "Antes de la primera vuelta, el " : "Antes de la vuelta " + vuelta + ", el ") + code("while") + " comprueba su condición: " + valor + (si ? ", así que se ejecuta el cuerpo del bucle una vez más." : ", así que el bucle <b>termina</b> y el programa sigue después de su " + code("end") + ".");
     }
     const quien = pal === "if" ? "El " + code("if") : "El " + code("elseif");
-    return quien + " comprueba su condición: " + valor + (si ? ", así que se ejecuta lo que tiene debajo" + (L.slice(p.linea).some(l => /^\s*(elseif|else)\b/.test(l)) ? ", y las demás ramas se saltan." : ".") : ", así que se salta lo que tiene debajo.")
+    return quien + " comprueba su condición: " + valor + (si ? ", así que se ejecuta lo que tiene debajo" + (L.slice(p.linea).some(l => /^\s*(elseif|else)\b/.test(l)) ? ", y las demás ramas se saltan." : ".") : (L.slice(p.linea).some(l => /^\s*(elseif|else)\b/.test(l)) ? ", así que se salta su rama y se pasa a la siguiente." : ", así que se salta lo que tiene debajo."))
       + (!esEscalar(p.valor) ? " Con un vector, la condición solo es verdadera si <b>todas</b> sus casillas lo son." : "");
   }
   // el primer paso que calla una asignación con punto y coma: solo ahí se explica
