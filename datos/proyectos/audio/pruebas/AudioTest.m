@@ -15,8 +15,9 @@ classdef AudioTest < matlab.unittest.TestCase
             prueba.verifySize(pasaBajos(x, 8000, 600), size(x))
         end
         function limpiarMejoraLaGrabacion(prueba)
-            [x, fs] = audioread("datos/grabacion.wav");
-            melodia = audioread("datos/melodia.wav");
+            datos = fullfile(fileparts(mfilename("fullpath")), "..", "datos");   % junto a pruebas/
+            [x, fs] = audioread(fullfile(datos, "grabacion.wav"));
+            melodia = audioread(fullfile(datos, "melodia.wav"));
             prueba.verifyGreaterThan(snrDb(melodia, limpiaAudio(x, fs)), snrDb(melodia, x) + 10)
         end
     end

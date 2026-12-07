@@ -182,8 +182,9 @@ classdef AudioTest < matlab.unittest.TestCase
             prueba.verifyLessThan(abs(polyval(b, z) / polyval(a, z)), 1e-10)
         end
         function limpiarMejoraLaGrabacion(prueba)
-            [x, fs] = audioread("datos/grabacion.wav");
-            melodia = audioread("datos/melodia.wav");
+            datos = fullfile(fileparts(mfilename("fullpath")), "..", "datos");
+            [x, fs] = audioread(fullfile(datos, "grabacion.wav"));
+            melodia = audioread(fullfile(datos, "melodia.wav"));
             prueba.verifyGreaterThan(snrDb(melodia, limpiaAudio(x, fs)), snrDb(melodia, x) + 10)
         end
         % … y dos más

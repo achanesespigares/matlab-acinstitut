@@ -9,6 +9,7 @@ size(x), fs, numel(x) / fs, max(abs(x)), class(x)
 if isfile(fullfile(P, "datos", "grabacion.wav"))
     isequal(audioread(fullfile(P, "datos", "grabacion.wav")), x), isequal(audioread(fullfile(P, "datos", "melodia.wav")), melodia)
 else
+    if ~isfolder(fullfile(P, "datos")), mkdir(fullfile(P, "datos")); end
     copyfile("datos/grabacion.wav", fullfile(P, "datos")); copyfile("datos/melodia.wav", fullfile(P, "datos"));
     disp("grabación nueva")
 end
