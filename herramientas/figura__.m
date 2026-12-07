@@ -8,6 +8,9 @@ nombre = '';
 if exist('OCTAVE_VERSION', 'builtin'), return, end
 f = get(groot, 'CurrentFigure');
 if isempty(f), return, end
+% que acabe de dibujar antes de exportar: la leyenda se coloca después, y sin esto la imagen de un paso
+% podía salir sin ella y la del paso siguiente con ella (una figura «nueva» sin que el programa la cambie)
+drawnow
 tmp = [tempname '.png'];
 exportgraphics(f, tmp, 'Resolution', 150, 'BackgroundColor', 'white');
 A = imread(tmp);
