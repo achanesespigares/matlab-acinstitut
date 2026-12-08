@@ -216,7 +216,8 @@ Las cuatro pasan. Y `informe.m` lo cuenta en un Live Script: el péndulo sin con
 Cerca de la vertical, sen θ ≈ θ, y el péndulo se describe con una matriz, como los sistemas del capítulo 11. Con el estado `[theta; omega]`, sin motor, la derivada del estado es `A * x`, y el par entra por `B`. Un controlador PD es `u = -K * x`, con `K = [Kp Kd]`.
 
 ```matlab
-g = 9.81; b = 0.1;
+g = 9.81;
+b = 0.1;
 A = [0 1; g -b];
 B = [0; 1];
 K = [40 10];
