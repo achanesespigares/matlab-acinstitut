@@ -1,0 +1,8 @@
+name = "Pendulo"
+
+[project]
+summary = "Un péndulo invertido que se cae y un controlador PID que lo mantiene de pie"
+
+[folders]
+path = ["src"]
+test = ["pruebas"]
