@@ -6,8 +6,8 @@ p = parametros()
 % 1 · sin control: ¿cuándo pasa de 90°?
 [t, x] = ode45(@(t, x) dinamica(x, 0, p), [0 3], [0.1; 0]);
 k = find(abs(x(:, 1)) > pi/2, 1); t(k), numel(t)
-opciones = odeset(Events=@(t, x) deal(abs(x(1)) - pi/2, 1, 0));
-[~, ~, tCae] = ode45(@(t, x) dinamica(x, 0, p), [0 3], [0.1; 0], opciones); tCae
+sol = ode45(@(t, x) dinamica(x, 0, p), [0 3], [0.1; 0]);
+tCae = fzero(@(s) abs(deval(sol, s, 1)) - pi/2, [0.5 3])
 % 2 · cinco ciclos con P
 x = [0.1; 0]; dt = 0.01;
 for k = 1:5
@@ -52,7 +52,8 @@ eig(A - B*[8 10])
 p2 = p; p2.umax = 10; [~, x] = simula([0.6 0], Kpid, p2, 5, 0.01); x(end, 1)
 % ejercicio: sin rozamiento
 p0 = p; p0.b = 0;
-[~, ~, tCae0] = ode45(@(t, x) dinamica(x, 0, p0), [0 3], [0.1; 0], opciones); tCae0
+sol0 = ode45(@(t, x) dinamica(x, 0, p0), [0 3], [0.1; 0]);
+tCae0 = fzero(@(s) abs(deval(sol0, s, 1)) - pi/2, [0.5 3])
 % ejercicio: una prueba más (PD, sin viento, desde 0,3 rad)
 [~, x] = simula([0.3 0], Kpd, p, 5, 0.01); abs(x(end, 1)) < 0.3
 % ejercicio: los dos polos en -6
