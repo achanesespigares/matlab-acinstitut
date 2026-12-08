@@ -1,0 +1,229 @@
+% MATLAB 26.2.0.3476561 (R2026b) Update 3
+
+ans = 
+
+    "Pendulo"
+
+
+p = 
+
+  struct with fields:
+
+       g: 9.8100
+       L: 1
+       m: 1
+       b: 0.1000
+    umax: 5
+
+
+ans =
+
+    1.1363
+
+
+ans =
+
+    61
+
+
+tCae =
+
+    1.1314
+
+ciclo 1: u = -4.0000, theta = 0.099849
+ciclo 2: u = -3.9940, theta = 0.099396
+ciclo 3: u = -3.9759, theta = 0.098643
+ciclo 4: u = -3.9457, theta = 0.097591
+ciclo 5: u = -3.9037, theta = 0.096244
+
+ans =
+
+    0.1256
+
+
+ans =
+
+    0.1089
+
+
+ans =
+
+    0.2350
+
+
+ans =
+
+    0.0852
+
+
+finalPD =
+
+    0.0662
+
+
+ans =
+
+    0.0662
+
+
+ans =
+
+    3.7948
+
+
+finalPID =
+
+   1.6095e-07
+
+
+ans =
+
+  -1.2518e-12
+
+
+ans =
+
+    0.9800
+
+theta0 = 0.4: final -0.0053, par máximo 5.00
+theta0 = 0.5: final -0.0174, par máximo 5.00
+theta0 = 0.6: final 3.3473, par máximo 5.00
+theta0 = 0.8: final 1.9694, par máximo 5.00
+
+ans =
+
+    0.5348
+
+
+polosSin =
+
+    3.0825
+   -3.1825
+
+
+polosCon =
+
+  -5.0500 + 2.1651i
+  -5.0500 - 2.1651i
+
+
+ans =
+
+  -4.5902 + 0.8231i
+  -4.5902 - 0.8231i
+  -0.9197 + 0.0000i
+
+dt = 0.01: |theta| máximo en los 2 últimos segundos 1.83e-19
+dt = 0.10: |theta| máximo en los 2 últimos segundos 2.76e-22
+dt = 0.20: |theta| máximo en los 2 últimos segundos 3.5e-05
+dt = 0.30: |theta| máximo en los 2 últimos segundos 0.221
+dt = 0.40: |theta| máximo en los 2 últimos segundos 3.39
+
+ans =
+
+    0.1660
+
+
+ans =
+
+    0.1761
+  -10.2761
+
+
+ans =
+
+   -0.0050
+
+
+tCae0 =
+
+    1.1180
+
+
+ans =
+
+  logical
+
+   1
+
+
+ans =
+
+  -6.0000 + 0.0000i
+  -6.0000 - 0.0000i
+
+Setting up ProjectFixture
+Done setting up ProjectFixture: Project 'Pendulo' is already loaded. Setup is not required.
+__________
+
+Running PenduloTest
+....
+Done PenduloTest
+__________
+
+Tearing down ProjectFixture
+Done tearing down ProjectFixture: Teardown is not required.
+__________
+
+
+ans =
+
+     4
+
+
+ans =
+
+     4
+
+
+ans = 
+
+  4×1 string array
+
+    "PenduloTest/sinControlSeCae"
+    "PenduloTest/elPDLoSostiene"
+    "PenduloTest/elMotorNoPasaDeSuLimite"
+    "PenduloTest/elPIDQuitaElErrorDelViento"
+
+# Un péndulo con control
+
+Un péndulo de pie se cae. Un motor en el eje, que cien veces por segundo mide el ángulo y decide cuánto empujar, lo mantiene arriba.
+
+```matlab
+p = parametros();
+```
+
+# Sin control
+```matlab
+K0 = struct("p", 0, "i", 0, "d", 0);
+[t, x] = simula([0.1 0], K0, p, 3, 0.01);
+plot(t, x(:, 1))
+yline(pi/2, "--")
+```
+
+![figure_0.png](informe_media/figure_0.png)
+
+# Con un PID, y un viento constante
+```matlab
+K = struct("p", 40, "i", 20, "d", 10);
+[t, x, u] = simula([0.1 0], K, p, 15, 0.01, 2);
+plot(t, x(:, 1))
+```
+
+![figure_1.png](informe_media/figure_1.png)
+
+```matlab
+anguloFinal = x(end, 1)
+```
+
+```matlabTextOutput
+anguloFinal = 9.3961e-08
+```
+
+```matlab
+parMaximo = max(abs(u))
+```
+
+```matlabTextOutput
+parMaximo = 4.0200
+```
