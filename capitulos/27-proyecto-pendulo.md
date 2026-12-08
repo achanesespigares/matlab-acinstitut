@@ -94,10 +94,10 @@ Y no se queda ahí. A los 2,2 s el ángulo llega a 5,6 rad: el péndulo ha caíd
 
 Un controlador de verdad no ve el péndulo todo el rato: lo mide cada cierto tiempo, por ejemplo cada centésima de segundo. Con esa medida decide un par, y el motor lo mantiene hasta la siguiente. Entre medida y medida, el péndulo se mueve solo, con ese par fijo.
 
-La regla más sencilla es la **proporcional**: empujar en contra de la inclinación, tanto más cuanto más inclinado esté, *u* = −*K*ₚ θ.
+La regla más sencilla es la **proporcional**: empujar en contra de la inclinación, tanto más cuanto más inclinado esté, *u* = −$K_p$ θ.
 
 :::{tip} Predice
-Con *K*ₚ = 40, ¿cuánto empuja el motor en el primer ciclo? ¿Y cómo cambia el ángulo en los cinco primeros?
+Con $K_p$ = 40, ¿cuánto empuja el motor en el primer ciclo? ¿Y cómo cambia el ángulo en los cinco primeros?
 :::
 
 ```matlab
@@ -155,9 +155,9 @@ Y crece. Entre el segundo 1 y el 2, el ángulo llega a 0,1089 rad; entre el 4 y 
 
 ### 4 · Frenar y no rendirse
 
-Para que no oscile hace falta **frenar**: empujar también en contra de la velocidad, −*K*_d ω. Es la parte **derivativa**, porque ω es la derivada del ángulo. Con las dos, el controlador es un **PD**.
+Para que no oscile hace falta **frenar**: empujar también en contra de la velocidad, −$K_d$ ω. Es la parte **derivativa**, porque ω es la derivada del ángulo. Con las dos, el controlador es un **PD**.
 
-Y queda otro problema: el viento. Un par constante de fuera, de 2 N·m, empuja el péndulo hacia un lado. El PD lo aguanta, pero inclinado: para empujar contra el viento necesita un ángulo que no sea cero. La tercera parte, la **integral**, suma el ángulo de todos los ciclos, −*K*ᵢ ∫θ, y mientras quede un poco de inclinación, sigue empujando cada vez más. Con las tres, el **PID**.
+Y queda otro problema: el viento. Un par constante de fuera, de 2 N·m, empuja el péndulo hacia un lado. El PD lo aguanta, pero inclinado: para empujar contra el viento necesita un ángulo que no sea cero. La tercera parte, la **integral**, suma el ángulo de todos los ciclos, −$K_i$ ∫θ, y mientras quede un poco de inclinación, sigue empujando cada vez más. Con las tres, el **PID**.
 
 :::{tip} Predice
 Con viento, ¿en qué ángulo se queda el péndulo con el PD? ¿Y con el PID?
@@ -180,7 +180,7 @@ legend("PD", "PID")
 {"archivo":"datos/trazas/27-proyecto-pendulo-4.json","carpeta":"datos/proyectos/pendulo","config":{"etiqueta":"PD y PID con viento","idea":"El PD se queda inclinado: para empujar contra el viento necesita un ángulo. El PID va sumando ese ángulo en su integral y empuja cada vez más, hasta devolverlo a cero.","titulo":"Un viento que no para"}}
 ```
 
-Con el PD, el péndulo se queda en 0,0662 rad, casi 4°. Es justo el ángulo en el que el motor empuja lo que hace falta: *K*ₚ θ = 2 + *g* θ, así que θ = 2 / (40 − 9,81) = 0,0662.
+Con el PD, el péndulo se queda en 0,0662 rad, casi 4°. Es justo el ángulo en el que el motor empuja lo que hace falta: $K_p$ θ = 2 + *g* θ, así que θ = 2 / (40 − 9,81) = 0,0662.
 
 Con el PID, el ángulo final es 1,6 · 10⁻⁷ rad: cero, a efectos prácticos. En la figura se ve cómo trabaja la integral. Al principio, el viento tumba el péndulo hasta unos 0,055 rad, casi tanto como al PD. Pero la integral va sumando ese ángulo, y el motor empuja cada vez más, hasta devolverlo a la vertical en unos 5 segundos.
 
@@ -229,11 +229,11 @@ polosCon = eig(A - B*K)
 {"archivo":"datos/trazas/27-proyecto-pendulo-5.json","config":{"etiqueta":"eig · polos","idea":"Los valores propios de la matriz dicen si el péndulo se aleja de la vertical (alguno con parte real positiva) o vuelve a ella (todos con parte real negativa). El controlador cambia la matriz, y con ella los valores propios.","titulo":"Los polos, sin y con control"}}
 ```
 
-Sin motor, los polos son 3,0825 y −3,1825. Uno es positivo: el péndulo se aleja de la vertical como *e*^3,08 *t*, unas 22 veces más cada segundo. Por eso se cae tan deprisa.
+Sin motor, los polos son 3,0825 y −3,1825. Uno es positivo: el péndulo se aleja de la vertical como $e^{3{,}08\,t}$, unas 22 veces más cada segundo. Por eso se cae tan deprisa.
 
-Con el PD, son −5,05 ± 2,17*i*. La parte real, negativa, dice que vuelve: el ángulo se encoge como *e*^−5,05 *t*. Bajar de 0,1 a 0,001 es dividir entre 100, y eso lleva ln 100 / 5,05 ≈ 0,91 s, muy cerca de los 0,98 s de la simulación. La parte imaginaria, pequeña al lado de la real, es una oscilación que casi no da tiempo a ver.
+Con el PD, son −5,05 ± 2,17*i*. La parte real, negativa, dice que vuelve: el ángulo se encoge como $e^{-5{,}05\,t}$. Bajar de 0,1 a 0,001 es dividir entre 100, y eso lleva ln 100 / 5,05 ≈ 0,91 s, muy cerca de los 0,98 s de la simulación. La parte imaginaria, pequeña al lado de la real, es una oscilación que casi no da tiempo a ver.
 
-Elegir *K*ₚ y *K*_d es, en el fondo, elegir dónde caen los polos.
+Elegir $K_p$ y $K_d$ es, en el fondo, elegir dónde caen los polos.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -273,7 +273,7 @@ A partir de aquí, el camino es tuyo. Puedes mejorar los dos proyectos con los e
 
 3. **Decidir menos a menudo.** Con el PD de la sección 4 (sin viento), prueba `dt` = 0,1, 0,2, 0,3 y 0,4 s. ¿Desde cuándo deja de sostenerse?
 
-4. **El ángulo con viento.** Sin ejecutar nada: con el PD, el par del motor tiene que igualar al del viento más el de la gravedad. ¿Qué ángulo da *K*ₚ θ = 2 + *g* θ? Compáralo con `finalPD`.
+4. **El ángulo con viento.** Sin ejecutar nada: con el PD, el par del motor tiene que igualar al del viento más el de la gravedad. ¿Qué ángulo da $K_p$ θ = 2 + *g* θ? Compáralo con `finalPD`.
 
 5. **Un motor más fuerte.** Con `p.umax = 10`, ¿el PID levanta el péndulo desde 0,6 rad?
 
@@ -283,14 +283,14 @@ A partir de aquí, el camino es tuyo. Puedes mejorar los dos proyectos con los e
 :class: afondo
 7. **Los polos del PID.** Con el integral, el estado lleva un tercer número, y la ecuación de los polos es *s*³ + 10,1 *s*² + 30,19 *s* + 20 = 0. Calcula sus raíces con `roots`. ¿Cuál es la más lenta, y qué tiene que ver con lo que tarda el PID en quitar el error del viento?
 
-8. **Elegir los polos.** Con el PD, la ecuación es *s*² + (*K*_d + *b*) *s* + (*K*ₚ − *g*) = 0. ¿Qué *K*ₚ y *K*_d dan los dos polos en −6? Compruébalo con `eig`.
+8. **Elegir los polos.** Con el PD, la ecuación es *s*² + ($K_d$ + *b*) *s* + ($K_p$ − *g*) = 0. ¿Qué $K_p$ y $K_d$ dan los dos polos en −6? Compruébalo con `eig`.
 ::::
 
 ## Solucionario
 
 1. Cae en 1,1180 s en lugar de 1,1314: solo 0,013 s antes. El rozamiento es pequeño (*b* = 0,1), y además va con la velocidad, que al principio, con el péndulo casi quieto, es casi cero.
 
-2. No. Con θ pequeño, la gravedad tira con unos 9,81 θ y el motor empuja con 8 θ: pierde. A los 3 s el ángulo ya va por 0,1660 rad, y creciendo. Los polos, `eig(A - B*[8 10])`, son 0,1761 y −10,2761: uno positivo. Para que la regla proporcional sostenga el péndulo, *K*ₚ tiene que pasar de *g*/*L*.
+2. No. Con θ pequeño, la gravedad tira con unos 9,81 θ y el motor empuja con 8 θ: pierde. A los 3 s el ángulo ya va por 0,1660 rad, y creciendo. Los polos, `eig(A - B*[8 10])`, son 0,1761 y −10,2761: uno positivo. Para que la regla proporcional sostenga el péndulo, $K_p$ tiene que pasar de *g*/*L*.
 
 3. Con 0,1 s se sostiene (2,8 · 10⁻²² rad entre los segundos 8 y 10); con 0,2 también, pero más despacio (3,5 · 10⁻⁵). Con 0,3 s oscila cada vez más (0,221 rad al final), y con 0,4 s se cae (3,39 rad). Cuanto más tarda en volver a medir, más tiempo empuja el motor con un dato viejo.
 
@@ -308,6 +308,6 @@ A partir de aquí, el camino es tuyo. Puedes mejorar los dos proyectos con los e
    end
    ```
 
-7. −4,5902 ± 0,8231*i* y −0,9197. La más lenta es −0,92: lo que queda de error se va encogiendo como *e*^−0,92 *t*, a algo menos de la mitad cada segundo (*e*^−0,92 ≈ 0,40). Por eso, en la figura de la sección 4, el PID tarda unos 5 segundos en devolver el péndulo a la vertical.
+7. −4,5902 ± 0,8231*i* y −0,9197. La más lenta es −0,92: lo que queda de error se va encogiendo como $e^{-0{,}92\,t}$, a algo menos de la mitad cada segundo ($e^{-0{,}92} \approx 0{,}40$). Por eso, en la figura de la sección 4, el PID tarda unos 5 segundos en devolver el péndulo a la vertical.
 
-8. Dos polos en −6 son (*s* + 6)² = *s*² + 12 *s* + 36. Así que *K*_d + 0,1 = 12 y *K*ₚ − 9,81 = 36: *K*_d = 11,9 y *K*ₚ = 45,81. `eig(A - B*[45.81 11.9])` da −6,0000 ± 0,0000*i*: la raíz doble, con una parte imaginaria que es solo redondeo.
+8. Dos polos en −6 son (*s* + 6)² = *s*² + 12 *s* + 36. Así que $K_d$ + 0,1 = 12 y $K_p$ − 9,81 = 36: $K_d$ = 11,9 y $K_p$ = 45,81. `eig(A - B*[45.81 11.9])` da −6,0000 ± 0,0000*i*: la raíz doble, con una parte imaginaria que es solo redondeo.
