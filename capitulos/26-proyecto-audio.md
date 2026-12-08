@@ -66,7 +66,6 @@ duracion = n / fs
 pico = max(abs(x))
 t = (0:n-1) / fs;
 plot(t, x)
-xlabel("tiempo (s)")
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
@@ -75,7 +74,7 @@ xlabel("tiempo (s)")
 
 Un sonido es una onda de presión en el aire. El micrófono la mide muchas veces por segundo, y cada medida es una **muestra**. `audioread` lee el archivo y devuelve dos cosas: el vector de muestras, `x`, con valores entre −1 y 1, y la **frecuencia de muestreo**, `fs`: 8000 muestras por segundo. Con 16 000 muestras, la grabación dura 2 segundos. El valor más grande, `pico`, es 0.7904: no llega a 1, así que nada se ha recortado al guardar.
 
-Vista de lejos, la gráfica es una mancha. Se distinguen los cuatro tramos de las notas, cada uno de medio segundo, que crecen y se apagan; pero el zumbido y el siseo lo llenan todo. A simple vista, en el tiempo, no hay forma de separarlos.
+En la gráfica, el eje horizontal es el tiempo, `t`, en segundos. Vista de lejos, es una mancha. Se distinguen los cuatro tramos de las notas, cada uno de medio segundo, que crecen y se apagan; pero el zumbido y el siseo lo llenan todo. A simple vista, en el tiempo, no hay forma de separarlos.
 
 ### 2 · El espectro
 
