@@ -1,5 +1,7 @@
 # Mirar y ver · MATLAB · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1486285781.svg)](https://doi.org/10.5281/zenodo.25641907)
+
 Aprender MATLAB viendo cómo se ejecuta cada programa, línea a línea y con la memoria a la vista. Es el sexto libro de la colección, después de los de Python, R, Julia, SageMath y Lean 4. Está hecho con Jupyter Book 2 (motor MyST) y se publica en GitHub Pages.
 
 ## Las dos rutas
@@ -42,6 +44,12 @@ npm ci                    # instala MyST en la versión fijada
 npx myst start            # vista previa local
 npx myst build --html     # construye la web en _build/html
 ```
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · MATLAB · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641908>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641907>, que lleva a la última versión.
 
 ## Licencia
 
