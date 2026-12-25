@@ -1,6 +1,6 @@
 {
   "codigo": "x = [0 3 6];\ny = [0; 4];\nD = zeros(2, 3);\nfor i = 1:2\n    for j = 1:3\n        D(i, j) = sqrt(x(j)^2 + y(i)^2);\n    end\nend\nD\nD2 = sqrt(x.^2 + y.^2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

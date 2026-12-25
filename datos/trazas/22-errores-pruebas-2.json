@@ -1,6 +1,6 @@
 {
   "codigo": "r1 = raiz(9)\ntry\n    r2 = raiz(-4)\ncatch e\n    disp(e.identifier)\n    disp(e.message)\nend\n\nfunction r = raiz(x)\n    if x < 0\n        error(\"raiz:negativo\", \"No hay raíz real de %g.\", x)\n    end\n    r = sqrt(x);\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

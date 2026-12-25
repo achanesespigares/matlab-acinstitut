@@ -1,6 +1,6 @@
 {
   "codigo": "f = 3; %[control:slider:5c1e]{\"position\":[5,6]}\nx = linspace(0, 1, 200);\ny = sin(2*pi*f*x);\npicos = sum(islocalmax(y))\nplot(x, y)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

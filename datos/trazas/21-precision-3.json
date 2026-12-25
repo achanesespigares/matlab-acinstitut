@@ -1,6 +1,6 @@
 {
   "codigo": "s = 0;\nfor k = 1:10\n    s = s + 0.1;\nend\ns == 1\ndif = abs(s - 1)\nabs(s - 1) < 1e-12\nisapprox(s, 1)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "[x, fs] = audioread(\"datos/grabacion.wav\");\nmelodia = audioread(\"datos/melodia.wav\");\nsnr0 = snrDb(melodia, x)\n[b, a] = ranura(50, fs);\ny = filter(b, a, x);\n[b, a] = ranura(150, fs);\ny = filter(b, a, y);\nsnr1 = snrDb(melodia, y)\ny = pasaBajos(y, fs, 600);\nsnr2 = snrDb(melodia, y)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

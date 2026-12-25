@@ -1,6 +1,6 @@
 {
   "codigo": "fs = 8000;\nfr = 0:0.5:400;\nz = exp(1i*2*pi*fr/fs);\nw0 = 2*pi*50/fs;\nb = [1, -2*cos(w0), 1];\nradios = [0.95 0.99];\nancho = zeros(1, 2);\nfor k = 1:2\n    r = radios(k);\n    a = [1, -2*r*cos(w0), r^2];\n    H = abs(polyval(b, z) ./ polyval(a, z));\n    ancho(k) = 0.5 * sum(H < 1/sqrt(2));\n    plot(fr, H)\n    hold on\nend\nancho\nlegend(\"r = 0.95\", \"r = 0.99\")\nxlabel(\"frecuencia (Hz)\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

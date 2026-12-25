@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(x) x.^2 - 2;\na = 1;\nb = 2;\nwhile b - a > 0.01\n    m = (a + b) / 2;\n    if f(a) * f(m) <= 0\n        b = m;\n    else\n        a = m;\n    end\nend\nraiz = (a + b) / 2",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

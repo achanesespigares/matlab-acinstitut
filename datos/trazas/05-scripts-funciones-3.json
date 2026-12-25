@@ -1,6 +1,6 @@
 {
   "codigo": "temps = [14 19 11 23 17];\n[alto, bajo] = extremos(temps)\nsolo = extremos(temps)\n\nfunction [alto, bajo] = extremos(v)\n    alto = max(v);\n    bajo = min(v);\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

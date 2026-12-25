@@ -1,6 +1,6 @@
 {
   "codigo": "p = parametros();\nK = struct(\"p\", 40, \"i\", 0, \"d\", 0);\n[t, x] = simula([0.1 0], K, p, 5, 0.01);\nmaximoFinal = max(abs(x(t > 4, 1)))\nplot(t, x(:, 1))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

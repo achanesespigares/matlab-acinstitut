@@ -1,6 +1,6 @@
 {
   "codigo": "aprobados = 0;\nfor n = [6.5 8 4 9.5 3]\n    if n >= 5\n        aprobados = aprobados + 1;\n    end\nend\naprobados",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

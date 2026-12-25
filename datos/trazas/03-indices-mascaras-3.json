@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [6.5 8 4 9.5 3];\nnotable = notas >= 7 & notas < 9\nextremos = notas < 4 | notas >= 9\nnosuspenso = ~(notas < 5)\nnotas(notable)\nnotas >= 5 && notas < 7",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

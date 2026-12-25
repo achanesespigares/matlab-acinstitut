@@ -1,6 +1,6 @@
 {
   "codigo": "g = @(x) cos(x) - x;\nfplot(g, [0 2])\nyline(0)\nr = fzero(g, [0 1])",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

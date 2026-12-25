@@ -1,6 +1,6 @@
 {
   "codigo": "a = single(0.1)\nb = double(a)\ne = eps('single')\nc = single(16777216) + 1\nd = a + 0.2;\nk = class(d)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

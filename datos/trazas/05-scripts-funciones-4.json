@@ -1,6 +1,6 @@
 {
   "codigo": "texto = califica(9.5)\ntexto = califica(4)\n\nfunction t = califica(n)\n    if n >= 9\n        t = 'excelente';\n        return\n    end\n    if n >= 5\n        t = 'aprobado';\n    else\n        t = 'suspenso';\n    end\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

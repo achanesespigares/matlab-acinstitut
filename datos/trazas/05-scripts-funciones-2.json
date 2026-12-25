@@ -1,6 +1,6 @@
 {
   "codigo": "total = 100;\nd = duplica(3)\ntotal\n\nfunction r = duplica(x)\n    total = 2 * x;\n    r = total;\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

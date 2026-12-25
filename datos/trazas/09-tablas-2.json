@@ -1,6 +1,6 @@
 {
   "codigo": "T = table([\"Ana\"; \"Luis\"; \"Marta\"], [7; 9; 6], 'VariableNames', [\"nombre\" \"nota\"]);\nnotas = T.nota\nmedia = mean(T.nota)\nfila = T(2, :)\nx = T{2, \"nota\"}",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

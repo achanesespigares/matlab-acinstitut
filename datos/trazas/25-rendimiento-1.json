@@ -1,6 +1,6 @@
 {
   "codigo": "v = [7 3 9 3 5 9];\ncomparaciones = 0;\nhay = false;\nfor i = 1:numel(v)\n    for j = i+1:numel(v)\n        comparaciones = comparaciones + 1;\n        if v(i) == v(j)\n            hay = true;\n        end\n    end\nend\nhay, comparaciones\ns = sort(v)\nrepetidos = any(diff(s) == 0)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "k = 0.1;\ndt = 1;\nT = 90;\nfor n = 1:10\n    T = T + dt * (-k * (T - 20));\nend\nexacta = 20 + 70 * exp(-k * 10)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

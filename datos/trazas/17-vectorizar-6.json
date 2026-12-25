@@ -1,6 +1,6 @@
 {
   "codigo": "r = 3.7;\nx = zeros(1, 6);\nx(1) = 0.2;\nfor k = 1:5\n    x(k + 1) = r * x(k) * (1 - x(k));\nend\nx",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

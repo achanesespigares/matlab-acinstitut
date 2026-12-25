@@ -1,6 +1,6 @@
 {
   "codigo": "A = [1 2; 2 4];\nr = rank(A)\nd = det(A)\nx = A \\ [3; 6]",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

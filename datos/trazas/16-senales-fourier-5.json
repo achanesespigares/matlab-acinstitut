@@ -1,6 +1,6 @@
 {
   "codigo": "h = [0 1 2 3 4 5];\nT = [12.1 15.3 17.0 17.2 15.9 12.8];\np = polyfit(h, T, 2)\nhh = linspace(0, 5, 100);\nplot(h, T, \"o\")\nhold on\nplot(hh, polyval(p, hh))\nhora = -p(2) / (2 * p(1))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

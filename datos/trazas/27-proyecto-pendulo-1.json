@@ -1,6 +1,6 @@
 {
   "codigo": "p = parametros();\nf = @(t, x) dinamica(x, 0, p);\n[t, x] = ode45(f, [0 3], [0.1; 0]);\nk = find(abs(x(:, 1)) > pi/2, 1);\ntCae = t(k)\nplot(t, x(:, 1))\nyline(pi/2, \"--\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

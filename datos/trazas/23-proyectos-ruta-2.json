@@ -1,6 +1,6 @@
 {
   "codigo": "v = [1 2 9];\nm = mean(v)\n\nfunction r = mean(x)\n    r = median(x);\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

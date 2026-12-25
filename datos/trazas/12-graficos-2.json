@@ -1,6 +1,6 @@
 {
   "codigo": "x = linspace(0, 2*pi, 7);\nplot(x, sin(x))\nx = linspace(0, 2*pi, 100);\nplot(x, sin(x))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

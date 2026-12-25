@@ -1,4 +1,4 @@
-% MATLAB 26.2.0.3476561 (R2026b) Update 3
+% MATLAB 26.2.0.3491903 (R2026b) Update 4
 
 media =
 
@@ -17,13 +17,13 @@ dia =
 markdown: salida_markdown.md
 ~ 425 bytes
 html: salida_html.html
-~ 31370 bytes
+~ 34010 bytes
 latex: salida_latex.tex
 ~ 1193 bytes
 pdf: salida_pdf.pdf
-~ 170650 bytes
+~ 170649 bytes
 docx: salida_docx.docx
-~ 25430 bytes
+~ 25433 bytes
 m: salida_m.m
 ~ 233 bytes
 ipynb: salida_ipynb.ipynb

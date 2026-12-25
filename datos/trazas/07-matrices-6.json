@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [7 5 9; 6 8 4];\naprobado = notas >= 5\ncuantos = sum(aprobado(:))\n[f, c] = find(notas < 5)\nnotas(notas < 5) = 5",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

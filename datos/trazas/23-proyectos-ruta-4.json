@@ -1,6 +1,6 @@
 {
   "codigo": "carpeta = fullfile(tempdir, \"prestado23\");\nmkdir(carpeta);\nwritelines([\"function r = mean(x)\", \"r = max(x);\", \"end\"], fullfile(carpeta, \"mean.m\"))\nv = [1 2 9];\na = mean(v)\naddpath(carpeta)\nb = mean(v)\nmia = contains(which(\"mean\"), \"prestado23\")\nrmpath(carpeta)\nc = mean(v)\nrmdir(carpeta, \"s\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

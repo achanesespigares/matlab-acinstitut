@@ -1,6 +1,6 @@
 {
   "codigo": "v = [10 20 30];\nm = logical([1 0 1])\nv(m)\nv([1 0 1])",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

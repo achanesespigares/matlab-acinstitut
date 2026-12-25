@@ -1,6 +1,6 @@
 {
   "codigo": "e1 = eps(1)\ne2 = eps(1000)\ne3 = eps(1e16)\na = 1e16;\na + 1 == a\nm = flintmax\nm + 1 == m",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

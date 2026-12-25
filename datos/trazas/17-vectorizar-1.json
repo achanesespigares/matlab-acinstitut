@@ -1,6 +1,6 @@
 {
   "codigo": "precios = [12 8.5 20 3];\ntotal = 0;\nfor k = 1:numel(precios)\n    total = total + precios(k) * 1.21;\nend\ntotal\ntotal2 = sum(precios * 1.21)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

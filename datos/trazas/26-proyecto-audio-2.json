@@ -1,6 +1,6 @@
 {
   "codigo": "[x, fs] = audioread(\"datos/grabacion.wav\");\n[f, A] = espectro(x, fs);\nfuertes = f(islocalmax(A) & A > 0.03)'\nplot(f, A)\nxlim([0 1000])\nxlabel(\"frecuencia (Hz)\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

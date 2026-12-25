@@ -1,6 +1,6 @@
 {
   "codigo": "carpeta = fullfile(tempdir, \"mirar23\");\nmkdir(carpeta);\nwritelines([\"function y = doble(x)\", \"y = 2*x;\", \"end\"], fullfile(carpeta, \"doble.m\"))\nantes = exist(\"doble\")\naddpath(carpeta)\nahora = exist(\"doble\")\nd = doble(21)\nrmpath(carpeta)\ndespues = exist(\"doble\")\nrmdir(carpeta, \"s\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

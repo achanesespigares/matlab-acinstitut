@@ -1,6 +1,6 @@
 {
   "codigo": "rng(2)\nt = linspace(0, 10, 200);\ny = sin(t) + 0.3 * randn(size(t));\ns = movmean(y, 15);\nplot(t, y, \".\")\nhold on\nplot(t, s, \"LineWidth\", 2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

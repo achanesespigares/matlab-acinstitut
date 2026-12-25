@@ -1,6 +1,6 @@
 {
   "codigo": "datos = {\"7\", \"x\", 4};\ntotal = 0;\nfor k = 1:numel(datos)\n    try\n        total = total + numero(datos{k});\n    catch e\n        if strcmp(e.identifier, \"numero:noEsNumero\")\n            fprintf(\"Salto el dato %d: %s\\n\", k, e.message)\n        else\n            rethrow(e)\n        end\n    end\nend\ntotal\n\nfunction n = numero(d)\n    if isnumeric(d)\n        n = d;\n    else\n        n = str2double(d);\n        if isnan(n)\n            error(\"numero:noEsNumero\", \"'%s' no es un número.\", d)\n        end\n    end\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

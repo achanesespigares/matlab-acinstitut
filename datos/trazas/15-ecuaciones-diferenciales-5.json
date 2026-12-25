@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(t, y) [0.5*y(1) - 0.02*y(1)*y(2); -0.8*y(2) + 0.01*y(1)*y(2)];\n[t, Y] = ode45(f, [0 40], [40; 20]);\ntiledlayout(2, 1)\nnexttile\nplot(t, Y)\nlegend(\"conejos\", \"zorros\")\nnexttile\nplot(Y(:, 1), Y(:, 2))\nxlabel(\"conejos\")\nylabel(\"zorros\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

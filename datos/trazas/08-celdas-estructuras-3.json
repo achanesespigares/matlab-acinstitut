@@ -1,6 +1,6 @@
 {
   "codigo": "alumno.nombre = 'Ana';\nalumno.notas = [7 5 9];\nalumno.edad = 17;\nalumno\nm = mean(alumno.notas)\nalumno.edad = alumno.edad + 1;\ncampos = fieldnames(alumno)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

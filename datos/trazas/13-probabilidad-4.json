@@ -1,6 +1,6 @@
 {
   "codigo": "rng(3)\nn = 2000;\nd = randi(6, 1, n);\nmedia = cumsum(d) ./ (1:n);\nplot(media)\nyline(3.5, \"--\")\nfinal = media(end)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

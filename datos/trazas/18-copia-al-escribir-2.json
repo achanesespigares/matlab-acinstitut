@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [4 7 5.5 9];\nm = media(notas)\nnuevas = aprueba(notas)\nnotas\n\nfunction m = media(v)\n    m = sum(v) / numel(v);\nend\n\nfunction v = aprueba(v)\n    v(v < 5) = 5;\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

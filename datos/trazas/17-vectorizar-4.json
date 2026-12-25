@@ -1,6 +1,6 @@
 {
   "codigo": "cuadrados = [];\nfor k = 1:5\n    cuadrados(end + 1) = k^2;\nend\nc2 = zeros(1, 5);\nfor k = 1:5\n    c2(k) = k^2;\nend\nc3 = (1:5).^2",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "x = 1e-8;\nf1 = (1 - cos(x)) / x^2\nf2 = 2 * sin(x/2)^2 / x^2\ng1 = exp(1e-10) - 1\ng2 = expm1(1e-10)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

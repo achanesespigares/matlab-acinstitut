@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [4 7 5.5 9 3 6];\naprobados = 0;\nfor k = 1:numel(notas)\n    if notas(k) >= 5\n        aprobados = aprobados + 1;\n    end\nend\naprobados\nn = sum(notas >= 5)\nmedia = mean(notas(notas >= 5))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(x) x.^2 - 2;\nr = fzero(f, 1)\ncomprueba = f(r)\nr2 = fzero(f, -1)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

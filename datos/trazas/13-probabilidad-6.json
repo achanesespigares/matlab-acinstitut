@@ -1,6 +1,6 @@
 {
   "codigo": "rng(5)\nz = randn(1, 10000);\nm = mean(z)\ns = std(z)\nhistogram(z, \"Normalization\", \"pdf\")\nhold on\nt = linspace(-4, 4, 200);\nplot(t, exp(-t.^2 / 2) / sqrt(2*pi), \"LineWidth\", 2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

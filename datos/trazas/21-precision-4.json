@@ -1,6 +1,6 @@
 {
   "codigo": "p = uint8([200 100]);\ns1 = p(1) + p(2)\nm1 = (p(1) + p(2)) / 2\nm2 = mean(p)\nm3 = p(1) / 2 + p(2) / 2\nr = uint8(5) - uint8(10)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

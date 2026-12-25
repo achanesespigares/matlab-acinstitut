@@ -1,6 +1,6 @@
 {
   "codigo": "cuadrado = @(x) x.^2;\naplica = @(g, v) g(v);\naplica(cuadrado, [1 2 3])\naplica(@sqrt, [4 9])\nb = 7;\nr = fzero(@(x) x.^2 - b, 2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

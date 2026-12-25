@@ -1,6 +1,6 @@
 {
   "codigo": "g = 9.81;\nL = 1;\nf = @(t, y) [y(2); -(g / L) * sin(y(1))];\n[t1, Y1] = ode45(f, [0 10], [0.2; 0]);\n[t2, Y2] = ode45(f, [0 10], [2.5; 0]);\nplot(t1, Y1(:, 1), t2, Y2(:, 1))\nlegend(\"0.2 rad\", \"2.5 rad\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

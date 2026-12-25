@@ -1,6 +1,6 @@
 {
   "codigo": "A = [2 1; 1 2];\nlambda = eig(A)\n[V, D] = eig(A)\ncomprueba = A * V(:, 2) - lambda(2) * V(:, 2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

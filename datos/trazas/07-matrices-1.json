@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [7 5 9; 6 8 4]\n[f, c] = size(notas)\nx = notas(2, 3)\nfila = notas(1, :)\ncolumna = notas(:, 2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "p = parametros();\nx = [0.1; 0];\ndt = 0.01;\nKp = 40;\nfor k = 1:5\n    u = -Kp * x(1);\n    [~, xs] = ode45(@(t, y) dinamica(y, u, p), [0 dt], x);\n    x = xs(end, :)';\nend\nx",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

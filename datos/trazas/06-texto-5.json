@@ -1,6 +1,6 @@
 {
   "codigo": "nota = 7.25;\nfrase = \"Tu nota es \" + nota\nc = ['Tu nota es ' num2str(nota)]\nt = sprintf('Tu nota es %.3f', nota)\nx = str2double(\"3.5\")\ny = str2double(\"3,5\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

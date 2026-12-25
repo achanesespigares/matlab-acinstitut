@@ -1,6 +1,6 @@
 {
   "codigo": "a = [10 20 30 40];\nb = a;\nc = a;\nb(2) = 0;\na\nb",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

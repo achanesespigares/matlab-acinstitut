@@ -1,6 +1,6 @@
 {
   "codigo": "t = [0; 1; 2; 3];\ny = [1.1; 2.9; 5.2; 6.8];\nc = [ones(4, 1) t] \\ y;\nplot(t, y, \"o\")\nhold on\nplot(t, c(1) + c(2) * t)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

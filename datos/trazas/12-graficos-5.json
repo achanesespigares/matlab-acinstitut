@@ -1,6 +1,6 @@
 {
   "codigo": "altura = [160 172 155 181 168 175];\npeso = [55 70 50 82 63 72];\nscatter(altura, peso, \"filled\")\nxlabel(\"altura (cm)\")\nylabel(\"peso (kg)\")\nxlim([150 190])",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

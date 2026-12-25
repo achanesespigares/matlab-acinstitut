@@ -1,6 +1,6 @@
 {
   "codigo": "x = 0:4;\ny = [0 2 1 3 2];\nxx = 0:0.1:4;\nlineal = interp1(x, y, xx);\nsuave = interp1(x, y, xx, \"spline\");\nplot(x, y, \"o\", xx, lineal, \"--\", xx, suave)\nlegend(\"medidas\", \"lineal\", \"spline\")\nv = interp1(x, y, 2.5)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

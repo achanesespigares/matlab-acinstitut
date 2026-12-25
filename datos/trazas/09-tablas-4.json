@@ -1,6 +1,6 @@
 {
   "codigo": "T = table([\"Ana\"; \"Luis\"; \"Marta\"], [7; 9; 6], [8; 6; 9], 'VariableNames', [\"nombre\" \"ex1\" \"ex2\"]);\nT.media = (T.ex1 + T.ex2) / 2\nT.aprobado = T.media >= 7\nT.ex2 = []",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

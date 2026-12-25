@@ -1,6 +1,6 @@
 {
   "codigo": "%% Sección 1: los datos\ncompras = [12 30 8];\ntotal = 0;\n%% Sección 2: sumar\nfor c = compras\n    total = total + c;\nend\ntotal\n%% Sección 2, otra vez\nfor c = compras\n    total = total + c;\nend\ntotal",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

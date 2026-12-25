@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [6.5 8 5 9.5];\nsubidas = notas + 0.5\ndobles = notas * 2\npesos = [0.2 0.2 0.3 0.3];\nparciales = notas .* pesos\nfinal = sum(parciales)\naprobado = notas >= 5\ntotal = notas * pesos",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

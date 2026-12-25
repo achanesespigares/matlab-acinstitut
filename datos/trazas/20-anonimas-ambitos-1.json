@@ -1,6 +1,6 @@
 {
   "codigo": "a = 2;\nf = @(x) a * x;\nf(3)\na = 5;\nf(3)\ng = @(x) a * x;\ng(3)\ns = functions(f);\nw = s.workspace{1}",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

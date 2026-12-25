@@ -1,6 +1,6 @@
 {
   "codigo": "A = table([\"Ana\"; \"Luis\"], [7; 9], 'VariableNames', [\"nombre\" \"nota\"]);\nB = table([\"Luis\"; \"Ana\"], [18; 17], 'VariableNames', [\"nombre\" \"edad\"]);\nC = join(A, B)\nM = C{:, [\"nota\" \"edad\"]}\nA.notas",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "H = hilb(8);\nc = cond(H)\nx0 = ones(8, 1);\nb = H * x0;\nx = H \\ b;\nerr = max(abs(x - x0))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

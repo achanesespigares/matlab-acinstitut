@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(t, y) [y(2); -9.81 * sin(y(1))];\no = odeset(\"RelTol\", 1e-10, \"AbsTol\", 1e-10);\nfs = 20;\n[t, Y] = ode45(f, (0:1199) / fs, [2.5; 0], o);\nn = numel(t);\nA = 2 * abs(fft(Y(:, 1))) / n;\nfr = (0:n-1) * fs / n;\nstem(fr(1:61), A(1:61))\n[~, k] = max(A(2:n/2));\nfrecuencia = fr(k + 1)\nperiodo = 1 / frecuencia",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

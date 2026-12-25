@@ -1,6 +1,6 @@
 {
   "codigo": "a = [1 2 3];\na = escala(a)\n\nfunction x = escala(x)\n    x = x .* 1.1;\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

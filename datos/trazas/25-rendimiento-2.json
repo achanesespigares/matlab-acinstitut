@@ -1,6 +1,6 @@
 {
   "codigo": "x = [2 4 4 4 5 5 7 9];\nllamadas = 0;\nsuma = 0;\nfor k = 1:numel(x)\n    m = mean(x);\n    llamadas = llamadas + 1;\n    suma = suma + (x(k) - m)^2;\nend\nllamadas\ndesv = sqrt(suma / numel(x))\nm = mean(x);\ndesv2 = sqrt(sum((x - m).^2) / numel(x))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

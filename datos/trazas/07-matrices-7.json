@@ -1,6 +1,6 @@
 {
   "codigo": "v = 1:6;\nR = reshape(v, 2, 3)\ncentrado = R - mean(R)\nJ = [R; 7 8 9]\nK = [R, [10; 20]]\nE = [R, [1 2 3]]",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

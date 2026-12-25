@@ -1,6 +1,6 @@
 {
   "codigo": "clase(1).nombre = 'Ana';\nclase(1).nota = 7;\nclase(2).nombre = 'Luis';\nclase(2).nota = 9;\nn = numel(clase)\ntodas = [clase.nota]\n[~, i] = max(todas);\nmejor = clase(i).nombre",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

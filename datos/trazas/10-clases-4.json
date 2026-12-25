@@ -1,6 +1,6 @@
 {
   "codigo": "r = Rectangulo(3, 2);\na1 = r.area\nr.ancho = 5;\na2 = r.area\nr.alto = -1;",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

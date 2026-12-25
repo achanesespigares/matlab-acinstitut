@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(v) (1 - v(1)).^2 + 100 * (v(2) - v(1).^2).^2;\nf([0 0])\n[v, fv] = fminsearch(f, [-1 2])",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

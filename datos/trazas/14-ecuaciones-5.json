@@ -1,6 +1,6 @@
 {
   "codigo": "A = @(r) 2*pi*r.^2 + 2000 ./ r;\nfplot(A, [2 12])\n[r, Amin] = fminbnd(A, 2, 12)\nh = 1000 / (pi * r^2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

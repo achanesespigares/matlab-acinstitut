@@ -1,6 +1,6 @@
 {
   "codigo": "f = @(t, y) [y(2); -9.81 * sin(y(1))];\nE = @(Y) 0.5 * Y(:, 2).^2 - 9.81 * cos(Y(:, 1));\n[t1, Y1] = ode45(f, [0 60], [2.5; 0]);\n[t2, Y2] = ode45(f, [0 60], [2.5; 0], odeset(\"RelTol\", 1e-10, \"AbsTol\", 1e-10));\nplot(t1, E(Y1) - E(Y1(1, :)), t2, E(Y2) - E(Y2(1, :)))\nlegend(\"de serie\", \"RelTol 1e-10\")\nderiva = [E(Y1(end, :)) - E(Y1(1, :)), E(Y2(end, :)) - E(Y2(1, :))]\npasos = [numel(t1), numel(t2)]",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [6.5 8 4 9.5 3];\nnotas([1 3])\nnotas(2:4)\nnotas(end-1:end)\nnotas([5 1])\nprimeras = notas(1:3)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

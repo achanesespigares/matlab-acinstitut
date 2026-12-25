@@ -1,6 +1,6 @@
 {
   "codigo": "x = [1 2 3];\ny = x;\nx = x * 2;\ny",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

@@ -1,6 +1,6 @@
 {
   "codigo": "nombres = {'Ana', 'Luis', 'Marta'};\nlargos = zeros(1, 3);\nfor k = 1:numel(nombres)\n    largos(k) = numel(nombres{k});\nend\nlargos\notra = cellfun(@numel, nombres)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

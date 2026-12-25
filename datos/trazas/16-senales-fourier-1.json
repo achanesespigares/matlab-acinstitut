@@ -1,6 +1,6 @@
 {
   "codigo": "fs = 100;\nt = (0:99) / fs;\nx = sin(2*pi*5*t) + 0.5*sin(2*pi*12*t);\nplot(t, x)\nxlabel(\"t (s)\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

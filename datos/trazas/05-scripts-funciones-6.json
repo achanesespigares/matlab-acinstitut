@@ -1,6 +1,6 @@
 {
   "codigo": "a = area(3, 2)\nb = area(4)\nc = area(-1, 2)\n\nfunction A = area(base, altura)\n    arguments\n        base (1,1) double {mustBePositive}\n        altura (1,1) double {mustBePositive} = base\n    end\n    A = base * altura;\nend",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

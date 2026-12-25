@@ -1,6 +1,6 @@
 {
   "codigo": "g = 9.81;\nb = 0.1;\nA = [0 1; g -b];\nB = [0; 1];\nK = [40 10];\npolosSin = eig(A)\npolosCon = eig(A - B*K)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

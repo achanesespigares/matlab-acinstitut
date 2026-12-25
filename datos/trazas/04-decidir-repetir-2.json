@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [6.5 8 4 9.5 3];\nsuma = 0;\nfor k = 1:numel(notas)\n    suma = suma + notas(k);\nend\nmedia = suma / numel(notas)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

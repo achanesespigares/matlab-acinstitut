@@ -1,4 +1,4 @@
-% MATLAB 26.2.0.3476561 (R2026b) Update 3
+% MATLAB 26.2.0.3491903 (R2026b) Update 4
 
 ans =
 
@@ -16,7 +16,7 @@ ans =
 
    1
 
-~ doble bucle 24.9 ms, sort 0.287 ms, 87 veces
+~ doble bucle 22.4 ms, sort 0.258 ms, 87 veces
 
 ans =
 
@@ -44,7 +44,7 @@ ans =
 
    1
 
-~ mean dentro del bucle 75.1 ms, fuera 0.035 ms
+~ mean dentro del bucle 67.6 ms, fuera 0.033 ms
 
 acel =
 
@@ -65,8 +65,8 @@ ans =
 
      2
 
-~ tic/toc de A*A: 1.05 ms; timeit: 0.70 ms
-~ primera llamada 0.143 ms, segunda 0.061 ms
+~ tic/toc de A*A: 0.92 ms; timeit: 0.59 ms
+~ primera llamada 0.100 ms, segunda 0.068 ms
 
 nombresMias = 
 
@@ -80,7 +80,7 @@ ans =
      1     1     1     1
 
 la más lenta de las tres: ordena25
-~ informe25 12.9 ms, limpia25 0.4 ms, ordena25 9.6 ms, resume25 2.7 ms
+~ informe25 10.8 ms, limpia25 0.3 ms, ordena25 8.1 ms, resume25 2.2 ms
 
 ans =
 
@@ -97,7 +97,7 @@ ans =
     'MATLAB has computational multithreading disabled.
      To enable multithreading please restart MATLAB without singleCompThread option.'
 
-~ M*M (2000 x 2000) con 1 hilo 209 ms; bucle escalar de un millón 1.4 ms
+~ M*M (2000 x 2000) con 1 hilo 184 ms; bucle escalar de un millón 1.1 ms
 
 ans =
 

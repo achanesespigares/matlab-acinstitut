@@ -1,6 +1,6 @@
 {
   "codigo": "[x, fs] = audioread(\"datos/grabacion.wav\");\nn = numel(x)\nduracion = n / fs\npico = max(abs(x))\nt = (0:n-1) / fs;\nplot(t, x)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

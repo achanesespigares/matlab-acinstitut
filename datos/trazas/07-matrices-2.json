@@ -1,6 +1,6 @@
 {
   "codigo": "A = [1 2 3; 4 5 6];\nA(4)\ntodo = A(:)\n[f, c] = ind2sub(size(A), 4)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

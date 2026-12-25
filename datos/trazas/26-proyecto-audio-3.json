@@ -1,6 +1,6 @@
 {
   "codigo": "fs = 8000;\nw0 = 2*pi*50/fs\nb = [1, -2*cos(w0), 1]\na = [1, -2*0.99*cos(w0), 0.99^2]\nz50 = exp(1i*w0);\ng50 = abs(polyval(b, z50) / polyval(a, z50))\nz262 = exp(1i*2*pi*262/fs);\ng262 = abs(polyval(b, z262) / polyval(a, z262))",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

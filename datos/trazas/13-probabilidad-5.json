@@ -1,6 +1,6 @@
 {
   "codigo": "rng(4)\nn = 3000;\nx = rand(n, 1);\ny = rand(n, 1);\ndentro = x.^2 + y.^2 <= 1;\nscatter(x(dentro), y(dentro), 6, \"filled\")\nhold on\nscatter(x(~dentro), y(~dentro), 6, \"filled\")\naxis equal\npiAprox = 4 * mean(dentro)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

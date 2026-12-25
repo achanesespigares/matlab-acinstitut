@@ -1,6 +1,6 @@
 {
   "codigo": "p = parametros();\nviento = 2;\nKpd = struct(\"p\", 40, \"i\", 0, \"d\", 10);\n[t, x1] = simula([0 0], Kpd, p, 15, 0.01, viento);\nKpid = struct(\"p\", 40, \"i\", 20, \"d\", 10);\n[~, x2] = simula([0 0], Kpid, p, 15, 0.01, viento);\nfinalPD = x1(end, 1)\nfinalPID = x2(end, 1)\nplot(t, x1(:, 1), t, x2(:, 1))\nlegend(\"PD\", \"PID\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

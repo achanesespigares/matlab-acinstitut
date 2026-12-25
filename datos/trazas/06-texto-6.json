@@ -1,6 +1,6 @@
 {
   "codigo": "frase = \"el gato come pescado\";\npalabras = split(frase)\nn = numel(palabras)\ntiene = contains(frase, \"gato\")\nnueva = replace(frase, \"gato\", \"perro\")\notra = join(flip(palabras), \" \")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

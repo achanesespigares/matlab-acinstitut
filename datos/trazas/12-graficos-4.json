@@ -1,6 +1,6 @@
 {
   "codigo": "notas = [7 5 9 6 8 4 7 6];\ntiledlayout(2, 1)\nnexttile\nbar(notas)\ntitle(\"Cada nota\")\nnexttile\nhistogram(notas, 3.5:1:9.5)\ntitle(\"Cuántas hay de cada\")",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

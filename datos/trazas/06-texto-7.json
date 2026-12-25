@@ -1,6 +1,6 @@
 {
   "codigo": "c = 'ab' + 1\ns = \"ab\" + 1\nvacio_c = ''\nvacio_s = \"\"\nm = ['uno'; 'dos']\nr = ['uno'; 'tres']",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

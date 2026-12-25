@@ -1,6 +1,6 @@
 {
   "codigo": "a = 0.1 + 0.2\na == 0.3\nabs(a - 0.3) < 1e-12\n1 / 0\n0 / 0\nb = int8(200)\nc = int32(7) / int32(2)",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

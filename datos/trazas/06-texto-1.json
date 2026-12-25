@@ -1,6 +1,6 @@
 {
   "codigo": "nombre = 'Lucía';\nn = numel(nombre)\ninicial = nombre(1)\nal_reves = nombre(end:-1:1)\ncodigos = double(nombre)\nnombre(1) = 'l'",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",

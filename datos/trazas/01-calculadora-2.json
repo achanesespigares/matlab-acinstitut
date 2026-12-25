@@ -1,6 +1,6 @@
 {
   "codigo": "precio = 40;\ndescuento = 0.15;\nfinal = precio * (1 - descuento)\nfinal\nprecio = 50;\nfinal",
-  "motor": "MATLAB 26.2.0.3476561 (R2026b) Update 3",
+  "motor": "MATLAB 26.2.0.3491903 (R2026b) Update 4",
   "pasos": [
     {
       "tipo": "inicio",
