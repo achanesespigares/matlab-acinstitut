@@ -60,7 +60,7 @@ El doble bucle compara cada número con todos los que tiene detrás: el primero,
 
 Ordenados, los repetidos quedan uno al lado del otro: `s` es `[3 3 5 7 9 9]`. Basta con mirar cada número y el siguiente. `diff(s)` da las 5 diferencias, y un repetido es una diferencia 0. Ordenar también cuesta, pero mucho menos: el trabajo de `sort` crece como *n* log *n*, y el del doble bucle, como *n*².
 
-Con 6 números no se nota. Con 5000 números al azar, en un ordenador de GitHub, el doble bucle tardó 22,9 ms, y `sort` con `diff`, 0,077 ms: unas 300 veces menos. Ninguna vectorización ni ningún núcleo de más acerca el doble bucle a eso. El algoritmo va primero.
+Con 6 números no se nota. Con 5000 números al azar, en un ordenador de GitHub, el doble bucle tardó 22,4 ms, y `sort` con `diff`, 0,258 ms: 87 veces menos. Ninguna vectorización ni ningún núcleo de más acerca el doble bucle a eso. El algoritmo va primero.
 
 ### 2 · No repetir lo que no cambia
 
@@ -91,7 +91,7 @@ La desviación de las notas a su media necesita la media. Dentro del bucle, `mea
 
 Fuera del bucle, se calcula una vez. Y el resto se puede escribir sin bucle, como en el capítulo 17: `desv2` también da 2.
 
-Con 20 000 números, el bucle con la media dentro tardó 114 ms, y con la media fuera, 0,2 ms. Es lo mismo que el doble bucle de la sección 1: un trabajo que crece como *n*², escondido dentro de una sola línea de aspecto inocente.
+Con 20 000 números, el bucle con la media dentro tardó 67,6 ms, y con la media fuera, 0,033 ms. Es lo mismo que el doble bucle de la sección 1: un trabajo que crece como *n*², escondido dentro de una sola línea de aspecto inocente.
 
 ### 3 · El techo del paralelismo
 
@@ -118,7 +118,7 @@ Y eso, si repartir fuera gratis. No lo es: hay que preparar a los trabajadores, 
 
 ### 4 · Medir
 
-`tic` y `toc` miden el tiempo entre las dos órdenes: sirven para hacerse una idea. Pero una sola medida engaña. La primera vez que se llama a una función, MATLAB tiene que leerla y prepararla, y tarda más: en GitHub, con una función pequeña, 0,109 ms la primera llamada y 0,073 ms la segunda. Y los tiempos cambian un poco de una ejecución a otra. `timeit(@() f(x))` llama a la función varias veces, descarta las primeras y da un tiempo típico.
+`tic` y `toc` miden el tiempo entre las dos órdenes: sirven para hacerse una idea. Pero una sola medida engaña. La primera vez que se llama a una función, MATLAB tiene que leerla y prepararla, y tarda más: en GitHub, con una función pequeña, 0,100 ms la primera llamada y 0,068 ms la segunda. Y los tiempos cambian un poco de una ejecución a otra. `timeit(@() f(x))` llama a la función varias veces, descarta las primeras y da un tiempo típico.
 
 Para saber **dónde** se va el tiempo, el perfilador:
 
@@ -131,13 +131,13 @@ profile viewer
 
 `profile viewer` abre un informe con cada función que se ha ejecutado, cuántas veces se ha llamado y cuánto tiempo ha pasado dentro, línea a línea. `profile("info")` da lo mismo como una estructura, para leerlo desde el código.
 
-Aquí, `informe` llama a tres funciones: `limpia`, `ordena` y `resume`, cada una una vez. ¿Cuál es la lenta? El perfilador lo dice: `ordena`. En GitHub, `informe` tardó 13,1 ms en total, porque su tiempo incluye el de las tres; de ellos, `ordena` se llevó 10,1 ms, `resume` 2,6 y `limpia` 0,3. `ordena` es la que hay que mirar: aunque las otras dos no tardaran nada, el informe solo ganaría un 22 %.
+Aquí, `informe` llama a tres funciones: `limpia`, `ordena` y `resume`, cada una una vez. ¿Cuál es la lenta? El perfilador lo dice: `ordena`. En GitHub, `informe` tardó 10,8 ms en total, porque su tiempo incluye el de las tres; de ellos, `ordena` se llevó 8,1 ms, `resume` 2,2 y `limpia` 0,3. `ordena` es la que hay que mirar: aunque las otras dos no tardaran nada, el informe solo ganaría un 23 %.
 
 ### 5 · Los núcleos que ya usas
 
 Muchas funciones de MATLAB ya usan todos los núcleos sin que lo pidas: multiplicar matrices grandes, resolver sistemas con `\` o la transformada de Fourier, por ejemplo. Es el **multihilo implícito**. `maxNumCompThreads` dice cuántos hilos de cálculo puede usar MATLAB.
 
-En GitHub, este libro arranca MATLAB con un solo hilo, para que los resultados salgan iguales en cada máquina: `maxNumCompThreads` da 1. Y así arrancado, MATLAB no deja cambiarlo: `maxNumCompThreads("automatic")` da el error *MATLAB has computational multithreading disabled*. Por eso, lo que se gana no se mide aquí. Con un hilo, el producto de dos matrices de 2000 × 2000 tardó 382 ms. En tu ordenador, mídelo con `timeit(@() M * M)` después de `maxNumCompThreads(1)` y después de `maxNumCompThreads("automatic")`.
+En GitHub, este libro arranca MATLAB con un solo hilo, para que los resultados salgan iguales en cada máquina: `maxNumCompThreads` da 1. Y así arrancado, MATLAB no deja cambiarlo: `maxNumCompThreads("automatic")` da el error *MATLAB has computational multithreading disabled*. Por eso, lo que se gana no se mide aquí. Con un hilo, el producto de dos matrices de 2000 × 2000 tardó 184 ms. En tu ordenador, mídelo con `timeit(@() M * M)` después de `maxNumCompThreads(1)` y después de `maxNumCompThreads("automatic")`.
 
 Un bucle en el que cada vuelta necesita el resultado de la anterior no tiene nada que repartir: va igual con un hilo que con muchos.
 
