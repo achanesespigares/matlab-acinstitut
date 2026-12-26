@@ -35,6 +35,12 @@ El libro está completo. Puedes leer [Cómo leer este libro](capitulos/00-como-l
 
 El libro usa solo MATLAB base, sin toolboxes: todo lo que hay aquí funciona con cualquier licencia, también con la de estudiante y con MATLAB Online.
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · MATLAB · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641908](https://zenodo.org/records/25641908)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641907](https://zenodo.org/records/25641907), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
