@@ -30,7 +30,7 @@ $$
 
 Solving the system means finding the `x` that satisfies `A * x = b`. With numbers, you would divide: if `3x = 6`, then `x = 6 / 3`. With matrices, MATLAB has an operator that does exactly that, the **backslash**: `x = A \ b`. It reads “`A` divides `b` from the left”, because `A` is on the left of `x` in the equation.
 
-The backslash is the heart of MATLAB. Cleve Moler created MATLAB in the late 1970s so that his students could use LINPACK and EISPACK without writing Fortran, and those two libraries were precisely about linear algebra: solving systems and calculating eigenvalues.
+The backslash is the heart of MATLAB. Cleve Moler created MATLAB in the late seventies so that his students could use LINPACK and EISPACK without writing Fortran, and those two libraries were precisely about linear algebra: solving systems and calculating eigenvalues.
 
 :::{important} Solving, not inverting
 `A \ b` doesn't calculate the inverse of `A`. It looks at what kind of matrix it is and chooses the method that makes the most of it: for a general square matrix, Gaussian elimination with row exchanges (the LU factorization); for a rectangular one, least squares. It is faster and more accurate than `inv(A) * b`. And if the system doesn't have a unique solution, it warns you.
