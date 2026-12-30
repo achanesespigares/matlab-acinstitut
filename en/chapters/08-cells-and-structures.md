@@ -9,23 +9,23 @@ subtitle: Storing different kinds of data together
 
 ## Starting point
 
-A student's record in the school office has a name, which is text; some grades, which are a list of numbers; and an age, which is a single number. They are data of different classes and sizes, and yet they go together, in the same record. And the office keeps many records, one after another.
+A student's record in the school office has a name, which is text; some grades, which are a list of numbers; and an age, which is a single number. These are pieces of data of different classes and sizes, and yet they go together, in the same record. And the office keeps many records, one after another.
 
 ## The question
 
-A matrix stores only numbers, all of the same kind, in a grid. How do you store a text, a vector and a number together? And how do you give names to the pieces?
+A matrix stores only numbers, all of the same kind, in a grid. How do you store text, a vector and a number together? And how do you give names to the pieces?
 
 ## The idea
 
 MATLAB has two containers for mixing data:
 
-- A **cell array** is like a matrix of **boxes within boxes**: each position is a cell, a box that stores anything at all, whether a text, a vector or another cell array. You write it in curly braces, `{'Ana', [7 5 9], 17}`, and you get to each cell by its number.
+- A **cell array** is like a matrix of **boxes**. Each box is called a cell, and it can store anything: text, a vector, another cell array. You write the whole array with curly braces, `{'Ana', [7 5 9], 17}`, and you get to each cell by its number.
 - A **structure** is like a **record card**: it has **fields**, each with its name and its value. `student.name` is the field `name` of the structure `student`. You get to each piece by its name.
 
-A cell array is good for a list of different things, and a structure, for describing **one** thing with several properties. And you can combine them: a vector of structures is a list of records, all with the same fields.
+A cell array is good for a list of different things, and a structure is good for describing **one** thing with several properties. And you can combine them: a vector of structures is a list of records, all with the same fields.
 
 :::{important} Curly braces for the contents, parentheses for the cell
-With a cell array, `c{2}` gets what is **inside** cell 2. `c(2)`, on the other hand, takes the cell **with its box**: the result is still a cell array, 1×1. This is the most common confusion with cell arrays. The viewers draw each cell as a box with a dashed border, with its number in curly braces, and each structure as a card with its fields.
+With a cell array, `c{2}` gets what is **inside** cell 2. `c(2)`, on the other hand, takes the cell itself, **box and all**: the result is still a cell array, of size 1×1. This is the most common confusion with cell arrays. The viewers draw each cell as a box with a dashed border, with its number in curly braces, and each structure as a card with its fields.
 :::
 
 ## Building it
@@ -71,9 +71,9 @@ another = cellfun(@numel, names)
 {"archivo":"datos/trazas/08-cells-and-structures-2.json","config":{"columnas":["k","lengths"],"etiqueta":"for over a cell array · cellfun","fila_en":3,"idea":"On each pass, names{k} gets a name out of its box, and numel counts its letters. cellfun does the same with all the cells at once.","titulo":"Box by box"}}
 ```
 
-On each pass, `names{k}` gets a name out of its box, and `numel` counts its letters: 3, 4 and 5. `cellfun` does the same in one line: it applies a function to each cell and puts the results together. The `@` in front of `numel` passes it the **function** instead of calling it; you will see this in depth in *Anonymous functions and scopes*.
+On each pass, `names{k}` gets a name out of its box, and `numel` counts its letters: 3, 4 and 5. `cellfun` does the same in one line: it applies a function to each cell and puts the results together. The `@` in front of `numel` passes `cellfun` the **function** itself instead of calling it; you will see this in depth in *Anonymous functions and scopes*.
 
-Before `string` existed, lists of words were stored this way, in cell arrays of `char`. That is why many MATLAB functions return them, like the `split` of a `char` in chapter *Text*. Today, for a list of texts, a `string` vector is more convenient.
+Before `string` existed, lists of words were stored this way, in cell arrays of `char`. That is why many MATLAB functions return them, as `split` does with a `char` in the chapter *Text: char and string*. Today, for a list of texts, a `string` vector is more convenient.
 
 ### 3 · A structure: fields with names
 
@@ -93,9 +93,9 @@ field_names = fieldnames(student)
 
 The first line **creates** the structure: `student` didn't exist, and it starts out with one field, `name`. Each of the following lines **adds** a field to it. The Command Window shows it like a record card, one field per line.
 
-You use a field like any other variable: `student.grades` is a vector, and `mean(student.grades)` gives its average, `7`. `student.age = student.age + 1` reads the field and writes it again. And `fieldnames` returns the names of the fields in a cell array, in a 3×1 column.
+You use a field like any other variable: `student.grades` is a vector, and `mean(student.grades)` gives its average, `7`. `student.age = student.age + 1` reads the field and writes it again. And `fieldnames` returns the names of the fields in a cell array, a 3×1 column.
 
-### 4 · Creating a structure in one go, and variable fields
+### 4 · Creating a structure all at once, and variable fields
 
 ```matlab
 p = struct('x', 3, 'y', 4);
@@ -110,7 +110,7 @@ p = rmfield(p, 'x')
 {"archivo":"datos/trazas/08-cells-and-structures-4.json","config":{"etiqueta":"struct(…) · p.(field) · isfield · rmfield","idea":"struct creates the structure all at once, with name and value pairs. With a name in parentheses, the field can come from a variable. isfield asks whether a field exists, and rmfield removes it.","titulo":"A point in the plane"}}
 ```
 
-`struct` creates the structure in one line, with name and value pairs: the point (3, 4), which is at distance **5** from the origin. `p.(field)`, with the name in parentheses, uses whatever the variable `field` holds as the name of the field: since it is `'y'`, it changes `p.y`. These are called **dynamic field names**, and they are useful when you don't know the name of the field at the time you write the program, for example because it comes from a file.
+`struct` creates the structure in one line, with name and value pairs: the point (3, 4), which is at a distance of **5** from the origin. `p.(field)`, with the name in parentheses, uses whatever the variable `field` holds as the name of the field: since it is `'y'`, it changes `p.y`. These are called **dynamic field names**, and they are useful when you don't know the name of the field at the time you write the program, for example because it comes from a file.
 
 `isfield` asks whether a field exists, and `rmfield` returns the structure without it. Notice that you have to store the result, `p = rmfield(p, 'x')`: as with the arguments of functions, `rmfield` doesn't touch the `p` it receives, but returns a new one.
 
@@ -177,14 +177,14 @@ c + 1
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/08-cells-and-structures-7.json","config":{"etiqueta":"in depth · struct with cell arrays · dictionary","idea":"If a value in struct is a cell array, it creates a vector of structures, one per cell. cell2mat joins the numbers of a cell array into a vector. A dictionary finds a value by its key. And you can't add to a cell array.","titulo":"Containers with a surprise"}}
+{"archivo":"datos/trazas/08-cells-and-structures-7.json","config":{"etiqueta":"in depth · struct with cell arrays · dictionary","idea":"If you give struct a cell array as a value, you get a vector of structures, one per cell. cell2mat joins the numbers of a cell array into a vector. A dictionary finds a value by its key. And you can't do arithmetic with a cell array.","titulo":"Containers with a surprise"}}
 ```
 
 `struct('name', {'Ana', 'Luis'})` doesn't create **one** structure with a cell array inside, but **two** structures, one per cell: `s` is 1×2. That is the rule for `struct`: a cell array as a value deals its cells out among several elements. To actually store a cell array in a field, you have to put it inside another one: `struct('name', {{'Ana', 'Luis'}})`.
 
-`cell2mat` joins the numbers of a cell array into a normal vector, `[1 2 3]`, if they all fit.
+`cell2mat` joins the numbers of a cell array into an ordinary vector, `[1 2 3]`, if they all fit.
 
-A **`dictionary`**, available since version R2022b, stores pairs of **key** and **value**: here, each name with its grade. `d("Luis")` looks up the key and gives its value, `9`, without going through the list. It is what Python calls a dictionary. Before that, people used `containers.Map`, which still works.
+A **`dictionary`**, available since version R2022b, stores pairs, each with a **key** and a **value**: here, each name with its grade. `d("Luis")` looks up the key and gives its value, `9`, without going through the list. It is what Python calls a dictionary. Before that, people used `containers.Map`, which still works.
 
 And the last line is an error: a cell array isn't a number, even if it stores numbers, and you can't add 1 to it. You have to get the numbers out first, with `cell2mat(c) + 1`, or work with a vector from the start.
 ::::
@@ -199,9 +199,9 @@ Containers for different kinds of data:
 | Get element 1 | `c{1}` | `c[0]` | `c[1]` |
 | Record with fields | structure: `s.name = 'Ana'` | dictionary `s['name']` or class | `NamedTuple`: `(name = "Ana",)` or `struct` |
 | Key and value | `dictionary` | `dict` | `Dict` |
-| Is it copied on assignment? | yes | no: the two variables are the same object | no, if it is mutable |
+| Is it copied on assignment? | yes | no: the two variables are the same object | not if it is mutable |
 
-The last row again. In MATLAB, `b = a` copies the cell array or the structure. In Python, `b = a` makes the two names point to the same list: changing `b` changes `a`.
+Once again, look at the last row. In MATLAB, `b = a` copies the cell array or the structure. In Python, `b = a` makes the two names point to the same list: changing `b` changes `a`.
 :::
 
 ## Connections
@@ -212,7 +212,7 @@ The last row again. In MATLAB, `b = a` copies the cell array or the structure. I
 
 ## What is still missing
 
-A vector of structures stores a row of records, but looking at everybody's grades, filtering them or sorting by name is awkward: you have to join the fields with square brackets every time. Actual data, like the data in a spreadsheet, comes in rows and in columns with names. Does MATLAB have something like that? That is the next chapter, *Tables*.
+A vector of structures stores a row of records, but looking at everybody's grades, filtering them or sorting by name is awkward: you have to join the fields with square brackets every time. Real-world data, like the data in a spreadsheet, comes in rows and in columns with names. Does MATLAB have something like that? That is the next chapter, *Tables*.
 
 ## Exercises
 

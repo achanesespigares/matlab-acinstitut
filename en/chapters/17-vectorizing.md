@@ -1,6 +1,6 @@
 ---
 title: Vectorizing
-subtitle: From the loop to the operation on the whole vector, and how much you gain
+subtitle: From a loop to an operation on the whole vector, and how much you gain
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -19,12 +19,12 @@ How do you go from a loop to an operation on the whole vector? Can you always do
 
 ## The idea
 
-**Vectorizing** means writing an operation on the whole vector, instead of going through it box by box. `sum(prices * 1.21)` instead of a running total; `sum(grades >= 5)` instead of a counter with an `if` inside.
+**Vectorizing** means writing an operation on the whole vector, instead of going through it box by box. You write `sum(prices * 1.21)` instead of a running total, and `sum(grades >= 5)` instead of a counter with an `if` inside.
 
-When MATLAB receives the whole vector, it goes through it internally, in compiled code: a loop written in C, which the processor runs without interpreting anything line by line. For years, that made a MATLAB loop enormously slower than the vectorized operation. Since version R2015b, MATLAB also compiles your loops as it runs them (JIT, or *just-in-time*, compilation), and the difference has shrunk a lot.
+When MATLAB receives the whole vector, it goes through the boxes internally, in compiled code: a loop written in C, which the processor runs without interpreting anything line by line. For years, that made a MATLAB loop enormously slower than the vectorized operation. Since version R2015b, MATLAB compiles all your code, loops included, as it runs it (JIT, or *just-in-time*, compilation), and the difference has shrunk a lot.
 
 :::{important} Vectorizing is, above all, saying what you want
-`sum(grades >= 5)` reads as what it is: how many grades are 5 or higher. The equivalent loop needs five lines and an extra variable. Speed matters sometimes; clarity, always. And when speed does matter, you don't guess: **you measure**.
+`sum(grades >= 5)` reads as what it is: how many grades are 5 or higher. The equivalent loop needs five lines and an extra variable. Speed matters sometimes; clarity always does. And when speed does matter, you don't guess: **you measure**.
 :::
 
 ## Building it
@@ -45,9 +45,9 @@ total2 = sum(prices * 1.21)
 {"archivo":"datos/trazas/17-vectorizing-1.json","config":{"columnas":["k","total"],"etiqueta":"for · running total · sum","fila_en":3,"idea":"The loop applies the tax to each price and adds it, pass by pass. The last line does the same thing all at once: it multiplies the whole vector by 1.21 and adds it up with sum.","titulo":"Adding without a loop"}}
 ```
 
-The loop does two things on each pass: it applies the 21% sales tax in Spain, called IVA, to one price and adds it to the total. The trace table shows the total pass by pass, up to 52.6350.
+The loop does two things on each pass: it applies a 21% sales tax (the rate in Spain, where it's called IVA) to one price and adds the result to the total. The trace table shows the total pass by pass, up to 52.6350.
 
-The last line says the same thing in one go: `prices * 1.21` multiplies the four boxes at once (a number times a vector, chapter 2), and `sum` adds them up. Same result, 52.6350, with no extra variable and no index `k`.
+The last line does the same thing in a single step: `prices * 1.21` multiplies the four boxes at once (a number times a vector, chapter 2), and `sum` adds them up. You get the same result, 52.6350, with no extra variable and no index `k`.
 
 ### 2 · The if inside the loop is a mask
 
@@ -72,7 +72,7 @@ average = mean(grades(grades >= 5))
 {"archivo":"datos/trazas/17-vectorizing-2.json","config":{"columnas":["k","num_passed"],"etiqueta":"if inside the for · mask","fila_en":3,"idea":"An if that decides box by box becomes a mask: grades >= 5 gives a 1 where it is true. Adding up the mask counts; using it as an index filters.","titulo":"Counting and filtering without a loop"}}
 ```
 
-The loop asks box by box and counts the ones that meet the condition: 4. The vectorized version asks them all at once. `grades >= 5` is a **mask** (chapter 3), a vector of ones and zeros, and adding it up counts the ones.
+The loop checks the boxes one by one and counts the ones that meet the condition: 4. The vectorized version checks them all at once. `grades >= 5` is a **mask** (chapter 3), a vector of ones and zeros, and adding it up counts the ones.
 
 The mask also works as an index: `grades(grades >= 5)` keeps the passing grades, and `mean` gives their average, 6.8750. An `if` inside a loop is almost always a mask waiting to be written.
 
@@ -120,7 +120,7 @@ c3 = (1:5).^2
 {"archivo":"datos/trazas/17-vectorizing-4.json","config":{"etiqueta":"growing · zeros · .^","idea":"The first loop makes the vector grow by one box on each pass. The second preallocates it all with zeros and then fills it in. The last line doesn't need a loop.","titulo":"Three ways of making squares"}}
 ```
 
-In the first loop, `squares` starts out empty and **grows** on each pass: 1×1, 1×2, 1×3… Each time it grows, MATLAB has to find room for a longer vector and copy what it already had into it. With five boxes you don't notice. With a hundred thousand, you do: the MATLAB editor underlines it and warns you that the variable changes size on each pass.
+In the first loop, `squares` starts out empty and **grows** on each pass: 1×1, 1×2, 1×3… Each time it grows, MATLAB may have to find room for a longer vector and copy the old boxes into it. With five boxes you don't notice. With a hundred thousand, you do. The MATLAB Editor underlines the variable and warns you that it changes size on each pass.
 
 The second loop first **preallocates** the whole vector with `zeros(1, 5)` and then only changes boxes, without moving anything. It is the right way when you need the loop. And the third line doesn't need one: `(1:5).^2` squares the five boxes all at once, with the dot of `.^` (chapter 7).
 
@@ -140,12 +140,12 @@ D2 = sqrt(x.^2 + y.^2)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/17-vectorizing-5.json","config":{"etiqueta":"two for loops · implicit expansion","idea":"Two nested loops go through each (x, y) pair. A row of x plus a column of y expand to a 2×3 matrix with all the pairs: that is implicit expansion.","titulo":"The distance from each point to the origin"}}
+{"archivo":"datos/trazas/17-vectorizing-5.json","config":{"etiqueta":"two for loops · implicit expansion","idea":"Two nested loops go through each (x, y) pair. A row of x plus a column of y expands to a 2×3 matrix with all the pairs: that is implicit expansion.","titulo":"The distance from each point to the origin"}}
 ```
 
 The two loops go through all the pairs: two values of y times three of x, six passes. Each pass calculates the distance from the point (x, y) to the origin.
 
-The last line does it without loops thanks to **implicit expansion** (chapter 2): `x.^2` is a 1×3 row and `y.^2`, a 2×1 column. When it adds them, MATLAB extends them to 2×3 and adds each pair. The result is the same, `D2`, with 7.2111 in the last box: the distance of the point (6, 4).
+The last line does it without loops thanks to **implicit expansion** (chapter 2): `x.^2` is a 1×3 row and `y.^2` is a 2×1 column. When it adds them, MATLAB extends them to 2×3 and adds each pair. The result, `D2`, is the same, with 7.2111 in the last box: the distance from the point (6, 4) to the origin.
 
 ### 6 · Measuring: how much do you gain?
 
@@ -170,18 +170,18 @@ This program has no viewer: a million passes don't fit in a trace, and the times
 | Task | With a loop | Vectorized | Ratio |
 |---|---|---|---|
 | Add up a million numbers | 7.1 ms | 0.20 ms with `sum` | 35 times |
-| Count the ones greater than 0.5 | 8.7 ms | 1.1 ms with `sum(v > 0.5)` | 8 times |
+| Count the numbers greater than 0.5 | 8.7 ms | 1.1 ms with `sum(v > 0.5)` | 8 times |
 | 100,000 squares, growing | 5.2 ms | 0.11 ms with `(1:n).^2` | 46 times |
 | 100,000 squares, preallocated | 0.13 ms | 0.11 ms with `(1:n).^2` | 1.2 times |
 | A million squares with `arrayfun` | 945 ms | 0.32 ms with `v.^2` | 3000 times |
 
 There are three lessons in the table.
 
-The first: the loop is no longer the disaster it used to be. With the vector preallocated, the squares with a loop take barely 20% longer than `(1:n).^2`. Adding or counting with a loop does cost between 8 and 35 times more than doing it vectorized, but the loop goes through the million boxes in less than a hundredth of a second.
+First, the loop is no longer the disaster it used to be. With the vector preallocated, the squares with a loop take barely 20% longer than `(1:n).^2`. Adding or counting with a loop does cost between 8 and 35 times more than doing it vectorized, but the loop goes through the million boxes in less than a hundredth of a second.
 
-The second: what really punishes a loop is making the vector **grow**. Preallocating it with `zeros` makes it about 40 times faster.
+Second, what really slows a loop down is making the vector **grow**. Preallocating the vector with `zeros` makes the loop about 40 times faster.
 
-The third, the most surprising: `arrayfun` does **not** vectorize. It looks like a single operation, but internally it calls the anonymous function once per box, a million calls, and it takes almost a second: about 3000 times longer than `v.^2`. It is a loop in disguise, and one of the slow ones.
+Third, and most surprising, `arrayfun` does **not** vectorize. It looks like a single operation, but internally it calls the anonymous function once per box, a million calls, and it takes almost a second: about 3000 times longer than `v.^2`. It is a loop in disguise, and one of the slow ones.
 
 ::::{div}
 :class: afondo
@@ -198,16 +198,16 @@ x
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/17-vectorizing-6.json","config":{"columnas":["k","x"],"etiqueta":"in depth · nonlinear recurrence","fila_en":5,"idea":"Each value comes from the previous one through a formula that is neither a sum nor a product: there is no function that goes all the way through. Here the loop, with the vector preallocated, is the right way.","titulo":"The logistic equation"}}
+{"archivo":"datos/trazas/17-vectorizing-6.json","config":{"columnas":["k","x"],"etiqueta":"in depth · nonlinear recurrence","fila_en":5,"idea":"Each value comes from the previous one through a formula that is neither a cumulative sum nor a cumulative product: no function goes through the whole vector for you. Here the loop, with the vector preallocated, is the right way.","titulo":"The logistic map"}}
 ```
 
-The **logistic equation**, x ← r·x·(1 − x), is a classic population model. As with the balance, each value depends on the previous one. But now the rule is neither a sum nor a product, and there is no `cumsum` that solves it: to know the sixth value you have to calculate the five before it, one after another. You get `[0.2000 0.5920 0.8937 0.3516 0.8435 0.4885]`: it goes up and down with no clear pattern. With r = 3.7 the logistic equation is **chaotic**: a tiny change in the starting value ends up giving completely different values.
+The **logistic map**, x ← r·x·(1 − x), is a classic population model. As with the balance, each value depends on the previous one. But now the rule is neither a cumulative sum nor a cumulative product, and there is no `cumsum` that solves it: to know the sixth value you have to calculate the five before it, one after another. You get `[0.2000 0.5920 0.8937 0.3516 0.8435 0.4885]`: it goes up and down with no clear pattern. With r = 3.7 the logistic map is **chaotic**: a tiny change in the starting value ends up giving completely different values.
 
 The same thing happened with Euler's method in chapter 15. In these cases the loop isn't a bad habit: it is what the problem calls for. And with the vector preallocated and JIT compilation, it is fast.
 
-Vectorizing also has a price you don't see: memory. `v.^2 + 2*v + 1` first calculates `v.^2`, then `2*v`, and stores each intermediate result in a whole vector. With a million boxes, each one takes up 8 MB. The loop, on the other hand, goes box by box and stores nothing else.
+Vectorizing also has a price you don't see: memory. `v.^2 + 2*v + 1` first calculates `v.^2`, then `2*v`, and stores each intermediate result in a whole vector. With a million boxes, each of those vectors takes up 8 MB. The loop, on the other hand, goes box by box and stores nothing else.
 
-And one fine detail: the sum from the loop and `sum` don't always give exactly the same number. With the million numbers in section 6, they differ by something of the order of 10⁻⁸, out of a total of 500,032. `sum` doesn't add in the same order as the loop, and with decimal numbers the order changes the last digits (chapter 21).
+And one fine detail: the sum from the loop and `sum` don't always give exactly the same number. With the million numbers in section 6, they differ by something on the order of 10⁻⁸, out of a total of 500,032. `sum` doesn't add in the same order as the loop, and with decimal numbers the order changes the last digits (chapter 21).
 ::::
 
 :::{admonition} The same idea in three languages
@@ -222,25 +222,25 @@ Vectorizing doesn't mean the same thing in all three:
 | Calculate box by box | `v.^2` | `v**2` | `v.^2` |
 | A loop written by hand | fast since R2015b (JIT) | very slow in pure Python | as fast as the vectorized version |
 
-In Python, a loop over an array is much slower than the NumPy operation: there, vectorizing is almost mandatory. In Julia loops are compiled, and vectorizing is only a matter of style; the dot (`v.^2 .+ 1`) also **fuses** the operations into a single trip, with no intermediate vectors. MATLAB is somewhere in the middle.
+In Python, a loop over an array is much slower than the NumPy operation: there, vectorizing is almost mandatory. In Julia loops are compiled, and vectorizing is only a matter of style; the dot (`v.^2 .+ 1`) also **fuses** the operations into a single pass, with no intermediate vectors. MATLAB is somewhere in the middle.
 :::
 
 ## Connections
 
-- Masks come from the chapter *Indices, masks and find*; implicit expansion, from *Vectors and the colon operator*.
-- Loops, the running total and JIT compilation, from *Deciding and repeating*.
+- Masks come from the chapter *Indices, masks and find*; implicit expansion comes from *Vectors and the colon operator*.
+- Loops, the running total and JIT compilation come from *Deciding and repeating*.
 - `cumsum` already appeared in *Probability and simulation*, for the running average of the rolls.
-- Euler's method in *Differential equations* is a recurrence, like the logistic equation: a loop you need.
+- Euler's method in *Differential equations* is a recurrence, like the logistic map: a loop you need.
 
 ## What is still missing
 
-In section 4, `squares` kept growing and MATLAB had to copy it every time. Copying a vector costs time. But in chapter 2, `b = a` also copied a vector, and nobody complained that it was slow. Does MATLAB really copy a vector of a million boxes every time you write `b = a`, or every time you pass it to a function? The answer is one of the most ingenious ideas inside MATLAB, and it is the next chapter: *Copy-on-write*.
+In section 4, `squares` kept growing, and each time MATLAB may have had to copy it. Copying a vector costs time. But in chapter 2, `b = a` also copied a vector, and nobody complained that it was slow. Does MATLAB really copy a vector of a million boxes every time you write `b = a`, or every time you pass it to a function? The answer is one of the most ingenious ideas inside MATLAB, and it is the next chapter: *Copy-on-write*.
 
 ## Exercises
 
 1. **No loop.** Write this without a loop: `for k = 1:numel(x), y(k) = 3*x(k)^2 + 1; end`. What does it give with `x = 0:4`?
 
-2. **Negatives.** With `v = [3 -1 4 -1 -5 9]`, how many numbers are negative? A single line.
+2. **Negatives.** With `v = [3 -1 4 -1 -5 9]`, how many numbers are negative? Use a single line.
 
 3. **The average of the positives.** With the same `v`, calculate the average of the positive numbers without a loop.
 
@@ -259,7 +259,7 @@ In section 4, `squares` kept growing and MATLAB had to copy it every time. Copyi
 
 ## Answers
 
-1. `y = 3*x.^2 + 1`, with the dot: `.^` raises each box. With `x = 0:4` it gives `[1 4 13 28 49]`.
+1. `y = 3*x.^2 + 1`, with the dot: `.^` squares each box separately. With `x = 0:4` it gives `[1 4 13 28 49]`.
 
 2. `sum(v < 0)` gives 3: the mask `[0 1 0 1 1 0]` has three ones.
 
@@ -267,7 +267,7 @@ In section 4, `squares` kept growing and MATLAB had to copy it every time. Copyi
 
 4. `[1 2 6 24 120 720]`: the cumulative product of 1, 2, 3… is the factorial of each number, 1!, 2!, …, 6!.
 
-5. `abs(p - p')`: a row minus a column expand to 3×3. It gives `[0 3 8; 3 0 5; 8 5 0]`, a symmetric matrix with zeros on the diagonal, the distance from each point to itself.
+5. `abs(p - p')`: a row minus a column expands to 3×3. It gives `[0 3 8; 3 0 5; 8 5 0]`, a symmetric matrix with zeros on the diagonal, the distance from each point to itself.
 
 6. `x ^ 2` gives an error: *Incorrect dimensions for raising a matrix to a power. Check that the matrix is square and the power is a scalar. To operate on each element of the matrix individually, use POWER (.^) for elementwise power.* Without the dot, `^` is the **matrix** power, `x * x`, and a 1×3 row can't be multiplied by itself. `x .^ 2` gives `[1 4 9]`.
 
@@ -275,5 +275,5 @@ In section 4, `squares` kept growing and MATLAB had to copy it every time. Copyi
 :class: afondo
 7. `find(v > 4, 1)` gives 2: the `1` asks for only the first one, and `find` stops looking as soon as it finds it, like the `break`.
 
-8. The formula gives `[6 9 12]`, three values: only three boxes have two complete neighbors. `movmean(v, 3)` gives `[4.5 6 9 12 13.5]`, five: at the ends it averages the two values there are. The three in the middle match.
+8. The formula gives `[6 9 12]`, three values: only three boxes have a neighbor on each side. `movmean(v, 3)` gives `[4.5 6 9 12 13.5]`, five: at the ends it averages the two values there are. The three in the middle match.
 ::::

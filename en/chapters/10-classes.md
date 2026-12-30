@@ -9,7 +9,7 @@ subtitle: Data that comes with its own functions
 
 ## Starting point
 
-A bank account isn't just a number, its balance. It has a holder, and there are things you can do with it: deposit money, withdraw money. And it has rules. You can't withdraw more than there is, and the balance doesn't change for no reason, but only through those operations. The data and what you can do with it go together.
+A bank account isn't just a number, its balance. It has a holder, and there are things you can do with it: deposit money, withdraw money. And it has rules. You can't withdraw more than there is, and the balance never changes on its own, only through those operations. The data and what you can do with it go together.
 
 ## The question
 
@@ -67,7 +67,7 @@ kind = class(a)
 {"archivo":"datos/trazas/10-classes-1.json","config":{"etiqueta":"constructor · properties · class","idea":"Account(\"Ana\", 100) calls the constructor, which creates an object of class Account. You read its properties with a dot, like the fields of a structure. And its class is Account.","titulo":"Ana's account"}}
 ```
 
-`Account("Ana", 100)` calls the constructor, which creates an account with that data. The Command Window shows it with its properties, like a structure. You read the properties with a dot: `a.balance` is 100. And the class of `a` is no longer `struct` but `Account`: it is a new type of data, which didn't exist until we wrote it.
+`Account("Ana", 100)` calls the constructor, which creates an account with that data. The Command Window shows it with its properties, like a structure. You read the properties with a dot: `a.balance` is 100. And the class of `a` isn't `struct` but `Account`: it is a new type of data, which didn't exist until we wrote it.
 
 ### 2 · Methods, and the result you have to store
 
@@ -105,7 +105,7 @@ a = a.withdraw(500)
 
 The `withdraw` method checks the rule before touching the balance: 500 is more than 100, so it throws an error with `error`. The first argument, `'Account:noFunds'`, is the **identifier** of the error, with the name of the class and the name of the problem. It is there so that you can recognize the error and handle it, as you will see in *Errors and testing*. The account hasn't changed: the error comes before the subtraction, and the assignment never happens.
 
-This is the advantage of a class over a structure. With a structure, nothing stops you from writing `s.balance = -1000`. With the class, changes go through its methods, and the methods set the rules.
+This is the advantage of a class over a structure. With a structure, nothing stops you from writing `s.balance = -1000`. With the class, you make changes through its methods, and the methods set the rules.
 
 ### 4 · Properties that are checked and properties that are calculated
 
@@ -220,7 +220,7 @@ how_many = b.n
 
 `b = a` doesn't copy the counter: `a` and `b` are two names for the **same** object. The `increment` method returns nothing: it changes the object internally, and there is no result to store. After two increments, `b.n` is **2**, even though they were made with `a`.
 
-It is exactly the opposite of value classes. `handle` classes are for things that exist only once and are shared: a window, an open file, a connection, a device. How they behave, and when to choose one or the other, is the chapter *Value versus handle*.
+It is exactly the opposite of value classes. `handle` classes are for things that exist only once and are shared: a window, an open file, a connection, a device. You will see how they behave, and when to choose one kind or the other, in the chapter *Value versus handle*.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -242,11 +242,11 @@ In Julia, methods don't go inside the type: they are separate functions that cho
 
 - A value object is like a structure with rules: you read its properties with a dot, and it is copied when you assign it or pass it to a function, as in *Cells and structures*.
 - Errors with an identifier, like `Account:noFunds`, are caught with `try` and `catch` in *Errors and testing*, where you will also write tests for a class.
-- `handle` classes and how they differ from value classes are the chapter *Value versus handle*.
+- `handle` classes, and how they differ from value classes, are the subject of the chapter *Value versus handle*.
 
 ## What is still missing
 
-With this part, MATLAB stores data of almost any shape: text, matrices, cell arrays, structures, tables and classes of your own. But we still haven't done what made MATLAB famous: scientific computing. To begin with, the operation it was created for: solving systems of linear equations, with a single backslash. Part III begins, with *Linear algebra and \\*.
+After this part, you can store data of almost any shape in MATLAB: text, matrices, cell arrays, structures, tables and classes of your own. But we still haven't done what made MATLAB famous: scientific computing. We'll begin with the operation MATLAB was created for: solving systems of linear equations, with a single backslash. Part III begins with *Linear algebra and the backslash*.
 
 ## Exercises
 
@@ -288,7 +288,7 @@ With this part, MATLAB stores data of almost any shape: text, matrices, cell arr
 
 5. `function w = minus(a, b)` with `w = Vec2(a.x - b.x, a.y - b.y);`. `Vec2(1, 2) - Vec2(3, 4)` is the vector `(-2, -2)`.
 
-6. A structure for the student: there are no rules to protect. A class for the thermostat: its method, or a validation of the property, can keep the temperature from going below 5.
+6. A structure for the student: there are no rules to protect. A class for the thermostat: a method, or property validation, can keep the temperature from going below 5.
 
 ::::{div}
 :class: afondo

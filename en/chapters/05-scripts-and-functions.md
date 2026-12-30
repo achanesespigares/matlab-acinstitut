@@ -13,7 +13,7 @@ In a cookbook, the lasagna recipe doesn't explain all over again how to make bé
 
 ## The question
 
-How do you store a piece of a program under a name, to use it again and again with different data? And why doesn't what happens inside that piece mess up the variables outside?
+How do you store a piece of a program under a name, to use it again and again with different data? And why is it that what happens inside that piece doesn't mess up the variables outside?
 
 ## The idea
 
@@ -25,7 +25,7 @@ MATLAB stores programs in `.m` files, and there are two kinds:
 The difference is in the memory. A script works in the workspace of whoever runs it. A function has **its own**, which starts out empty when the function is called and disappears when it finishes.
 
 :::{important} Each call, its own workspace
-When you call a function, MATLAB opens a new workspace for it and copies the **arguments** into it. The function does its calculations with its own variables. When it finishes, the only thing that comes back out of all that is what the function **returns**. The viewers in this chapter show the call as a separate box, below the main program, for as long as it lasts.
+When you call a function, MATLAB opens a new workspace for it and copies the **arguments** into it. The function does its calculations with its own variables. When it finishes, the only thing that comes back from all that is what the function **returns**. The viewers in this chapter show the call as a separate box, below the main program, for as long as it lasts.
 :::
 
 ## Building it
@@ -56,7 +56,7 @@ The names inside don't have to match the ones outside. The function doesn't know
 
 You can write a function in two places:
 
-- **At the end of a script**, as here. It is a **local function**: only that file can use it. Each local function closes with its own `end`, and the script has to have at least one line outside the functions. You can do this since version R2016b of MATLAB. Up to R2023b, local functions had to go at the end of the file; since R2024a they can go anywhere, but in this book they will always go at the end.
+- **At the end of a script**, as here. It is a **local function**: only that file can use it. Each local function closes with its own `end`, and the script has to have at least one line outside the functions. MATLAB has allowed this since version R2016b. Up to R2023b, local functions had to go at the end of the file; starting with R2024a, they can go anywhere, but in this book they will always go at the end.
 - **In its own file**, `average.m`, which starts with the header. That way any program can use it. MATLAB finds the function by the name of the **file**, not the one in the header, so it's best for the two to match. The chapter *Projects, packages and the path* explains where MATLAB looks for those files.
 
 ### 2 · What happens inside stays inside
@@ -80,7 +80,7 @@ end
 {"archivo":"datos/trazas/05-scripts-and-functions-2.json","config":{"etiqueta":"scope · local variables","idea":"There are two total variables: the main program's, which is 100, and the function's, which is 6. They live in different workspaces and never touch each other.","titulo":"Two totals that have never met"}}
 ```
 
-It is **100**. The function's `total` is a **local** variable: it is created in the call, it is 6 and it disappears with the call. The main program's `total` never notices a thing. In the viewer you see both at the same time, each in its own box.
+It is **100**. The function's `total` is a **local** variable: it is created in the call, has the value 6 and disappears when the call ends. The main program's `total` never notices a thing. In the viewer you see both at the same time, each in its own box.
 
 This is what makes functions useful. You can use `twice` without knowing which names it uses internally, and write it without fear of messing up the variables of whoever calls it. The function communicates with the outside only through its arguments, which come in, and its outputs, which go out.
 
@@ -109,7 +109,7 @@ Many MATLAB functions work this way. `max` returns the highest value and, if you
 
 ### 4 · Deciding inside a function: return
 
-All the control structures from the previous chapter work inside a function. And one more: `return`, which ends the function right then.
+All the control structures from the previous chapter work inside a function. And there is one more: `return`, which ends the function right then.
 
 :::{tip} Predict
 With a 9.5, does the function get to the second `if`?
@@ -160,11 +160,11 @@ end
 {"archivo":"datos/trazas/05-scripts-and-functions-5.json","config":{"etiqueta":"arguments · copy","idea":"The function changes its v, which is a copy of grades. When it finishes, it returns the changed copy, which goes to raised. grades stays the same.","titulo":"Changing the copy"}}
 ```
 
-`grades` is still `[4 6 8]`. The function receives a **copy** of `grades` in `v`, changes the copy and returns it. The result goes to `raised`, which is `[5 7 9]`. If you wanted to change `grades`, you would have to write `grades = bump(grades)`: that is MATLAB's way of modifying a variable with a function, returning it and storing it over the old one.
+`grades` is still `[4 6 8]`. The function receives a **copy** of `grades` in `v`, changes the copy and returns it. The result goes to `raised`, which is `[5 7 9]`. If you wanted to change `grades`, you would have to write `grades = bump(grades)`. That is how you modify a variable with a function in MATLAB: the function returns it, and you store it over the old one.
 
 Copying a huge vector in every call would be slow, and MATLAB doesn't do it: the copy is only really made if the function changes the argument. You will see this in the chapter *Copy-on-write*. What matters now is that, for you, each argument behaves like a copy.
 
-If you call a function with fewer arguments than it expects, MATLAB doesn't complain when you call it, but when it **uses** the missing one. With `twice` and no argument, the error would come on the line `total = 2 * x`: `Not enough input arguments.`
+If you call a function with fewer arguments than it expects, MATLAB doesn't complain when you call it, but when it **uses** the missing one. If you called `twice` with no argument, the error would come on the line `total = 2 * x`: `Not enough input arguments.`
 
 ::::{div}
 :class: afondo
@@ -190,11 +190,11 @@ end
 {"archivo":"datos/trazas/05-scripts-and-functions-6.json","config":{"etiqueta":"in depth · arguments","idea":"rectArea(4) doesn't pass the height, so h is the same as the base: a square. rectArea(-1, 2) never gets into the function: the arguments block stops it at the door.","titulo":"Checking at the door"}}
 ```
 
-Each line of the block describes one argument. `(1,1)` requires it to be a single number, `double` is its class, and `{mustBePositive}` requires it to be greater than zero. The `= base` for the height, `h`, is its **default value**: if the call doesn't pass it, it is the same as the base. That is why `rectArea(4)` gives `16`, the area of a square. In the viewer, on entering that call, `h` is already 4: the default value is set before the first line of the body.
+Each line of the block describes one argument. `(1,1)` requires it to be a single number, `double` is its class, and `{mustBePositive}` requires it to be greater than zero. The `= base` for the height, `h`, is its **default value**: if the call doesn't pass a height, `h` is the same as the base. That is why `rectArea(4)` gives `16`, the area of a square. In the viewer, on entering that call, `h` is already 4: the default value is set before the first line of the body.
 
 The third call never gets into the function. The `arguments` block checks the arguments before running anything, sees that −1 isn't positive and gives an error that says which one fails. Without the block, the function would happily calculate an area of −2.
 
-Before R2019b, these checks were written by hand, with an `if` at the beginning of the function, and default values with `nargin`, which tells you how many arguments the call received: `if nargin < 2, h = base; end`. You will see it in a lot of MATLAB code. And a function can have, right below the header, a few comment lines: they are its **help**, which is what `help rectArea` prints.
+Before R2019b, these checks were written by hand, with an `if` at the beginning of the function, and default values with `nargin`, which tells you how many arguments the call received: `if nargin < 2, h = base; end`. You will see `nargin` in a lot of MATLAB code. And a function can have, right below the header, a few comment lines: they are its **help**, which is what `help rectArea` prints.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -209,15 +209,15 @@ Defining and calling a function:
 | Default value | `arguments` block or `nargin` | `def f(a, b=1):` | `f(a, b=1)` |
 | If the function changes a vector it received | it changes its copy | it changes the one outside | it changes the one outside |
 
-The last row is the big difference. In Python and in Julia, a function that receives a list or a vector works with **the very same one**, and if it modifies it internally, the change shows outside. In MATLAB, each argument behaves like a copy: to change a variable with a function, you return it and store it over the old one.
+The last row is the big difference. In Python and in Julia, a function that receives a list or a vector works with **the very same one**, and if the function modifies it, the change shows outside. In MATLAB, each argument behaves like a copy: to change a variable with a function, you return it and store it over the old one.
 :::
 
 ## Connections
 
-- The MATLAB functions you have used so far, `sum`, `max` or `numel`, are functions like yours: they receive arguments and return outputs. Some, like `max`, return more if you ask them to.
+- The MATLAB functions you have used so far, such as `sum`, `max` and `numel`, are functions like yours: they receive arguments and return outputs. Some, like `max`, return more if you ask them to.
 - Anonymous functions, which fit on one line, like `f = @(x) x.^2`, and the rules about which variables each function sees, come in the chapter *Anonymous functions and scopes*.
 - Why copying an argument costs nothing until you change it is the topic of *Copy-on-write*. And in *Value versus handle* you will see the objects that really are shared.
-- Checking that a function does what it should, with automatic tests, is the chapter *Errors and testing*.
+- Checking that a function does what it should, with automated tests, is the topic of the chapter *Errors and testing*.
 
 ## What is still missing
 
@@ -249,7 +249,7 @@ With functions, you can now organize your programs into pieces with names. But a
 
 ::::{div}
 :class: afondo
-7. **A default greeting.** Write a function `greet(name)` that prints `Hello, ` and the name with `fprintf`. If it is called with no argument, `greet()`, it should greet the `world`. Do it twice: with `nargin` and with an `arguments` block.
+7. **A default greeting.** Write a function `greet(name)` that prints `Hello, ` and the name with `fprintf`. If it is called with no argument, `greet()`, it should greet `world`. Do it twice: with `nargin` and with an `arguments` block.
 
 8. **The closed door.** What does `rectArea(2, 0)` do, with the function from section 6? What about `rectArea([1 2])`?
 ::::

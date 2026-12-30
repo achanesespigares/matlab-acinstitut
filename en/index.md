@@ -5,7 +5,7 @@ subtitle: how your code thinks
 
 A book for learning MATLAB by watching how each program thinks: line by line, with the memory in full view. *Mirar y ver* is Spanish for “to look and to see”. This is the sixth book in the collection, after the ones on Python, R, Julia, SageMath and Lean 4, and it follows the same method. Each idea starts from an everyday situation, is built with code and is checked by watching the program run.
 
-MATLAB was born to calculate with matrices, and it shows everywhere: a number is a 1 × 1 matrix, operations apply to whole vectors at once, and linear algebra is written almost the way it is on the board. It is the language of a good part of engineering, signals and control. This book tells you how to write it, and what MATLAB does internally when you write it.
+MATLAB was created to calculate with matrices, and it shows everywhere: a number is a 1 × 1 matrix, operations apply to whole vectors at once, and linear algebra is written almost the way it is on the board. It is the language of a good part of engineering, signals and control. This book tells you how to write it, and what MATLAB does internally when you write it.
 
 ## One book, two routes
 

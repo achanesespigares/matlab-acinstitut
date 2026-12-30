@@ -11,15 +11,15 @@ subtitle: What a function stores when it is created, and where each variable liv
 
 In chapter 14 there was a detail that seemed minor. With `a = 2; f = @(x) a*x`, changing `a` to 5 afterward didn't change `f`: `f(3)` still gave 6. The anonymous function had kept the 2.
 
-And in chapter 5, each function had its own workspace: the variables inside couldn't be seen outside, and the ones outside couldn't be seen inside. They are two sides of the same question: where each variable lives, and who can see it.
+And in chapter 5, each function had its own workspace: the variables inside couldn't be seen outside, and the ones outside couldn't be seen inside. These are two sides of the same question: where each variable lives, and who can see it.
 
 ## The question
 
-What exactly does an anonymous function store when it is created? Which variables does a function see, and which ones doesn't it? Is there any way for a variable to survive between two calls, or for two functions to share one?
+What exactly does an anonymous function store when it is created? Which variables can a function see, and which ones can't it see? Is there any way for a variable to survive between two calls, or for two functions to share one?
 
 ## The idea
 
-Each function, when it runs, has its own **scope**: a workspace of its own, with its arguments and its variables. It is created with the call and disappears when the function finishes. A script, on the other hand, has no scope of its own: it uses that of whoever runs it.
+Each function, when it runs, has its own **scope**: a workspace of its own, with its arguments and its variables. It is created with the call and disappears when the function finishes. A script, on the other hand, has no scope of its own: it uses the scope of whoever runs it.
 
 An **anonymous function** is a function with a single expression that you create in the middle of the code, with `@(x) …`. If the expression uses a variable from outside, like `a`, MATLAB stores **a copy of its value** at that moment, together with the function. It is a photo: whatever happens to `a` later doesn't touch it.
 
@@ -53,7 +53,7 @@ w = s.workspace{1}
 
 `f` is created when `a` is 2, and it stores that 2. That is why `f(3)` gives 6 both before and after `a = 5`. `g` has exactly the same formula, but it is created when `a` is already 5: `g(3)` gives 15.
 
-You don't see the photo when you type `f`: MATLAB shows only the formula, `@(x)a*x`. To see it there is `functions`, which returns a structure with what the function stores internally. Its field `workspace` has the captured variables: `w` is a structure with a single field, `a: 2`.
+You don't see the photo when you type `f`: MATLAB shows only the formula, `@(x)a*x`. To see it, use `functions`, which returns a structure with what the function stores internally. Its field `workspace` has the captured variables: `w` is a structure with a single field, `a: 2`.
 
 ### 2 · Functions that receive functions
 
@@ -70,11 +70,11 @@ r = fzero(@(x) x.^2 - b, 2)
 {"archivo":"datos/trazas/20-anonymous-functions-2.json","config":{"etiqueta":"functions as arguments","idea":"A function is just another value: you store it in a variable and pass it to another function. apply receives a function g and a vector, and calls g with the vector. fzero receives the function whose root it searches for.","titulo":"Passing a function as if it were a number"}}
 ```
 
-In MATLAB, a function is a value like any other, of class `function_handle`. You store it in a variable and pass it to another function. `apply` receives a function `g` and a vector, and calls `g` with it: with `square` it gives `[1 4 9]`, and with `@sqrt` (the handle of a function that has a name, written with `@` in front), `[2 3]`.
+In MATLAB, a function is a value like any other, of class `function_handle`. You store it in a variable and pass it to another function. `apply` receives a function `g` and a vector, and calls `g` with it: with `square` it gives `[1 4 9]`, and with `@sqrt` (the handle to a named function, written with `@` in front) it gives `[2 3]`.
 
-It is what `fzero` did in chapter 14: it receives the function whose root it searches for. The anonymous function on the last line keeps `b = 7`, and `fzero` finds 2.6458, the square root of 7. That is how you pass **parameters** to a function that another one is going to call: inside the photo.
+That is what `fzero` did in chapter 14: it receives the function whose root it searches for. The anonymous function on the last line keeps `b = 7`, and `fzero` finds 2.6458, the square root of 7. That is how you pass **parameters** to a function that another one is going to call: inside the photo.
 
-### 3 · Each function, its own space
+### 3 · Each function has its own space
 
 ```matlab
 rate = 0.21;
@@ -148,13 +148,13 @@ g()
 
 This is the answer to the question the previous chapter left open. The photo in `f` stores `h`, just as it would store a number. But `h` is a **handle** (with the classes `BoxH` and `Box` from chapter 19): what goes in the photo is the handle, not the box. When the box changes, `f` gets to it through the same handle and sees the change: the second call gives 7.
 
-With the value `Box`, the photo stores the whole box, just as it was. Changing `a` later doesn't touch it, and `g()` still gives 1. The rule is always the same, the photo keeps the value of the variable; what differs is what the value of a handle variable is.
+With the value `Box`, the photo stores the whole box, just as it was. Changing `a` later doesn't touch it, and `g()` still gives 1. The rule is always the same: the photo keeps the value of the variable. What differs is what that value is when the variable is a handle.
 
 ::::{div}
 :class: afondo
 ### 6 · Nested functions: a shared scope
 
-There is one kind of function that does share variables with another: the **nested function**, written *inside* another function, before its `end`. It sees and changes the variables of the function that contains it. And if you return a handle to it, it takes that scope along, alive, not as a photo:
+There is one kind of function that does share variables with another: the **nested function**, written *inside* another function, before its `end`. It sees and changes the variables of the function that contains it. And if you return a handle to it, the handle takes that scope along, live and not as a photo:
 
 ```matlab
 c = newCounter();
@@ -173,7 +173,7 @@ function f = newCounter()
 end
 ```
 
-This program has no viewer: the book's trace generator can't go into nested functions. What MATLAB gives is in the checks for this chapter: `c()` returns 1 and then 2, and `d()`, 1.
+This program has no viewer: the book's trace generator can't go into nested functions. What MATLAB gives is in the checks for this chapter: `c()` returns 1 and then 2, and `d()` returns 1.
 
 Each call to `newCounter` creates a new scope, with its own `n = 0`, and returns a handle to the function `next` of **that** scope. `c` and `d` are two independent counters, each with its own `n`. Unlike an anonymous function, `next` doesn't store a photo of `n`: each call changes it, and the following one sees the change. It is what other languages call a ***closure***.
 
@@ -188,8 +188,8 @@ There is one last way of sharing: `global` variables, which can be seen from any
 |---|---|---|---|
 | Anonymous function | `f = @(x) a*x` | `f = lambda x: a*x` | `f = x -> a*x` |
 | `f(3)` after `a = 5` | **6**: it stores the value | **15**: it stores the variable | **15**: it stores the variable |
-| Fixing the value | (it already does) | `lambda x, a=a: a*x` | `let a = a; x -> a*x end` |
-| Functions created in a loop | each one, its own value | all of them see the last one | each pass, its own variable |
+| Making it keep the value | (it already does) | `lambda x, a=a: a*x` | `let a = a; x -> a*x end` |
+| Functions created in a loop | each one has its own value | all of them see the last value | each pass has its own variable |
 | Variable that survives | `persistent` | attribute or *closure* | *closure* or `const Ref` |
 
 Checked for this book with Python 3 and Julia: in both, `f(3)` gives 15. Python reads `a` when the function is **called**, not when it is created; that is why three `lambda: i` created in a loop all give the last `i`. MATLAB is, once again, the one with value semantics.
@@ -209,7 +209,7 @@ Checked for this book with Python 3 and Julia: in both, `f(3)` gives 15. Python 
 
 1. **The photo.** `k = 3; f = @(x) x + k; k = 10;`. What does `f(1)` give?
 
-2. **The area.** Write an anonymous function `circ_area` that calculates the area of a circle of radius `r`, and that works with a vector of radii. What does `circ_area([1 2])` give?
+2. **The area.** Write an anonymous function `circArea` that calculates the area of a circle of radius `r`, and that works with a vector of radii. What does `circArea([1 2])` give?
 
 3. **What's wrong?** A script defines `g = 9.81;` and then calls a local function `fall(t)` that calculates `0.5 * g * t^2`. It gives an error. Why? Fix it in two ways.
 
@@ -228,9 +228,9 @@ Checked for this book with Python 3 and Julia: in both, `f(3)` gives 15. Python 
 
 ## Answers
 
-1. 4. `f` keeps the `k` there was when it was created, 3. The 10 comes too late.
+1. 4. `f` keeps the value `k` had when `f` was created, 3. The 10 comes too late.
 
-2. `circ_area = @(r) pi * r.^2`, with the dot so that it works with vectors: `circ_area([1 2])` gives `[3.1416 12.5664]`.
+2. `circArea = @(r) pi * r.^2`, with the dot so that it works with vectors: `circArea([1 2])` gives `[3.1416 12.5664]`.
 
 3. The function has its own workspace and doesn't see the script's `g`: the error is *Unrecognized function or variable 'g'.* You fix it by passing `g` as an argument, `fall(t, g)`, or with an anonymous function that takes it along in its photo: `fall = @(t) 0.5 * g * t.^2`, created after `g = 9.81`.
 
@@ -242,7 +242,7 @@ Checked for this book with Python 3 and Julia: in both, `f(3)` gives 15. Python 
 
 ::::{div}
 :class: afondo
-7. `c()` returns 3 and `d()`, 2. Each counter has its own `n`: `c` was at 2 and `d` at 1.
+7. `c()` returns 3 and `d()` returns 2. Each counter has its own `n`: `c` was at 2 and `d` at 1.
 
-8. No: the photo in `f` stores a copy of the whole of `data`, 80 MB, even though it only uses `data(1)`. The memory stays taken for as long as `f` exists. `g` doesn't use `data`, so it stores nothing: MATLAB captures only the variables that appear in the expression. If you only need one number, it's better to get it first: `d1 = data(1); f = @(x) x + d1`.
+8. No: the photo in `f` stores a copy of all of `data`, 80 MB, even though it only uses `data(1)`. The memory stays in use for as long as `f` exists. `g` doesn't use `data`, so it stores nothing: MATLAB captures only the variables that appear in the expression. If you only need one number, it's better to get it first: `d1 = data(1); f = @(x) x + d1`.
 ::::

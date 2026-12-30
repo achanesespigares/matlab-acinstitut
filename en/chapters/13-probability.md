@@ -9,7 +9,7 @@ subtitle: Chance on a computer that always does the same thing
 
 ## Starting point
 
-Roll a die 6000 times. How many sixes will you get? About a thousand, but not exactly a thousand. And with 23 people in a class, what is the probability that two of them have the same birthday? Some probability questions are solved with a formula, others with a lot of work, and almost all of them, approximately, by **trying**: you repeat the experiment many times and count.
+Roll a die 6000 times. How many sixes will you get? About a thousand, but not exactly a thousand. And with 23 people in a class, what is the probability that two of them have the same birthday? Some probability questions are solved with a formula, others with a lot of work, and almost all of them can be solved approximately by **trying**: you repeat the experiment many times and count.
 
 Repeating an experiment ten thousand times by hand is impossible. A computer does it in a fraction of a second, as long as it knows how to roll dice.
 
@@ -24,7 +24,7 @@ MATLAB's “random” numbers aren't truly random: they come from a formula. Eac
 Being able to repeat them is an advantage. You can't check an experiment that gives different results every time you run it. That is why the programs in this chapter start with `rng(n)`, which sets the seed: that way the traces are the same in your MATLAB and in the one used for this book.
 
 :::{important} Simulating is counting
-To estimate a probability, you repeat the experiment many times and count how often what you are looking for happens. The more you repeat, the closer the proportion gets to the probability: this is the **law of large numbers**. And in MATLAB, repeating doesn't require a loop: a matrix of random numbers is thousands of experiments at once.
+To estimate a probability, you repeat the experiment many times and count how often the result you are looking for comes up. The more you repeat, the closer the proportion gets to the probability: this is the **law of large numbers**. And in MATLAB, repeating doesn't require a loop: a matrix of random numbers is thousands of experiments at once.
 :::
 
 The functions in this chapter are all part of base MATLAB:
@@ -52,10 +52,10 @@ same = isequal(a, c)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/13-probability-1.json","config":{"etiqueta":"rng · rand","idea":"rng(42) sets the seed. rand gives three numbers between 0 and 1; the next rand goes on with the sequence, and gives different ones. With the same seed again, the sequence starts over: c is equal to a.","titulo":"Chance that repeats itself"}}
+{"archivo":"datos/trazas/13-probability-1.json","config":{"etiqueta":"rng · rand","idea":"rng(42) sets the seed. rand gives three numbers between 0 and 1; the next rand continues the sequence and gives different ones. With the same seed again, the sequence starts over: c is equal to a.","titulo":"Chance that repeats itself"}}
 ```
 
-`rand(1, 3)` gives three numbers between 0 and 1: `0.3745 0.9507 0.7320`. The next `rand` goes on with the sequence where it left off, and gives three more: `0.5987 0.1560 0.1560`. The last two look equal, but they aren't: what is stored is 0.15601864… and 0.15599452…, which agree in the four digits the Command Window shows.
+`rand(1, 3)` gives three numbers between 0 and 1: `0.3745 0.9507 0.7320`. The next `rand` picks up the sequence where it left off and gives three more: `0.5987 0.1560 0.1560`. The last two look equal, but they aren't: what is stored is 0.15601864… and 0.15599452…, which round to the same four digits in the Command Window.
 
 Then `rng(42)` sets the seed again, and the sequence starts over: `c` is **equal** to `a`, number by number. `isequal` confirms it with a 1.
 
@@ -135,10 +135,10 @@ piApprox = 4 * mean(inside)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/13-probability-5.json","config":{"etiqueta":"Monte Carlo · mask","idea":"Each point (x, y) falls inside the quarter circle if x² + y² ≤ 1. The proportion of points inside gets close to the area, π/4; times four, to π.","titulo":"The Monte Carlo method"}}
+{"archivo":"datos/trazas/13-probability-5.json","config":{"etiqueta":"Monte Carlo · mask","idea":"Each point (x, y) falls inside the quarter circle if x² + y² ≤ 1. The proportion of points inside gets close to the area, π/4; four times that proportion gets close to π.","titulo":"The Monte Carlo method"}}
 ```
 
-The quarter circle takes up π/4 of the square, 78.5%. So the proportion of points that fall inside gets close to π/4, and times four, to π.
+The quarter circle takes up π/4 of the square, 78.5%. So the proportion of points that fall inside gets close to π/4, and four times that proportion gets close to π.
 
 `inside` is a mask with 3000 boxes: 1 if the point satisfies x² + y² ≤ 1. Its average is the proportion. With 3000 points you get `piApprox` = 3.1227. This is the **Monte Carlo method**: calculating a number with the help of chance. It is used when the exact calculation is impossible, from integrals in many dimensions to the risk of an investment portfolio.
 
@@ -159,7 +159,7 @@ plot(t, exp(-t.^2 / 2) / sqrt(2*pi), "LineWidth", 2)
 {"archivo":"datos/trazas/13-probability-6.json","config":{"etiqueta":"randn · std · Normalization","idea":"randn gives numbers from the standard normal: mean 0, standard deviation 1. The histogram, scaled so that its area is 1, follows the bell curve closely.","titulo":"Ten thousand normal numbers"}}
 ```
 
-`randn` gives numbers from the **standard normal distribution**: most of them close to 0, few far away, and almost none beyond 3 or −3. Its theoretical mean is 0 and its standard deviation, 1. With ten thousand numbers you get `m` = 0.0063 and `s` = 1.0003.
+`randn` gives numbers from the **standard normal distribution**: most of them close to 0, few far away, and almost none beyond 3 or −3. Its theoretical mean is 0 and its standard deviation is 1. With ten thousand numbers you get `m` = 0.0063 and `s` = 1.0003.
 
 `"Normalization", "pdf"` changes the height of the bars: it is no longer the count for each interval but the **density**, so that the total area of the bars is 1. That way you can compare the histogram with the bell curve, e^(−t²/2)/√(2π), which is drawn on top. They match closely.
 
@@ -182,13 +182,13 @@ exact = 1 - prod((365:-1:343) / 365)
 {"archivo":"datos/trazas/13-probability-7.json","config":{"etiqueta":"in depth · vectorized simulation","idea":"Each column of birthdays is a class of 23 people: 2000 classes at once. sort sorts each column; diff == 0 marks two equal dates in a row; any tells you whether there are any in the column.","titulo":"Two thousand classes at once"}}
 ```
 
-Each **column** of `birthdays` is a class: 23 random birthdays. There are 2000 columns, so these are 2000 classes simulated at once, without a loop. The chain is this:
+Each **column** of `birthdays` is a class: 23 random birthdays. There are 2000 columns, so these are 2000 classes simulated at once, without a loop. It works like this:
 
 - `sort` sorts each column, and two equal dates end up next to each other;
 - `diff` subtracts each date from the next one, and a 0 is a repeated date;
 - `any` looks at each column, and gives 1 if any of those differences is 0.
 
-The average of `shared` is the proportion of classes with a shared birthday: 0.4995, one half. The exact calculation multiplies out the probability that they are all different, 365/365 · 364/365 · … · 343/365, and subtracts it from 1: 0.5073. **More than half**, with only 23 people. The simulation comes in a little below: with 2000 classes, an error of 1% is normal. Intuition fails because you aren't comparing one person with the others, but all the pairs: with 23 people there are 253 pairs.
+The average of `shared` is the proportion of classes with a shared birthday: 0.4995, about half. The exact calculation multiplies out the probability that they are all different, 365/365 · 364/365 · … · 343/365, and subtracts it from 1: 0.5073. **More than half**, with only 23 people. The simulation comes in a little below: with 2000 classes, an error of 1% is normal. Intuition fails because you are comparing every possible pair, not one person with the others: with 23 people there are 253 pairs.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -198,12 +198,12 @@ Random numbers:
 | | MATLAB | Python (NumPy) | Julia |
 |---|---|---|---|
 | Set the seed | `rng(42)` | `g = np.random.default_rng(42)` | `Random.seed!(42)` |
-| Decimals in [0, 1) | `rand(1, 3)` | `g.random(3)` | `rand(3)` |
+| Decimals between 0 and 1 | `rand(1, 3)` | `g.random(3)` | `rand(3)` |
 | Integers from 1 to 6 | `randi(6, 1, 10)` | `g.integers(1, 7, 10)` | `rand(1:6, 10)` |
 | Normal | `randn(1, 5)` | `g.standard_normal(5)` | `randn(5)` |
 | Default generator | Mersenne Twister | PCG64 | Xoshiro256++ |
 
-The same seed doesn't give the same numbers in all three: each language uses its own generator. With one curious exception: NumPy's old style, `np.random.seed(42)` and `np.random.rand(3)`, also uses the Mersenne Twister, and gives the same three numbers as MATLAB, 0.3745, 0.9507 and 0.7320. In Python, `default_rng` creates a **generator** of its own, and the numbers come from it; in Julia, `Random.seed!` needs `using Random` first.
+The same seed doesn't give the same numbers in all three: each language uses its own generator. There is one curious exception: NumPy's old style, `np.random.seed(42)` and `np.random.rand(3)`, also uses the Mersenne Twister and gives the same three numbers as MATLAB: 0.3745, 0.9507 and 0.7320. In Python, `default_rng` creates a **generator** of its own, and the numbers come from it; in Julia, `Random.seed!` needs `using Random` first.
 :::
 
 ## Connections
@@ -215,7 +215,7 @@ The same seed doesn't give the same numbers in all three: each language uses its
 
 ## What is still missing
 
-How many people does it take for the birthday probability to go past 50%? Exercise 7 finds out by trying, number by number: 22, 23… It works because there are only a few. But many questions ask for a number that you can't find by trying one at a time: where does a curve cross the axis?, where is the minimum of a cost? They are equations that nobody can solve by isolating the unknown. MATLAB has tools for searching for those solutions. That is the next chapter, *Equations and optimization*.
+How many people does it take for the birthday probability to go past 50%? Exercise 7 finds out by trying, number by number: 22, 23… It works because there are only a few. But many questions ask for a number that you can't find by trying one value at a time. Where does a curve cross the axis? Where is the minimum of a cost? These are equations that nobody can solve by isolating the unknown. MATLAB has tools for searching for those solutions. That is the next chapter, *Equations and optimization*.
 
 ## Exercises
 
@@ -262,5 +262,5 @@ How many people does it take for the birthday probability to go past 50%? Exerci
 :class: afondo
 7. `1 - prod((365:-1:316) / 365)` gives 0.9704 for 50 people. It goes past 50% with 23: with 22 it is 0.4757, and with 23, 0.5073.
 
-8. With 100 points the error is 0.14 (you get 3.0000); with 10,000, 0.0032 (3.1448), and with 1,000,000, 0.0014 (3.1430). On average, when you multiply the points by 100, the error is divided by 10: it goes down like 1/√n. But each estimate is a single run, and luck plays a part: from 100 to 10,000 the error was divided by 44, and from 10,000 to 1,000,000, only by 2.3. To gain one decimal place, on average, you have to throw a hundred times as many points.
+8. With 100 points the error is 0.14 (you get 3.0000); with 10,000 it is 0.0032 (3.1448), and with 1,000,000 it is 0.0014 (3.1430). On average, when you multiply the number of points by 100, the error is divided by 10: it goes down like 1/√n. But each estimate is a single run, and luck plays a part: from 100 to 10,000 the error was divided by 44, and from 10,000 to 1,000,000, only by 2.3. To gain one decimal place, on average, you have to throw a hundred times as many points.
 ::::

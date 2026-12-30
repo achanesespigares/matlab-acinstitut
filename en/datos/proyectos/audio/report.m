@@ -16,7 +16,7 @@ after = snrDb(melody, y)
 audiowrite("data/filtered.wav", y, fs)
 %%
 %[text] ## Listening
-%[text] To hear it: `sound(x, fs)` and, afterward, `sound(y, fs)`.
+%[text] To hear the difference, run `sound(x, fs)` and then `sound(y, fs)`.
 
 %[appendix]{"version":"1.0"}
 %---

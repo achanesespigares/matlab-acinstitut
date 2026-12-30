@@ -10,5 +10,24 @@
 09-tables.md | texto | Corregido un error del original: en el ejercicio 8, la tabla de la sección 4 ya no tiene ex2 (la borra su última línea); se dice «antes de su última línea».
 12-plots.md | cifras | «de −0.4 a 0.4 de 0.1 en 0.1» → «from −0.4 to 0.4 in steps of 0.1»: un 0.1 menos. Lo demás se comprobó antes de apuntarlo.
 16-signals-and-fourier.md | texto | Corregido un error del original: en el visualizador 3 destaca el pico de 5 Hz, no los dos (el texto dice que el de 12 Hz queda por debajo de uno del ruido).
-17-vectorizing.md | texto | El IVA se explica: «the 21% sales tax in Spain, called IVA».
+17-vectorizing.md | texto | El IVA se explica: «a 21% sales tax (the rate in Spain, where it's called IVA)».
 24-live-scripts.md | cifras | «de 1 a 10 de 1 en 1» y «de 0.5 en 0.5» → «in steps of 1», «in steps of 0.5»: una cifra menos cada vez. Lo demás se comprobó antes de apuntarlo.
+00-how-to-read.md | texto | Corregido el original en la descripción del visualizador: el panel se llama Workspace (no «Memoria»), las variables de una función van en un marco propio (no con el borde discontinuo) y la condición dice true o false (no 1 o 0).
+01-calculator.md | texto | Corregido el original: lo del punto y coma pasa a «almost no other language» (en Julia también calla) y la comparación con C y Julia va con intmax + 1, no con int8(200), que en Julia es un error.
+02-vectors.md | texto | Corregido el original: reservar el vector se enseña en Vectorizing, no en el capítulo de rendimiento.
+03-indices-and-masks.md | texto | Corregido el original: find(…, 1) da el número de la casilla, no la nota; && y || combinan, no comparan.
+05-scripts-and-functions.md | texto | La función area del ejemplo se llama rectArea: area es una función de MATLAB.
+08-cells-and-structures.md | texto | Corregido el original: split está en el capítulo del texto, no en el anterior.
+10-classes.md | texto | Suavizado: «Con la clase, los cambios pasan por sus métodos» → «you make changes through its methods», porque las propiedades de la clase son públicas y nada impide cambiarlas desde fuera.
+11-linear-algebra.md | texto | Corregido el original: la definición de rango, «miles de millones» (no millones) de veces el redondeo, y que la barra invertida avisa solo con sistemas cuadrados.
+14-equations.md | texto | Corregido el original: las 15 cifras buenas son de fzero; con fminbnd son muchas menos.
+16-signals-and-fourier.md | texto | En la tabla, la columna de Python usa NumPy y pandas, no SciPy. La leyenda dice «data» y no «measured», para que quepa en el hueco que MATLAB le dio a «medidas».
+17-vectorizing.md | texto | Corregido el original: MATLAB «puede tener que» copiar al crecer (no copia cada vez), la compilación al vuelo es anterior a R2015b, y la regla de la sección 7 no es una suma acumulada ni un producto acumulado.
+19-value-and-handle.md | texto | Corregido el original: un handle no es la única manera de cambiar algo de fuera (están las funciones anidadas y global); en la respuesta 3, el segundo resultado se queda en ans.
+20-anonymous-functions.md | texto | Corregido el original: la función anónima que se lleva la tasa se crea fuera de la función, no dentro.
+21-precision.md | texto | Corregido el original: un byte por píxel y color, ocho cifras buenas (y diecisiete), 2^24 y la suma de referencia de la respuesta 7. La variable dif se llama delta, porque gap es la palabra del capítulo.
+22-errors-and-testing.md | texto | Corregido el original: el informe de una prueba dice cuánto es el error, no cuánto se pasa de la tolerancia.
+23-projects-and-path.md | texto | cuadrado → squared: square es una función de una toolbox. Corregido el original: el mpackage.json no empieza así, son algunas de sus líneas.
+24-live-scripts.md | texto | Corregido el original: el botón que lo ejecuta todo se llama Run, no Run All.
+26-audio-project.md | texto | «Esto es un filtro pasa bajos» se dice una vez, porque la función se llama removeAbove (lowpass es de una toolbox). En América → «In the United States and in much of the Americas».
+27-pendulum-project.md | cifras | Corregido el original: el periodo con la regla proporcional sola es 1.14 s, no 0.85 (es el segundo cruce por la vertical), y tarda algo más de un cuarto de segundo en volver. Lo demás se comprobó antes de apuntarlo.

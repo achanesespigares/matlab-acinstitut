@@ -108,9 +108,9 @@ h.content
 {"archivo":"datos/trazas/19-value-and-handle-2.json","config":{"etiqueta":"methods · returning or changing","idea":"The put of Box returns a new box: if you don't store it, it gets lost in ans. The put of BoxH changes the object in place, and there is nothing to store.","titulo":"To store or not to store"}}
 ```
 
-`a.put(5);` looks as if it puts 5 into the box, but it doesn't: the method of a value class works on a copy of `a` and **returns** it. Since the line doesn't store it under any name, it goes to `ans`, and `a` still has 1. This is the most typical error with value classes, and it already appeared in chapter 10. For the change to be kept you have to write `a = a.put(5)`.
+`a.put(5);` looks as if it puts 5 into the box, but it doesn't: the method of a value class works on a copy of `a` and **returns** it. Since the line doesn't store it under any name, it goes to `ans`, and `a` still has 1. This is the most common mistake with value classes, and you already saw it in chapter 10. For the change to be kept you have to write `a = a.put(5)`.
 
-With `BoxH` you don't need to: `h.put(5)` changes the object in place, and `h.content` is 6. Two calls that look almost the same and do very different things. That is why, when you read a program, it helps to know the class of each object.
+With `BoxH` you don't need to: `h.put(5)` changes the object in place, and `h.content` is 6. The two calls look almost the same and do very different things. That is why, when you read a program, it helps to know the class of each object.
 
 ### 3 · What a function can change
 
@@ -135,9 +135,9 @@ end
 {"archivo":"datos/trazas/19-value-and-handle-3.json","config":{"compartir":true,"etiqueta":"functions · value and handle","idea":"With Box, the c inside is a copy (on write): the box outside doesn't change. With BoxH, the c inside is another handle to the same object: the function changes the box outside.","titulo":"A function that fills boxes"}}
 ```
 
-In the first call, the `c` inside starts out sharing the memory of `a`, as in the previous chapter. On writing `c.content = 10`, it is copied, and `a` doesn't notice: `a.content` is still 0.
+In the first call, the `c` inside starts out sharing the memory of `a`, as in the previous chapter. When the function writes `c.content = 10`, the box is copied, and `a` doesn't notice: `a.content` is still 0.
 
-In the second, `c` receives another handle to the box of `h`. There is nothing to copy: `c` and `h` are the same object, and the viewer shows how the main program's `h` changes too, in the same step. When the function returns, `h.content` is 10. This is the only way, in MATLAB, for a function to change something outside without returning it.
+In the second, `c` receives another handle to `h`'s box. There is nothing to copy: `c` and `h` are the same object, and the viewer shows how the main program's `h` changes too, in the same step. When the function returns, `h.content` is 10. Apart from nested functions and `global` variables, which are in the next chapter, this is the only way, in MATLAB, for a function to change something outside without returning it.
 
 ### 4 · Equal or the same one
 
@@ -153,10 +153,10 @@ a == Box(5)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/19-value-and-handle-4.json","config":{"etiqueta":"== · isequal · identity","idea":"With handles, == asks whether they are the same object; isequal, whether they have the same content. A value class doesn't come with ==.","titulo":"Equal, or the same one?"}}
+{"archivo":"datos/trazas/19-value-and-handle-4.json","config":{"etiqueta":"== · isequal · identity","idea":"With handles, == asks whether they are the same object; isequal asks whether they have the same content. A value class doesn't come with ==.","titulo":"Equal, or the same one?"}}
 ```
 
-`h1` and `h2` have the same content, 5, but they are two different boxes, created with two calls to `BoxH`. With handles, `==` asks about **identity**, whether they are the same object: `h1 == h2` gives false, 0, and `h1 == h3` gives true, 1. To compare the content there is `isequal`, which gives true.
+`h1` and `h2` have the same content, 5, but they are two different boxes, created with two calls to `BoxH`. With handles, `==` asks about **identity**, whether they are the same object: `h1 == h2` gives false, 0, and `h1 == h3` gives true, 1. To compare the content, use `isequal`, which gives true.
 
 A value class doesn't come with `==`, because MATLAB doesn't know what it means for two of your objects to be equal. The last line gives an error: *Invalid data type. Argument must be numeric, char, or logical.* MATLAB doesn't find an `==` for the class `Box`, tries the one for numbers, and that one doesn't know what to do with a box. If you need it, you define a method `eq` in the class, like `plus` in chapter 10.
 
@@ -174,12 +174,12 @@ numEntries(d)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/19-value-and-handle-5.json","config":{"etiqueta":"containers.Map · dictionary","idea":"Both store key and value pairs. containers.Map is a handle: m2 = m is the same map. dictionary is a value: d2 = d is another dictionary.","titulo":"Two dictionaries, two behaviors"}}
+{"archivo":"datos/trazas/19-value-and-handle-5.json","config":{"etiqueta":"containers.Map · dictionary","idea":"Both store key-value pairs. containers.Map is a handle: m2 = m is the same map. dictionary is a value: d2 = d is another dictionary.","titulo":"Two dictionaries, two behaviors"}}
 ```
 
-MATLAB has two data structures for key and value pairs. The old one, `containers.Map`, is a **handle** class: `m2 = m` is the same map, and the key added through `m2` shows up in `m`, which now has 3 keys. The modern one, `dictionary` (since R2022b, chapter 8), is a **value** class: `d2 = d` behaves like a copy, and `d` still has 2.
+MATLAB has two data structures for key-value pairs. The old one, `containers.Map`, is a **handle** class: `m2 = m` is the same map, and the key added through `m2` shows up in `m`, which now has 3 keys. The modern one, `dictionary` (since R2022b, chapter 8), is a **value** class: `d2 = d` behaves like a copy, and `d` still has 2.
 
-The graphics objects in chapter 12 are handles too: a line, some axes or a figure exist once, on the screen, and any variable that names them is a handle to get hold of them. That is why `p.LineWidth = 3` changes the drawing without having to store it anywhere.
+The graphics objects in chapter 12 are handles too: a line, a set of axes or a figure exists only once, on the screen, and any variable that refers to it is a handle to get hold of it. That is why `p.LineWidth = 3` changes the drawing, and you don't have to store it anywhere.
 
 ::::{div}
 :class: afondo
@@ -217,9 +217,9 @@ c.content
 
 `copy(a)` creates **another** object, with the same content: changing `b` no longer touches `a`, which still has 1. It is a shallow copy: if `content` itself stored a handle, the copy and the original would share that handle (exercise 7).
 
-`delete(a)` destroys the object. It doesn't delete the variable: `a` and `c` are still in the workspace, but the object they pointed to no longer exists. `isvalid(c)` confirms it, false, and reading `c.content` gives an error: *Invalid or deleted object.* It is what happens to a graphics object when you close its figure.
+`delete(a)` destroys the object. It doesn't delete the variable: `a` and `c` are still in the workspace, but the object they pointed to no longer exists. `isvalid(c)` confirms it by giving false, and reading `c.content` gives an error: *Invalid or deleted object.* The same thing happens to a graphics object when you close its figure.
 
-A handle object that nobody names is destroyed automatically: MATLAB counts the handles, and when there are none left, it deletes the object. `delete` is for destroying it earlier, even if there are handles left, for example to close a file or a connection at a precise moment.
+A handle object that no variable refers to anymore is destroyed automatically: MATLAB counts the handles, and when there are none left, it deletes the object. `delete` is for destroying it earlier, even if there are handles left, for example to close a file or a connection at a precise moment.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -245,15 +245,15 @@ In Python, **all** objects behave like handles: `b = a` never copies. In Julia, 
 
 ## What is still missing
 
-In chapter 14, an anonymous function `f = @(x) a*x` stored the value `a` had at the moment of creating it: if `a` changed later, `f` went on using the old one. That is value semantics again. But what happens if what it stores is a handle? And where exactly do the variables of an anonymous function live, or those of a nested function or of a script? That is the next chapter: *Anonymous functions and scopes*.
+In chapter 14, an anonymous function `f = @(x) a*x` stored the value `a` had when you created it: if `a` changed later, `f` kept using the old one. That is value semantics again. But what happens if what it stores is a handle? And where exactly do the variables of an anonymous function live, or those of a nested function or of a script? That is the next chapter: *Anonymous functions and scopes*.
 
 ## Exercises
 
 1. **Two handles.** `p = BoxH(2); q = p; q.put(3);`. What is `p.content`?
 
-2. **Two boxes.** `p = Box(2); q = p; q = q.put(3);`. What is `p.content`? And `q.content`?
+2. **Two boxes.** `p = Box(2); q = p; q = q.put(3);`. What is `p.content`? What about `q.content`?
 
-3. **The typical error.** Somebody writes `a = Box(0); a.put(5); a.put(5);` and expects `a.content` to be 10. What is it? Where did each 5 go?
+3. **The most common mistake.** Somebody writes `a = Box(0); a.put(5); a.put(5);` and expects `a.content` to be 10. What is it? Where did each 5 go?
 
 4. **Emptying.** Write a function `emptyOut(c)` that sets the content to 0. Does it work with a `BoxH`? What about with a `Box`? How would you change it so that it works with `Box`?
 
@@ -272,7 +272,7 @@ In chapter 14, an anonymous function `f = @(x) a*x` stored the value `a` had at 
 
 1. 5. `q = p` is another handle to the same box, and `q.put(3)` changes it in place.
 
-2. `p.content` is 2 and `q.content`, 5. `q = p` behaves like a copy, and the `put` of `Box` returns a new box that is stored in `q`.
+2. `p.content` is 2 and `q.content` is 5. `q = p` behaves like a copy, and the `put` of `Box` returns a new box that is stored in `q`.
 
 3. It is 0. Each `a.put(5);` returns a box with 5 inside, which goes to `ans`; the first one is lost with the next line, and the second one stays there. You have to write `a = a.put(5);` both times.
 
@@ -280,11 +280,11 @@ In chapter 14, an anonymous function `f = @(x) a*x` stored the value `a` had at 
 
 5. `[11 12]`: on each pass, `c` is another handle to one of the boxes in the vector, and `put` changes it in place. With the class `Box`, `c` would be a copy on each pass, `put` would return a box that nobody stores, and the vector would still have `[1 2]`.
 
-6. A point and a date are data: value class. The shared account and the connection have an identity, they must exist only once and their changes must be visible from several places: handle.
+6. A point and a date are data, so use a value class. The shared account and the connection have an identity: they must exist only once and their changes must be visible from several places, so use a handle class.
 
 ::::{div}
 :class: afondo
-7. 6. `copy` copies the outer object, but its property `content` stores a handle, and what is copied is the handle, not the `BoxH`. So `a` and `b` share the box inside, and the `put` through `b` shows through `a`. For a full copy, the class would have to redefine `copyElement` and also copy what it stores.
+7. 6. `copy` copies the outer object, but its property `content` stores a handle, and what is copied is the handle, not the `BoxH`. So `a` and `b` share the box inside, and the `put` through `b` shows through `a`. For a full copy, the class would have to override `copyElement` and also copy what it stores.
 
 8. With a `containers.Map`, yes: the `m` inside is another handle to the same map. With a `dictionary`, no: inside there is a copy, and the change is lost when the function ends. You would have to return it, `function m = addKey(m)`, and call `d = addKey(d)`.
 ::::

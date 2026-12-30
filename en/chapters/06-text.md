@@ -9,20 +9,20 @@ subtitle: Two ways of storing words
 
 ## Starting point
 
-There are two ways to store a word. Like Scrabble tiles, one letter on each tile, laid out in a row: you can remove one, change it or read them backward. Or like a label written all at once: the whole text is a single thing, which you stick on, compare or swap for another.
+There are two ways to store a word. One is like Scrabble tiles, one letter on each tile, laid out in a row: you can remove one, change it or read them backward. The other is like a label written all at once: the whole text is a single thing, which you stick on, compare or swap for another.
 
 ## The question
 
-How does MATLAB store a name or a sentence? And why are there two classes of text, which are written almost the same way and don't behave the same way?
+How does MATLAB store a name or a sentence? And why are there two classes of text that are written almost the same way but don't behave the same way?
 
 ## The idea
 
 MATLAB has two classes for text:
 
 - A **`char`** is written between single quotes, `'Lucía'`, and it is a **vector of characters**: a row with one box per letter. Everything you know about vectors applies to it. `numel` counts the letters, `name(1)` is the first one, and `[a b]` joins two pieces of text.
-- A **`string`** is written between double quotes, `"Lucía"`, and it stores the whole text as **a single element**: it is 1×1, however many letters it has. You join them with `+`, compare them with `==` and group them into vectors of text, `["March" "August"]`, one box per word.
+- A **`string`** is written between double quotes, `"Lucía"`, and it stores the whole text as **a single element**: it is 1×1, however many letters it has. You join strings with `+`, compare them with `==` and group them into vectors of text, `["March" "August"]`, one box per word.
 
-The `char` is the original, the one that has always been there, and most of the older functions use it. The `string` arrived in version R2016b, and since R2017a you can write it with double quotes. MATLAB's text functions accept both classes, and the newer ones work mostly with `string`.
+The `char` is the original, the one that has always been there, and most of the older functions use it. The `string` arrived in version R2016b, and since R2017a you've been able to write it with double quotes. MATLAB's text functions accept both classes, and the newer ones work mostly with `string`.
 
 :::{important} Look at the size
 `'sun'` is 1×3, and `"sun"` is 1×1. That is the whole difference, and all the others come from it. With a `char`, operations go **letter by letter**, as with any vector. With a `string`, they go **text by text**. The viewers show a `char` as a row of boxes, one per character, and a `string` as a single box.
@@ -49,9 +49,9 @@ name(1) = 'l'
 {"archivo":"datos/trazas/06-text-1.json","config":{"etiqueta":"char · boxes · codes","idea":"A char is a vector: each character has its own box, with its number. You read it, go through it backward and change it like any vector. Internally, each character is a number, its code.","titulo":"Lucía, letter by letter"}}
 ```
 
-`name` has **5** boxes, one per letter, including the `í` with its accent. `name(1)` is `'L'`, another `char`, 1×1. `name(end:-1:1)` goes through the boxes from the end to the beginning and gives `'aícuL'`: it is the same index you used with vectors of numbers.
+`name` has **5** boxes, one per letter, including the `í` with its accent. `name(1)` is `'L'`, which is also a `char`, of size 1×1. `name(end:-1:1)` goes through the boxes from the end to the beginning and gives `'aícuL'`: it is the same index you used with vectors of numbers.
 
-`double(name)` shows what is inside. Each character is stored as a number, its **code**: `L` is 76, `u` is 117 and `í` is 237. They are the codes of Unicode, the table shared by almost every computer in the world. And since a `char` is a vector, you can change a single box: `name(1) = 'l'` turns it into `'lucía'`.
+`double(name)` shows what is inside. Each character is stored as a number, its **code**: `L` is 76, `u` is 117 and `í` is 237. These are the codes of Unicode, the table shared by almost every computer in the world. And since a `char` is a vector, you can change a single box: `name(1) = 'l'` turns it into `'lucía'`.
 
 ### 2 · Joining and comparing chars
 
@@ -132,9 +132,9 @@ y = str2double("3,5")
 {"archivo":"datos/trazas/06-text-5.json","config":{"etiqueta":"+ · num2str · sprintf · str2double","idea":"With a string, + converts the number to text and sticks it on. With a char, the number is converted first, with num2str or sprintf. str2double makes the trip back, from text to number.","titulo":"From number to text and back"}}
 ```
 
-With a `string`, `+` converts the number to text on its own: `sentence` is `"The grade: 7.25"`. With a `char`, you have to convert the number first, with `num2str`. And `sprintf` writes it in whatever format you ask for: `%.3f` is a number with three decimal places, so `t` is `'The grade: 7.250'`. It is the same format as `fprintf`'s, but instead of printing in the Command Window, it stores the text.
+With a `string`, `+` converts the number to text automatically: `sentence` is `"The grade: 7.25"`. With a `char`, you have to convert the number first, with `num2str`. And `sprintf` writes it in whatever format you ask for: `%.3f` is a number with three decimal places, so `t` is `'The grade: 7.250'`. It is the same format as `fprintf`'s, but instead of printing in the Command Window, it stores the text.
 
-`str2double` goes the other way: `"3.5"` gives the number 3.5. But `"3,5"` gives **35**: MATLAB reads the comma as the thousands separator, as in 1,000. If your data comes from a country that writes decimals with a comma, as Spain does, you have to change the commas to points first.
+`str2double` goes the other way: `"3.5"` gives the number 3.5. But `"3,5"` gives **35**: MATLAB uses a point for decimals, and it reads the comma as the thousands separator, as in 1,000. If your data comes from a country that writes decimals with a comma, as Spain does, you have to change the commas to decimal points first.
 
 ### 6 · Splitting, searching and replacing
 
@@ -153,7 +153,7 @@ another = join(flip(words), " ")
 
 `split` cuts the sentence at the spaces and gives **four** words, in a **column** vector, 4×1. `contains` asks whether a piece of text appears and gives 1, `replace` changes `"bird"` to `"horse"`, and `join` sticks the pieces back together with whatever separator you give it. With `flip`, the words in reverse order make `"berries eats bird my"`.
 
-These functions also accept a `char`, but then the result takes a different form. `split('my bird eats berries')`, with single quotes, can't return a vector of `char`, because one `char` can't store four words of different lengths: it returns the pieces in a **cell array**, the class in the chapter *Cells and structures*. That is one more reason to work with `string`.
+These functions also accept a `char`, but then the result takes a different form. `split('my bird eats berries')`, with single quotes, can't return a vector of `char`, because one `char` can't store four words of different lengths: it returns the pieces in a **cell array**, the class you will meet in the chapter *Cells and structures*. That is one more reason to work with `string`.
 
 ::::{div}
 :class: afondo
@@ -174,11 +174,11 @@ r = ['one'; 'four']
 {"archivo":"datos/trazas/06-text-7.json","config":{"etiqueta":"in depth · char is a number","idea":"Adding 1 to a char adds 1 to each code, and gives numbers. An empty char is 0×0; an empty string is 1×1. Several rows of char form a matrix, and they must all have the same length.","titulo":"When text is a number"}}
 ```
 
-`'ab' + 1` doesn't stick on a `1`: it adds 1 to each code, 97 and 98, and gives `[98 99]`, two `double` numbers. With a `string`, `"ab" + 1` is `"ab1"`. This is the most typical error with `char`: adding instead of joining.
+`'ab' + 1` doesn't stick a `1` on the end: it adds 1 to each code, 97 and 98, and gives `[98 99]`, two `double` numbers. With a `string`, `"ab" + 1` is `"ab1"`. This is the most common mistake with `char`: adding instead of joining.
 
 An empty `char`, `''`, is 0×0: it has no boxes at all. An empty `string`, `""`, is 1×1: it is **one** text, which has no letters. That is why `isempty("")` is false, even though `strlength("")` is 0.
 
-With semicolons, several `char`s form a **matrix** of characters, one word per row: `m` is 2×3. But all the rows have to have the same length, and `['one'; 'four']` gives the error *Dimensions of arrays being concatenated are not consistent.* Before `string` existed, lists of words were stored this way, padding the short ones with spaces, or in the cell arrays of the chapter *Cells and structures*. Today you use a `string` vector.
+With semicolons, several `char`s form a **matrix** of characters, one word per row: `m` is 2×3. But all the rows have to have the same length, and `['one'; 'four']` gives the error *Dimensions of arrays being concatenated are not consistent.* Before `string` existed, lists of words were stored this way, padding the short ones with spaces, or in cell arrays, which come in the chapter *Cells and structures*. Today you use a `string` vector.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -194,7 +194,7 @@ Text:
 | Split at the spaces | `split(s)` | `s.split()` | `split(s)` |
 | Change one letter | `c(1) = 'S'` works | error: you can't | error: you can't |
 
-In Python and in Julia, you can't change the inside of a string: to change one letter you build a new string. A MATLAB `char` can be changed, because it is a vector like any other.
+In Python and in Julia, you can't change a string in place: to change one letter, you build a new string. A MATLAB `char`, on the other hand, can be changed, because it is a vector like any other.
 :::
 
 ## Connections
@@ -205,7 +205,7 @@ In Python and in Julia, you can't change the inside of a string: to change one l
 
 ## What is still missing
 
-A `string` vector stores several words in a row. But actual data doesn't come in a row: a class has students and exams, an image has rows and columns of pixels, a system of equations has coefficients in a table. How do you work with two-dimensional data in MATLAB? After all, that is where MATLAB gets its name: *MATrix LABoratory*. That is the next chapter, *Matrices*.
+A `string` vector stores several words in a row. But real-world data doesn't come in a row: a class has students and exams, an image has rows and columns of pixels, a system of equations has coefficients in a table. How do you work with two-dimensional data in MATLAB? After all, MATLAB's name comes from *MATrix LABoratory*. That is the next chapter, *Matrices*.
 
 ## Exercises
 
@@ -242,7 +242,7 @@ A `string` vector stores several words in a row. But actual data doesn't come in
    end
    ```
 
-   `isPalindrome('racecar')` gives `1`, and `isPalindrome('raceway')`, `0`.
+   `isPalindrome('racecar')` gives `1`, and `isPalindrome('raceway')` gives `0`.
 
 4. With `c = 'education'`, `sum(c == 'a' | c == 'e' | c == 'i' | c == 'o' | c == 'u')` gives `5`: e, u, a, i and o.
 

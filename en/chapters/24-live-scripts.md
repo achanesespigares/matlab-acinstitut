@@ -9,7 +9,7 @@ subtitle: Code, text, formulas and results in a single file, which you read like
 
 ## Starting point
 
-So far, a MATLAB program is code with comments. The results appear in the Command Window, and the figures, in their own window. If you have to explain what the program does, with formulas and plots, the explanation goes somewhere else, in another document, and you have to copy each result into it by hand.
+So far, a MATLAB program is code with comments. The results appear in the Command Window, and the figures open in their own window. If you have to explain what the program does, with formulas and plots, the explanation goes somewhere else, in another document, and you have to copy each result into it by hand.
 
 In chapter 5 you learned to write scripts, and in the previous one, to organize them into folders and projects. This book does something similar to what we want: each viewer puts the result of a line next to that line.
 
@@ -21,7 +21,7 @@ Can you have the code, the text that explains it, the formulas, the results and 
 
 A **Live Script** is a MATLAB script that is also a document. You open it in the **Live Editor**, which shows the formatted text, the formulas and, next to each line, what that line prints or draws. The code is divided into **sections**, separated by `%%`, and you can run each section separately.
 
-Since R2025a, you can save a Live Script as a plain text `.m` file, in which the text and the formulas go in special comments, `%[text]`. For MATLAB, when it runs it, it is a script like any other. [Since R2026b, it is the format MATLAB uses by default](https://www.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html).
+Starting in R2025a, you can save a Live Script as a plain text `.m` file, in which the text and the formulas go in special comments, `%[text]`. When MATLAB runs the file, it is a script like any other. [Starting in R2026b, this is the format MATLAB uses by default](https://www.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html).
 
 :::{important} A document you can run again
 In a Live Script, the results come from the code; you don't copy them by hand: if the data changes, you run it again and the report updates itself. But the Live Editor lets you run the sections in any order, and what you see may not be what the file would give from top to bottom. Before you share it, run the whole thing.
@@ -32,12 +32,12 @@ In a Live Script, the results come from the code; you don't copy them by hand: i
 ### 1 · A script you can read
 
 :::{tip} Predict
-The lines that start with `%[text]` will be headings and paragraphs in the Live Editor. Do they change anything in what the program calculates?
+The lines that start with `%[text]` will be headings and paragraphs in the Live Editor. Do they change what the program calculates in any way?
 :::
 
 ```matlab
-%[text] # Temperatures of one week
-%[text] The highs of each day, in degrees.
+%[text] # A week of temperatures
+%[text] The high for each day, in degrees.
 t = [14 16 15 19 21 18 17];
 %%
 %[text] ## The average and the hottest day
@@ -58,7 +58,7 @@ For MATLAB, the `%[text]` lines are comments: they don't run, and the program ca
 
 `%%`, alone on its line, separates the **sections**. There are three here: the data, the calculations and the plot.
 
-The rest is an ordinary script. `average` is 17.1429, and `max` returns two things: the highest temperature, 21, and the day it happened, day 5. In the Live Editor, each result appears to the right of its line, or below it, and the plot, below its section, inside the document, not in another window. It is what the viewer in this book does.
+The rest is an ordinary script. `average` is 17.1429, and `max` returns two things: the highest temperature, 21, and the day it happened, day 5. In the Live Editor, each result appears to the right of its line, or below it, and the plot appears below its section, inside the document, not in another window. That is what the viewer in this book does.
 
 A formula goes between two `$` signs inside a `%[text]` line, written in LaTeX: `$\\bar{t} = \\frac{1}{n} \\sum t_i$` is displayed as the average, $\bar{t} = \frac{1}{n} \sum t_i$. In the file, each `\` is doubled.
 
@@ -82,14 +82,14 @@ plot(x, y)
 
 For MATLAB, the first line is `f = 3;`, and what comes after it is a comment. A wave of frequency 3 goes up and down 3 times between 0 and 1: `islocalmax` marks its maximums, and `num_peaks` counts them. It gives 3.
 
-For the Live Editor, the comment `%[control:slider:5c1e]` says that the number between columns 5 and 6 of the line is shown as a **slider**, and `5c1e` is its name. What the slider is like, where it starts and ends and what runs when you move it are stored at the end of the file:
+For the Live Editor, the comment `%[control:slider:5c1e]` says that the number between columns 5 and 6 of the line is shown as a **slider**, and `5c1e` is its name. What the slider looks like, the range it covers and what runs when you move it are all stored at the end of the file:
 
 ```text
 %[control:slider:5c1e]
 %   data: {"defaultValue":3,"label":"Frequency","max":10,"min":1,"run":"Section","runOn":"ValueChanged","step":1}
 ```
 
-When you move the slider to 5, the Live Editor writes `5` in place of the `3` and, as `"run":"Section"` says, runs the section again. There are other kinds of controls: check boxes, drop-down lists, text fields and buttons. They all work the same way: a value written in the code, which the control changes for you.
+When you move the slider to 5, the Live Editor writes `5` in place of the `3` and, as `"run":"Section"` says, runs the section again. There are other kinds of controls: check boxes, drop-down lists, edit fields and buttons. They all work the same way: a value written in the code, which the control changes for you.
 
 ### 3 · A section run twice
 
@@ -117,11 +117,11 @@ total
 {"archivo":"datos/trazas/24-live-scripts-3.json","config":{"columnas":["c","total"],"etiqueta":"sections and state","idea":"All the sections share the same workspace. Section 2 adds to whatever is already in total: the second time it starts from 50, not from 0, and gives 100.","titulo":"The total that grows by itself"}}
 ```
 
-All the sections of a Live Script share the same workspace. Section 2 doesn't start from scratch: it adds to whatever is already in `total`. The first time it starts from 0 and gives 50; the second, it starts from 50 and gives 100.
+All the sections of a Live Script share the same workspace. Section 2 doesn't start from scratch: it adds to whatever is already in `total`. The first time, it starts from 0 and gives 50; the second time, it starts from 50 and gives 100.
 
-Run as a whole, from top to bottom, the file gives 50. But somebody who has been running separate sections, changing things and going back, sees a 100 on the screen. No reading of the file explains that result.
+Run as a whole, from top to bottom, the file gives 50. But somebody who has been running sections one at a time, changing things and going back, sees a 100 on the screen. No reading of the file explains that result.
 
-There are two remedies. The first is for each section to prepare what it needs: if `total = 0;` goes at the beginning of section 2, it gives 50 every time. The second, before sharing the document, is *Run All*, running the whole thing. Better still, with an empty workspace: if section 2 uses something that was only created by a section you have already deleted, you will find out then, and not when somebody else opens it.
+There are two remedies. The first is for each section to prepare what it needs: if `total = 0;` goes at the beginning of section 2, it gives 50 every time. The second is to click *Run*, which runs the whole thing, before you share the document. Better still, do it with an empty workspace: if section 2 uses something that was only created by a section you have already deleted, you will find out then, and not when somebody else opens it.
 
 ### 4 · From Live Script to report
 
@@ -135,12 +135,12 @@ export("temperatures.m", "temperatures.md", Format="markdown", Run=true)
 
 On the GitHub machine where this book is checked, with MATLAB R2026b and no desktop, `export` wrote all seven formats it accepts: PDF, HTML, Word (`"docx"`), LaTeX, Markdown, an `.m` script and a Jupyter notebook (`"ipynb"`).
 
-This is how the Markdown that `export` writes with the Live Script in section 1 begins:
+The Markdown that `export` writes for the Live Script in section 1 begins like this:
 
 ````text
-# Temperatures of one week
+# A week of temperatures
 
-The highs of each day, in degrees.
+The high for each day, in degrees.
 
 ```matlab
 t = [14 16 15 19 21 18 17];
@@ -156,19 +156,19 @@ average = 17.1429
 ```
 ````
 
-The text comes out as Markdown, and a formula, with its `$` signs. Each piece of code goes in a `matlab` block, and its result, below it, in a `matlabTextOutput` block. The plot goes in a separate file, `figure_0.png`, in a folder next to the document. Two details: the `##` subheading becomes `#`, at the same level as the title; and a slider comes out as what it is to MATLAB, `f = 3;`.
+The text comes out as Markdown, and a formula keeps its `$` signs. Each piece of code goes in a `matlab` block, and its result goes below it, in a `matlabTextOutput` block. The plot goes in a separate file, `figure_0.png`, in a folder next to the document. Two details: the `##` subheading becomes `#`, at the same level as the title; and a slider comes out as what it is to MATLAB, `f = 3;`.
 
-`export` also turns the Live Script into an ordinary script, without the text: with `Format="m"`, the headings become sections with names, `%% The average and the hottest day`, and the paragraphs, comments. It is the format of `publish`, which the next section talks about.
+`export` also turns the Live Script into an ordinary script, without the text: with `Format="m"`, the headings become sections with names, `%% The average and the hottest day`, and the paragraphs become comments. This is the format `publish` uses, and the next section talks about it.
 
 ::::{div}
 :class: afondo
 ### 5 · Inside the file
 
-**Where the results go.** The Live Editor stores in the file the last thing each line printed, so that you see it when you open it without running it. Each line with a result has a marker at the end, like `%[output:3ffe5f06]`, and the result goes at the end of the file, after `%[appendix]{"version":"1.0"}`, in blocks separated by `%---`. The controls and the view settings go there too. Figures are stored as images, written as text in Base64, [which makes the file grow a lot](https://www.mathworks.com/help/matlab/matlab_prog/plain-text-file-format-for-live-scripts.html).
+**Where the results go.** The Live Editor stores in the file the last thing each line printed, so that you can see the results when you open the file, without running it. Each line with a result has a marker at the end, like `%[output:3ffe5f06]`, and the result goes at the end of the file, after `%[appendix]{"version":"1.0"}`, in blocks separated by `%---`. The controls and the view settings go there too. Figures are stored as images, written as text in Base64, [which makes the file grow a lot](https://www.mathworks.com/help/matlab/matlab_prog/plain-text-file-format-for-live-scripts.html).
 
 If you change the lines by hand, in another editor, you have to respect those markers. A file with a broken structure may not open correctly in the Live Editor.
 
-**For `git`.** A plain text `.m` file is compared line by line, like any other code. So that the differences are only those of the code and the text, you can ask MATLAB not to save the outputs: in *Settings*, *MATLAB › Editor/Debugger › Saving*, clear *Save output to file*. That way, running the file doesn't change it.
+**For `git`.** A plain text `.m` file is compared line by line, like any other code. So that the differences show only changes to the code and the text, you can ask MATLAB not to save the outputs: in *Settings*, *MATLAB › Editor/Debugger › Saving*, clear *Save output to file*. That way, running the file doesn't change it.
 
 **The older format, `.mlx`.** Until R2025a, Live Scripts were saved as `.mlx`, which [is a compressed file, an extension of the ZIP format](https://www.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html), and not text. `git` can't show what has changed inside, and two people who change the same `.mlx` can't merge their changes line by line. You convert an `.mlx` to text with *Save As* and the type *MATLAB Live Code File (UTF-8) (\*.m)*.
 
@@ -187,7 +187,7 @@ If you change the lines by hand, in another editor, you have to respect those ma
 | Controls | `%[control:slider:…]` | `ipywidgets` | `@bind` with `PlutoUI` |
 | Export | `export`: PDF, HTML, Word, LaTeX, Markdown, Jupyter | `jupyter nbconvert` | HTML and PDF from Pluto |
 
-Checked against the documentation of each one. The row that matters most is the one about changes. In MATLAB and in Jupyter, the problem in section 3 exists: each part runs when you say so, and the state may not match any order of the file. Pluto avoids it at the root: it knows which cells use each variable and, when one changes, it runs again all the ones that depend on it.
+Checked against the documentation of each one. The row that matters most is the one about changes. In MATLAB and in Jupyter, the problem in section 3 exists: each part runs when you say so, and the state may not match any order of the file. Pluto avoids the problem altogether: it knows which cells use each variable and, when one changes, it reruns every cell that depends on it.
 :::
 
 ## Connections
@@ -211,13 +211,13 @@ A Live Script lets you see what the code does. It doesn't say how long it takes.
 
 4. **What's behind the slider.** In section 2, the slider goes from 1 to 10 in steps of 1. What would you have to change in the file for it to go from 0.5 to 5, in steps of 0.5, and start at 2?
 
-5. **Fix section 2.** Rewrite section 3 so that `total` is 50 even if section 2 is run a hundred times in a row.
+5. **Fix section 2.** Rewrite the program in section 3 so that `total` is 50 even if section 2 is run a hundred times in a row.
 
 6. **Exporting.** Which command turns `temperatures.m` into a PDF with the current results, without the code, to show it to somebody who only wants to see the report?
 
 ::::{div}
 :class: afondo
-7. **Two people, one report.** Ana and Luis change the same Live Script at the same time: Ana, a paragraph; Luis, a line of code. Why can `git` merge the two changes with a plain text `.m`, and not with an `.mlx`? And why is it a good idea not to save the outputs in the file?
+7. **Two people, one report.** Ana and Luis change the same Live Script at the same time: Ana edits a paragraph, and Luis edits a line of code. Why can `git` merge the two changes with a plain text `.m`, and not with an `.mlx`? And why is it a good idea not to save the outputs in the file?
 
 8. **Pluto versus MATLAB.** In Pluto, each cell runs again when something it depends on changes. What would happen in Pluto with the program in section 3? What does that behavior cost?
 ::::
@@ -229,7 +229,7 @@ A Live Script lets you see what the code does. It doesn't say how long it takes.
 2. One solution:
 
    ```matlab
-   %[text] # Grades of the class
+   %[text] # Class grades
    %[text] The grades from the first midterm.
    grades = [6.5 8 4.5 7 9 5.5];
    %%
@@ -263,5 +263,5 @@ A Live Script lets you see what the code does. It doesn't say how long it takes.
 :class: afondo
 7. A plain text `.m` is compared line by line: Ana's paragraph and Luis's line are different lines, and `git` merges the two changes on its own. An `.mlx` is a compressed file: to `git` it is a block of bytes, and it can only keep one of the two versions. The saved outputs, especially the figures in Base64, change every time somebody runs the file: they fill each change with differences that nobody made, and they cause conflicts.
 
-8. Pluto knows that the loop uses `purchases` and `total`, and runs it again when either one changes. But Pluto doesn't let two cells assign the same variable, as sections 1 and 2 do here with `total`: you would have to rewrite it, for example with `total = sum(purchases)` in a single cell. In exchange, the result is always the one the whole file would give. The price: each change can set many cells going, and a slow calculation is repeated even if you don't ask for it.
+8. Pluto knows that the loop uses `purchases` and `total`, and runs it again when either one changes. But Pluto doesn't let two cells assign the same variable, as sections 1 and 2 do here with `total`: you would have to rewrite it, for example with `total = sum(purchases)` in a single cell. In exchange, the result is always the one the whole file would give. The price: each change can trigger many cells, and a slow calculation is repeated even if you don't ask for it.
 ::::

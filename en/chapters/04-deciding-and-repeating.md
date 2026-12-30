@@ -52,7 +52,7 @@ disp(result)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/04-deciding-and-repeating-1.json","config":{"etiqueta":"if · elseif · else","idea":"Conditions are checked from top to bottom. As soon as one is true, its branch runs and the others are no longer looked at. The else collects everything that hasn't met any of them.","titulo":"A single path"}}
+{"archivo":"datos/trazas/04-deciding-and-repeating-1.json","config":{"etiqueta":"if · elseif · else","idea":"Conditions are checked from top to bottom. As soon as one is true, its branch runs and MATLAB doesn't look at the others. The else collects everything that hasn't met any of them.","titulo":"A single path"}}
 ```
 
 MATLAB checks **two** conditions. The first, `grade >= 9`, is false, so it moves on to the next one. The second, `grade >= 7`, is true, so its branch runs and MATLAB jumps to the `end`. It doesn't even look at the third condition, although that would be true too: only **one** branch runs, the first one whose condition is met. That is why the order matters. If `grade >= 5` were at the top, a 7.5 would be just a “pass”.
@@ -76,7 +76,7 @@ average = total / numel(grades)
 {"archivo":"datos/trazas/04-deciding-and-repeating-2.json","config":{"columnas":["k","total"],"etiqueta":"for · running total","fila_en":3,"idea":"total starts at 0, and on each pass one grade is added to it. When the loop ends, it holds the sum of them all. The trace table has one row per pass.","titulo":"One pass for each grade"}}
 ```
 
-`total` is a **running total**: it starts at 0, outside the loop, and on each pass it grows by grade `k`. Look at the trace table: 6.5, 14.5, 18.5, 28 and 31. After the loop, the average is `6.2000`. It is the same as `mean(grades)`, and in MATLAB you would write it that way, in one line. But the running total is the idea behind `sum` and `mean`, and you will need it when there is no ready-made function for the calculation.
+`total` is a **running total**: it starts at 0, outside the loop, and on each pass grade number `k` is added to it. Look at the trace table: 6.5, 14.5, 18.5, 28 and 31. After the loop, the average is `6.2000`. It is the same as `mean(grades)`, and in MATLAB you would write it that way, in one line. But the running total is the idea behind `sum` and `mean`, and you will need it when there is no ready-made function for the calculation.
 
 The `for` doesn't need box numbers. It can go through the **values** directly, and there can be an `if` inside the loop:
 
@@ -121,7 +121,7 @@ It takes **11 years**: after the tenth, the capital is €1967.15, which isn't e
 
 Look at how MATLAB writes the capital in the Command Window: `2.1049e+03`, which means 2.1049 · 10³, that is, 2104.9. In the `short` format, numbers from 1000 up that aren't whole are written like this, with powers of ten. It isn't an error or a loss of precision: what is stored is the complete number, with all its digits. To see it with two decimal places, like money, use `fprintf('%.2f\n', capital)`, which prints `2104.85`. The `while` checks the condition **before** each pass, so it checks it one more time than the number of passes it makes: the last time, the condition is false and the loop ends.
 
-Watch out for a trap: if the body never makes the condition false, the loop never ends. If you forgot the line `capital = capital * 1.07`, the program would keep going around forever. In MATLAB you stop it with **Ctrl + C**.
+Watch out for a trap: if the body never makes the condition false, the loop never ends. If you forgot the line `capital = capital * 1.07`, the program would keep looping forever. In MATLAB you stop it with **Ctrl + C**.
 
 ### 4 · Leaving early: break and continue
 
@@ -142,7 +142,7 @@ end
 {"archivo":"datos/trazas/04-deciding-and-repeating-5.json","config":{"etiqueta":"break","idea":"On pass 3 the grade is negative: the condition of the if is met, the message is printed and break ends the for. Exams 4 and 5 are never looked at.","titulo":"Stopping in time"}}
 ```
 
-`fprintf` prints in the Command Window with a format: `%d` puts in an integer, `%.1f` a number with one decimal place, and `\n` starts a new line. You will use it a lot. On the third pass the −1 turns up, and `break` ends the loop: the 4 and the 9.5 never get printed. With `continue` instead of `break`, the program would skip only the −1 and carry on with exam 4.
+`fprintf` prints in the Command Window with a format: `%d` puts in an integer, `%.1f` a number with one decimal place, and `\n` starts a new line. You will use it a lot. On the third pass the −1 turns up, and `break` ends the loop: the 4 and the 9.5 never get printed. With `continue` instead of `break`, the program would skip only the −1 and go on to exam 4.
 
 ### 5 · Choosing between values: switch
 
@@ -169,7 +169,7 @@ kind
 :class: afondo
 ### 6 · What MATLAB's for does internally
 
-MATLAB's `for` doesn't work like C's. Before the first pass, MATLAB calculates **once** the vector it is going to go through, and on each pass it copies the next value into the variable. If you change the variable inside the body, the next pass writes over it:
+MATLAB's `for` doesn't work like C's. Before the first pass, MATLAB calculates the vector it is going to go through, just **once**, and on each pass it copies the next value into the variable. If you change the variable inside the body, the next pass writes over it:
 
 ```matlab
 for k = 1:3
@@ -182,7 +182,7 @@ k
 {"archivo":"datos/trazas/04-deciding-and-repeating-7.json","config":{"etiqueta":"in depth · the for variable","idea":"Changing k inside the body doesn't change the passes: at the start of each one, the for gives it the next value of the vector again. After the loop, k keeps the last thing it was assigned.","titulo":"The for isn't fooled"}}
 ```
 
-The three passes happen all the same, and `k` is 1, 2 and 3 at the start of each one. After the loop, `k` keeps the last value it received, the `10` from the body. That is why you can't make a `for` longer or shorter by touching its variable. That is what `while` is for.
+The three passes happen all the same, and `k` is 1, 2 and 3 at the start of each one. After the loop, `k` keeps the last value it received, the `10` from the body. That is why you can't make a `for` longer or shorter by changing its variable. For that, use `while`.
 
 Other details of `for` and `if` worth knowing:
 
@@ -212,7 +212,7 @@ MATLAB and Julia are very similar: both close their blocks with `end`. In Python
 ## Connections
 
 - Running totals and counters are the idea inside `sum`, `mean`, `max` and `nnz`. In the chapter *Vectorizing* you will compare the two styles.
-- A `while` with a stopping condition is at the heart of numerical methods: the bisection and Newton's method in the chapter *Equations and optimization* repeat until the error is small.
+- A `while` with a stopping condition is at the heart of numerical methods: the bisection method and Newton's method in the chapter *Equations and optimization* repeat until the error is small.
 - `fprintf` will come back in the chapter on text, with all its formats.
 
 ## What is still missing
@@ -263,7 +263,7 @@ The programs in this chapter already do interesting things, but they are single-
    end
    ```
 
-2. It prints `medium`. The first condition is false; the second is true, and the third is no longer looked at.
+2. It prints `medium`. The first condition is false; the second is true, so MATLAB doesn't even look at the third.
 3. For example:
 
    ```matlab

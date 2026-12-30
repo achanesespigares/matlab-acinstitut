@@ -9,7 +9,7 @@ subtitle: Solving systems of equations with a single sign
 
 ## Starting point
 
-Two movie tickets and some popcorn cost 5 euros; one ticket costs one euro more than the popcorn. How much is each thing? It is a system of two equations with two unknowns, the kind you solve in high school by isolating one and substituting. With two unknowns you do it by hand. With a thousand, which is normal in engineering, in physics or in a power grid, you don't.
+Two movie tickets and some popcorn cost 5 euros; one ticket costs one euro more than the popcorn. How much is each thing? It is a system of two equations with two unknowns, the kind you solve in high school by isolating one unknown and substituting. With two unknowns you do it by hand. With a thousand, which is normal in engineering, in physics or in a power grid, you don't.
 
 ## The question
 
@@ -33,7 +33,7 @@ Solving the system means finding the `x` that satisfies `A * x = b`. With number
 The backslash is the heart of MATLAB. Cleve Moler created MATLAB in the late seventies so that his students could use LINPACK and EISPACK without writing Fortran, and those two libraries were precisely about linear algebra: solving systems and calculating eigenvalues.
 
 :::{important} Solving, not inverting
-`A \ b` doesn't calculate the inverse of `A`. It looks at what kind of matrix it is and chooses the method that makes the most of it: for a general square matrix, Gaussian elimination with row exchanges (the LU factorization); for a rectangular one, least squares. It is faster and more accurate than `inv(A) * b`. And if the system doesn't have a unique solution, it warns you.
+`A \ b` doesn't calculate the inverse of `A`. It looks at what kind of matrix `A` is and chooses the method that suits it best: for a general square matrix, Gaussian elimination with row exchanges (the LU factorization); for a rectangular one, least squares. It is faster and more accurate than `inv(A) * b`. And if a square system doesn't have a unique solution, it warns you.
 :::
 
 ## Building it
@@ -55,7 +55,7 @@ check = A * x
 {"archivo":"datos/trazas/11-linear-algebra-1.json","config":{"etiqueta":"A \\ b","idea":"A stores the coefficients and b the constant terms, in a column. A \\ b gives the vector x that satisfies A * x = b. Multiplying A by x returns b: that is the check.","titulo":"Two equations, two unknowns"}}
 ```
 
-The solution is `x = [2; 1]`: the first unknown is 2 and the second, 1. At the movies, each ticket costs 2 euros and the popcorn, 1. And `A * x` returns `[5; 1]`, which is `b`: the solution satisfies both equations.
+The solution is `x = [2; 1]`: the first unknown is 2 and the second is 1. At the movies, each ticket costs 2 euros and the popcorn costs 1. And `A * x` returns `[5; 1]`, which is `b`: the solution satisfies both equations.
 
 Notice that `b` is a **column** vector, like `x`. With a row, `A \ [5 1]` gives an error, *Matrix dimensions must agree*, because `A` has 2 rows and the row vector has 1.
 
@@ -71,12 +71,12 @@ x2 = A \ b
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/11-linear-algebra-2.json","config":{"etiqueta":"det · inv","idea":"The determinant isn't zero, so A has an inverse and the system has exactly one solution. inv(A) * b gives the same as A \\ b, but with more work.","titulo":"Two paths, the same place"}}
+{"archivo":"datos/trazas/11-linear-algebra-2.json","config":{"etiqueta":"det · inv","idea":"The determinant isn't zero, so A has an inverse and the system has exactly one solution. inv(A) * b gives the same as A \\ b, but with more work.","titulo":"Two paths to the same place"}}
 ```
 
-The **determinant** of `A` is −3, not zero: `A` has an inverse, and the system, exactly one solution. `inv(A)` calculates that inverse, and `inv(A) * b` gives the same solution as before.
+The **determinant** of `A` is −3, not zero: `A` has an inverse, and the system has exactly one solution. `inv(A)` calculates that inverse, and `inv(A) * b` gives the same solution as before.
 
-Or almost the same. Look at how MATLAB writes them: `x2` is `2` and `1`, and `x1`, `2.0000` and `1.0000`. Those extra zeros give away that `x1` isn't exactly 2 and 1. The inverse has thirds in it, and one third doesn't fit exactly in a `double`: the rounding, tiny as it is, slips into the solution.
+Or almost the same. Look at how MATLAB writes the two solutions: `x2` is `2` and `1`, and `x1` is `2.0000` and `1.0000`. Those extra zeros give away that `x1` isn't exactly 2 and 1. The inverse has thirds in it, and one third doesn't fit exactly in a `double`: the rounding, tiny as it is, slips into the solution.
 
 So why not always use the inverse? Because calculating it takes more work than solving the system, and each extra operation adds a little rounding error. With a 2×2 matrix you don't notice. With a large one, you do: the documentation for `inv` recommends the backslash for solving systems, because it is better in both time and accuracy.
 
@@ -97,9 +97,9 @@ x = A \ [3; 6]
 {"archivo":"datos/trazas/11-linear-algebra-3.json","config":{"etiqueta":"rank · singular matrix · warning","idea":"The two equations say the same thing, so there is really only one. The rank is 1 and the determinant 0: the matrix is singular. A \\ b gives a warning in the Command Window.","titulo":"Two equations that are one"}}
 ```
 
-The second equation is the first multiplied by 2: it adds nothing. The **rank** of `A`, the number of rows you can't get by combining the others, is 1, and the determinant is 0. We say that `A` is **singular**: it has no inverse, and the system has infinitely many solutions, or none, depending on `b`. This one, with `b = [3; 6]`, has infinitely many: any pair with `x₁ + 2x₂ = 3`.
+The second equation is the first multiplied by 2: it adds nothing. The **rank** of `A`, the number of rows left once you remove the ones you can get by combining the others, is 1, and the determinant is 0. We say that `A` is **singular**: it has no inverse, and the system has infinitely many solutions, or none, depending on `b`. This one, with `b = [3; 6]`, has infinitely many: any pair with `x₁ + 2x₂ = 3`.
 
-MATLAB detects it and prints a *warning* in the Command Window: *Matrix is singular to working precision*. A warning doesn't stop the program, as an error would, but it says that the result can't be trusted. And it can't: `x` is `[NaN; NaN]`, *Not a Number*. If you see this warning, don't use the `x`: go back over the equations.
+MATLAB detects it and prints a *warning* in the Command Window: *Matrix is singular to working precision*. A warning doesn't stop the program, as an error would, but it says that the result can't be trusted. And it can't: `x` is `[NaN; NaN]`, *Not a Number*. If you see this warning, don't use that `x`: go back and check the equations.
 
 ### 4 · More equations than unknowns: the line of best fit
 
@@ -119,11 +119,11 @@ residual = norm(A * c - y)
 
 The matrix `A` has a column of ones, which multiplies `c₁`, and a column with the times, which multiplies `c₂`. It is 4×2: more rows than columns. With a matrix like that, `A \ y` doesn't look for an exact solution, which doesn't exist, but for the **least squares** one: the one that makes the sum of the squared errors smallest. The line is `y = 1.09 + 1.94 t`.
 
-The **residual**, the length of the vector of errors, is 0.29: small, because the measurements almost fall on the line. It is the linear regression of statistics, in a single line of code.
+The **residual**, the length of the vector of errors, is 0.29: small, because the measurements almost fall on the line. This is the linear regression you see in statistics, in a single line of code.
 
 ### 5 · Eigenvalues and eigenvectors
 
-There are vectors that a matrix doesn't turn: it only stretches or shrinks them. They are called **eigenvectors**, and the numbers it stretches them by, **eigenvalues**: `A * v = λ * v`.
+There are vectors that a matrix doesn't turn: it only stretches or shrinks them. They are called **eigenvectors**, and the numbers it stretches them by are called **eigenvalues**: `A * v = λ * v`.
 
 ```matlab
 A = [2 1; 1 2];
@@ -152,10 +152,10 @@ w = cross(u, v)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/11-linear-algebra-6.json","config":{"etiqueta":"dot · norm · acosd · cross","idea":"dot is the dot product; norm, the length. With the two of them you get the angle between the vectors. cross gives the cross product, perpendicular to both.","titulo":"The angle between two arrows"}}
+{"archivo":"datos/trazas/11-linear-algebra-6.json","config":{"etiqueta":"dot · norm · acosd · cross","idea":"dot gives the dot product, and norm gives the length. With the two of them you get the angle between the vectors. cross gives the cross product, perpendicular to both.","titulo":"The angle between two arrows"}}
 ```
 
-`dot` is the dot product: 1 · 1 + 0 · 1 + 0 · 0 = 1. `norm` is the length: that of `v` is √2, 1.4142. With the two of them you get the angle, from the cosine formula: `acosd` gives the arccosine in degrees, **45**. MATLAB writes `45.0000`, and not `45`: what is stored is 45.00000000000001, with some rounding in the last digit. And `cross` is the cross product, `(0, 0, 1)`: a vector perpendicular to both, which points upward.
+`dot` is the dot product: 1 · 1 + 0 · 1 + 0 · 0 = 1. `norm` is the length: `v` has length √2, 1.4142. With the two of them you get the angle, from the cosine formula: `acosd` gives the arccosine in degrees, **45**. MATLAB writes `45.0000`, and not `45`: what is stored is 45.00000000000001, with some rounding in the last digit. And `cross` is the cross product, `(0, 0, 1)`: a vector perpendicular to both, which points upward.
 
 ::::{div}
 :class: afondo
@@ -173,10 +173,10 @@ err = max(abs(x - x0))
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/11-linear-algebra-7.json","config":{"etiqueta":"in depth · cond · Hilbert","idea":"The Hilbert matrix has an inverse, but its condition number is enormous. We know the solution, all ones, and even so A \\ b gives it with an error many millions of times the rounding.","titulo":"Almost singular"}}
+{"archivo":"datos/trazas/11-linear-algebra-7.json","config":{"etiqueta":"in depth · cond · Hilbert","idea":"The Hilbert matrix has an inverse, but its condition number is enormous. We know the solution, all ones, and even so A \\ b gives it with an error billions of times larger than the rounding.","titulo":"Almost singular"}}
 ```
 
-The Hilbert matrix, `hilb(8)`, has the number 1/(i + j − 1) in box `(i, j)`. It has an inverse, but its condition number is of the order of 10¹⁰. The experiment makes this visible: you choose a known solution, all ones, calculate its `b` and solve. The `x` you get isn't exactly all ones: it is off by 4 · 10⁻⁷, in the seventh decimal place, millions of times more than the rounding of a single number, which is 10⁻¹⁶.
+The Hilbert matrix, `hilb(8)`, has the number 1/(i + j − 1) in box `(i, j)`. It has an inverse, but its condition number is on the order of 10¹⁰. The experiment makes this visible: you choose a known solution, all ones, calculate its `b` and solve. The `x` you get isn't exactly all ones: it is off by 4 · 10⁻⁷, in the seventh decimal place, billions of times more than the rounding of a single number, which is 10⁻¹⁶.
 
 The rule of thumb: with a condition number of 10ᵏ, you lose about `k` of the 16 digits a `double` has. So, before trusting the solution of a large system, look at its `cond`.
 ::::
@@ -226,7 +226,7 @@ Julia copied MATLAB's backslash, with the same meaning, for least squares too; `
 :class: afondo
 7. **A harder one.** Repeat section 7 with `hilb(12)`. What happens to `cond` and to the error? Do you get a warning?
 
-8. **The inverse with an almost singular matrix.** With `H = hilb(8)`, compare the error of `inv(H) * b` with that of `H \ b`. Which one is smaller?
+8. **The inverse with an almost singular matrix.** With `H = hilb(8)`, compare the error of `inv(H) * b` with the error of `H \ b`. Which one is smaller?
 ::::
 
 ## Answers
@@ -245,7 +245,7 @@ Julia copied MATLAB's backslash, with the same meaning, for least squares too; `
 
 ::::{div}
 :class: afondo
-7. `cond(hilb(12))` is of the order of 10¹⁶: all 16 digits of a `double` are lost. MATLAB warns you, *Matrix is close to singular or badly scaled*, and the error reaches tenths (0.36 in the MATLAB used for this book) in a solution that is 1: the result can no longer be trusted.
+7. `cond(hilb(12))` is on the order of 10¹⁶: all 16 digits of a `double` are lost. MATLAB warns you, *Matrix is close to singular or badly scaled*, and the error grows to a few tenths (0.36 in the MATLAB used for this book) in a solution where every number should be 1: the result can no longer be trusted.
 
 8. The error of `H \ b` is smaller: 4 · 10⁻⁷, versus 6 or 8 · 10⁻⁷ with the inverse. Calculating the inverse adds operations and rounding, and with an ill-conditioned matrix it shows. So much so that the error of the inverse **changes from one computer to another**: on the machines that check this book it is sometimes 7.7 · 10⁻⁷ and sometimes 6.0 · 10⁻⁷, depending on the processor. With a matrix like this, the last digits depend even on the order in which the processor does the additions.
 ::::

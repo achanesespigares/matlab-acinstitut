@@ -1,6 +1,6 @@
 % CREATE_RECORDING  Writes the project's recording: a melody of four notes,
 % with the hum of the power line (50 Hz and its third harmonic, 150 Hz) and hiss.
-% It also saves the melody alone, without noise, to be able to measure how well it is cleaned.
+% It also saves the melody alone, without noise, so that you can measure how well the recording is cleaned.
 fs = 8000;                          % samples per second
 t = (0:2*fs - 1)' / fs;             % 2 seconds
 notes = [262 330 392 523];          % C, E, G and the C above, in Hz

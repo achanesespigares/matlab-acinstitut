@@ -11,7 +11,7 @@ subtitle: Seeing the data with plot, figures and axes
 
 In the previous chapter, the backslash gave us the line that best fits four measurements: `y = 1.09 + 1.94 t`. But a pair of numbers isn't very convincing. What convinces you is **seeing it**: the four points, the line, and how close it passes to each one.
 
-MATLAB has been famous for its plots from the beginning. With one line of code you draw a curve, and with a few more, a figure ready for a report.
+MATLAB has been famous for its plots from the beginning. With one line of code you draw a curve, and with a few more, you have a figure ready for a report.
 
 ## The question
 
@@ -38,7 +38,7 @@ The viewers in this chapter have one more box, **Figure**: the image MATLAB has 
 ### 1 · The points and the line
 
 :::{tip} Predict
-The program draws first the four points and then the line. What do you think would happen without the line `hold on`?
+The program draws the four points first and then the fitted line. What do you think would happen without `hold on`?
 :::
 
 ```matlab
@@ -90,14 +90,14 @@ grid on
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/12-plots-3.json","config":{"etiqueta":"title · xlabel · legend · grid","idea":"Each line of code adds one piece to the figure: the thickness, a second curve with dashes, the title, the names of the axes, the legend and the grid.","titulo":"A complete figure"}}
+{"archivo":"datos/trazas/12-plots-3.json","config":{"etiqueta":"title · xlabel · legend · grid","idea":"Each line of code adds one piece to the figure: the thickness, a dashed second curve, the title, the axis labels, the legend and the grid.","titulo":"A complete figure"}}
 ```
 
 Each line of code adds one piece, and the **Figure** box shows it as soon as it appears:
 
-- `"LineWidth", 2` is a **name and value** pair: the thickness of the line, which by default is 0.5.
-- `"--"` draws the second curve with dashes. MATLAB automatically gives it the next color on its list, orange.
-- `title`, `xlabel` and `ylabel` add the title and the names of the axes.
+- `"LineWidth", 2` is a **name-value** pair: the thickness of the line, which is 0.5 by default.
+- `"--"` makes the second curve dashed. MATLAB automatically gives it the next color on its list, orange.
+- `title`, `xlabel` and `ylabel` add the title and the axis labels.
 - `legend` names the lines in the order in which they were drawn, and `grid on` adds the grid.
 
 ### 4 · Bars and a histogram, in a layout
@@ -126,7 +126,7 @@ title("How many of each")
 The two plots look alike, but they tell you different things:
 
 - `bar` draws **one bar per piece of data**: eight bars, each as tall as its grade.
-- `histogram` **counts**: how many grades fall in each interval. The edges `3.5:1:9.5` center one interval on each whole grade, from 4 to 9. You get six bars: 6 and 7 appear twice, and the other grades, once.
+- `histogram` **counts** how many grades fall in each interval, or *bin*. The edges `3.5:1:9.5` center one interval on each whole grade, from 4 to 9. You get six bars: 6 and 7 appear twice, and the other grades appear once.
 
 `tiledlayout` arrived in R2019b. In older programs you will see `subplot`, which does the same with fewer options.
 
@@ -188,7 +188,7 @@ colorbar
 
 The first line shows what `meshgrid` does with a small grid. `X` repeats the x values, `1 2 3`, in every row; `Y` repeats the y values, `1` and `2`, in every column. Box by box, `(X(i, j), Y(i, j))` is a point on the grid: all six points, without writing a single loop.
 
-With the full grid, of 17 × 17 points, `Z` is calculated with **element-by-element** operations, `.*` and `.^`, as in the chapter *Matrices*. `surf` draws the surface: a hill where x is positive and a valley where it is negative. `colorbar` adds the bar that says which height each color is.
+With the full grid, of 17 × 17 points, `Z` is calculated with **element-by-element** operations, `.*` and `.^`, as in the chapter *Matrices*. `surf` draws the surface: a hill where x is positive and a valley where it is negative. `colorbar` adds the bar that shows which height each color stands for.
 
 To save a figure as an image, `exportgraphics(gcf, "surface.png")` writes it to a file, cropped to its contents. It is the function used for this book, and it arrived in R2020a.
 ::::
@@ -259,13 +259,13 @@ You typed all the data in this chapter by hand: the grades, the heights, the mea
    title("Cosine")
    ```
 
-5. `histogram(d, 0.5:1:6.5)`. 1 came up 2 times; 2, 1; 3, 2; 4, 1; 5, 3; and 6, 3. `h.Values` tells you, with `h = histogram(d, 0.5:1:6.5)`: `[2 1 2 1 3 3]`.
+5. `histogram(d, 0.5:1:6.5)`. The 1 came up 2 times, the 2 came up 1 time, the 3 came up 2 times, the 4 came up 1 time, the 5 came up 3 times and the 6 came up 3 times. With `h = histogram(d, 0.5:1:6.5)`, `h.Values` gives you the counts: `[2 1 2 1 3 3]`.
 
-6. `p.Color` is `[0.0660 0.4430 0.7450]`, blue, the first color in the *gem* palette, the default one with the light theme. `q.Color` is `[0.8660 0.3290 0]`, orange, the second. With the dark theme, which figures have followed since R2025a, the palette is a different one, *glow*, and the numbers change.
+6. `p.Color` is `[0.0660 0.4430 0.7450]`, blue, the first color in the *gem* palette, the default one with the light theme. `q.Color` is `[0.8660 0.3290 0]`, orange, the second. Since R2025a, figures follow MATLAB's light or dark theme; with the dark one, the palette is different, *glow*, and the numbers change.
 
 ::::{div}
 :class: afondo
-7. `X` is `[1 2; 1 2; 1 2]` and `Y`, `[1 1; 2 2; 3 3]`. Both are 3 × 2: as many rows as there are y values, and as many columns as there are x values.
+7. `X` is `[1 2; 1 2; 1 2]` and `Y` is `[1 1; 2 2; 3 3]`. Both are 3 × 2: as many rows as there are y values, and as many columns as there are x values.
 
 8. A contour line joins the points that are at the same height, as on a topographic map. MATLAB chooses nine heights, from −0.4 to 0.4 in steps of 0.1 (`LevelList` tells you). They come in pairs because the surface is symmetric: for each contour on the hill, at a positive height, there is another in the valley, at the same height with a minus sign. The one at height 0 is on its own: it is the line x = 0, where `Z` is 0.
 ::::

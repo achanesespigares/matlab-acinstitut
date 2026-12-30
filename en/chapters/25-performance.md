@@ -32,7 +32,7 @@ An optimization that hasn't been measured is an assumption. Measure with `timeit
 ### 1 · Doing less work
 
 :::{tip} Predict
-Is there any repeated number in `v`? How many pairs does the double loop compare?
+Are there any repeated numbers in `v`? How many pairs does the double loop compare?
 :::
 
 ```matlab
@@ -56,11 +56,11 @@ repeated = any(diff(s) == 0)
 {"archivo":"datos/trazas/25-performance-1.json","config":{"columnas":["i","j","comparisons","found"],"etiqueta":"counting the work","idea":"The double loop compares each number with all the ones after it: 15 pairs with 6 numbers. Once sorted, the repeated ones end up together, and you only have to look at each number and the next one: 5 comparisons.","titulo":"Looking for repeats in two ways"}}
 ```
 
-The double loop compares each number with all the ones after it: the first, with 5; the second, with 4… In total, 5 + 4 + 3 + 2 + 1 = 15 pairs. With *n* numbers it is *n*(*n* − 1)/2: with 1000, that is already 499,500.
+The double loop compares each number with all the ones after it: the first with 5, the second with 4… In total, 5 + 4 + 3 + 2 + 1 = 15 pairs. With *n* numbers it is *n*(*n* − 1)/2: with 1000, that is already 499,500.
 
-Once sorted, the repeated ones end up next to each other: `s` is `[3 3 5 7 9 9]`. You only have to look at each number and the next one. `diff(s)` gives the 5 differences, and a repeat is a difference of 0. Sorting costs something too, but much less: the work of `sort` grows like *n* log *n*, and that of the double loop, like *n*².
+Once sorted, the repeated ones end up next to each other: `s` is `[3 3 5 7 9 9]`. You only have to look at each number and the next one. `diff(s)` gives the 5 differences, and a repeat is a difference of 0. Sorting costs something too, but much less: the work `sort` does grows like *n* log *n*, and the work the double loop does grows like *n*².
 
-With 6 numbers you don't notice. With 5000 random numbers, on a GitHub computer, the double loop took 22.4 ms, and `sort` with `diff`, 0.258 ms: 87 times less. No vectorizing and no extra core gets the double loop anywhere near that. The algorithm comes first.
+With 6 numbers you don't notice the difference. With 5000 random numbers, on a GitHub computer, the double loop took 22.4 ms, and `sort` with `diff` took 0.258 ms: 87 times less. No vectorizing and no extra core gets the double loop anywhere near that. The algorithm comes first.
 
 ### 2 · Not repeating what doesn't change
 
@@ -91,7 +91,7 @@ To find how far the grades stray from their average, you need the average. Insid
 
 Outside the loop, it is calculated once. And the rest can be written without a loop, as in chapter 17: `dev2` also gives 2.
 
-With 20,000 numbers, the loop with the average inside took 67.6 ms, and with the average outside, 0.033 ms. It is the same thing as the double loop in section 1: work that grows like *n*², hidden inside a single innocent-looking line.
+With 20,000 numbers, the loop with the average inside took 67.6 ms, and the one with the average outside took 0.033 ms. It is the same thing as the double loop in section 1: work that grows like *n*², hidden inside a single innocent-looking line.
 
 ### 3 · The ceiling of parallelism
 
@@ -107,14 +107,14 @@ ceiling = 1 / (1 - p)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/25-performance-3.json","config":{"etiqueta":"Amdahl's law","idea":"If the program took 1, the part that isn't divided still takes 1 − p, and the part that is divided takes p divided by the number of cores. With p = 0.9, no matter how many cores there are, it never goes below 0.1: it goes at most 10 times faster.","titulo":"What can't be divided"}}
+{"archivo":"datos/trazas/25-performance-3.json","config":{"etiqueta":"Amdahl's law","idea":"If the program took 1 unit of time, the part that isn't divided still takes 1 − p, and the part that is divided takes p divided by the number of cores. With p = 0.9, no matter how many cores there are, it never goes below 0.1: it goes at most 10 times faster.","titulo":"What can't be divided"}}
 ```
 
-If the program took 1, with *N* cores the part that is divided takes *p*/*N*, and the part that isn't still takes 1 − *p*. The speedup is 1 / ((1 − *p*) + *p*/*N*). This is **Amdahl's law**.
+If the program took 1 unit of time, with *N* cores the part that is divided takes *p*/*N*, and the part that isn't still takes 1 − *p*. The speedup is 1 / ((1 − *p*) + *p*/*N*). This is **Amdahl's law**.
 
-With 2 cores, 1.82 times faster; with 4, 3.08; with 1024, 9.91. Never 10: the 10% that isn't divided still takes the same time. (`ceiling` comes back as `10.0000`, and not `10`, because 1 − 0.9 isn't exactly 0.1: that is what chapter 21 was about.) If only half can be divided, the ceiling is 2, and with 4 cores you get to 1.6.
+With 2 cores, the program goes 1.82 times faster; with 4, 3.08; with 1024, 9.91. It never gets to 10: the 10% that isn't divided still takes the same time. (`ceiling` comes back as `10.0000`, and not `10`, because 1 − 0.9 isn't exactly 0.1: that is what chapter 21 was about.) If only half can be divided, the ceiling is 2, and with 4 cores you get to 1.6.
 
-And that is if dividing the work were free. It isn't: you have to get the workers ready, send them the data and collect the results. With little work, dividing it costs more than you gain.
+And that is assuming that dividing the work is free. It isn't: you have to get the workers ready, send them the data and collect the results. With little work, dividing it costs more than you gain.
 
 ### 4 · Measuring
 
@@ -131,7 +131,7 @@ profile viewer
 
 `profile viewer` opens a report with each function that has run, how many times it was called and how much time was spent inside it, line by line. `profile("info")` gives the same thing as a structure, to read it from code.
 
-Here, `report` calls three functions: `clean`, `arrange` and `summarize`, once each. Which one is slow? The profiler tells you: `arrange`. On GitHub, `report` took 10.8 ms in total, because its time includes that of the other three; of those, `arrange` took 8.1 ms, `summarize` 2.2 and `clean` 0.3. `arrange` is the one to look at: even if the other two took no time at all, the report would only gain 23%.
+Here, `report` calls three functions: `clean`, `arrange` and `summarize`, once each. Which one is slow? The profiler tells you: `arrange`. On GitHub, `report` took 10.8 ms in total, because its time includes the time of the other three; of those, `arrange` took 8.1 ms, `summarize` 2.2 and `clean` 0.3. `arrange` is the one to look at: even if the other two took no time at all, the report would only gain 23%.
 
 ### 5 · The cores you already use
 
@@ -139,7 +139,7 @@ Many MATLAB functions already use all the cores without you asking: multiplying 
 
 On GitHub, this book starts MATLAB with a single thread, so that the results are the same on every machine: `maxNumCompThreads` gives 1. And started that way, MATLAB doesn't let you change it: `maxNumCompThreads("automatic")` gives the error *MATLAB has computational multithreading disabled*. That is why the gain isn't measured here. With one thread, the product of two 2000 × 2000 matrices took 184 ms. On your computer, measure it with `timeit(@() M * M)` after `maxNumCompThreads(1)` and after `maxNumCompThreads("automatic")`.
 
-A loop in which each pass needs the result of the previous one has nothing to divide: it goes the same with one thread as with many.
+A loop in which each pass needs the result of the previous one has nothing to divide: it is just as fast with one thread as with many.
 
 That is why vectorizing doesn't just remove the loop: it also gives MATLAB large operations, which it can divide among the cores on its own.
 
@@ -158,7 +158,7 @@ end
 
 Each pass must be able to stand on its own: it can't use what another one calculated. Dividing them among several workers requires the **Parallel Computing Toolbox**. [Without it, MATLAB runs the loop serially, and the order of the passes isn't guaranteed](https://www.mathworks.com/help/matlab/ref/parfor.html). On GitHub, without the toolbox installed, a `parfor` that prints the number of each pass did the passes in reverse: from 6 to 1. The result, `c`, is the same: `[1 4 9 16 25 36]`.
 
-**`parfeval` and `backgroundPool`.** Since R2021b, MATLAB has, without any toolbox, a group of workers that work in the background, `backgroundPool`. `parfeval` sends it a function and immediately returns a **future**, an object that will hold the result when it is finished:
+**`parfeval` and `backgroundPool`.** Since R2021b, MATLAB has had a group of workers that run in the background, `backgroundPool`, with no toolbox needed. `parfeval` sends it a function and immediately returns a **future**, an object that will hold the result when it is finished:
 
 ```matlab
 f = parfeval(backgroundPool, @magic, 1, 3);   % 1 result, from magic(3)
@@ -166,9 +166,9 @@ f = parfeval(backgroundPool, @magic, 1, 3);   % 1 result, from magic(3)
 r = fetchOutputs(f)                            % waits, if need be, and collects it
 ```
 
-On GitHub, `f` is an object of class `parallel.FevalFuture` and `r`, the 3 × 3 magic square. But [without the toolbox, `backgroundPool` has a single worker](https://www.mathworks.com/help/matlab/ref/parallel.backgroundpool.html): `pool.NumWorkers` gives 1. It isn't for going faster, but for not waiting: loading data or a long calculation goes on in the background, while the program (or an app with buttons) keeps responding.
+On GitHub, `f` is an object of class `parallel.FevalFuture` and `r` is the 3 × 3 magic square. But [without the toolbox, `backgroundPool` has a single worker](https://www.mathworks.com/help/matlab/ref/parallel.backgroundpool.html): `pool.NumWorkers` gives 1. Its purpose isn't to go faster, but to avoid waiting: loading data or a long calculation goes on in the background, while the program (or an app with buttons) keeps responding.
 
-With the toolbox, `parpool` opens as many workers as there are cores, and `parfor` and `parfeval` really do divide the work. Even so, Amdahl still rules: first, always, the algorithm and the measurement.
+With the toolbox, `parpool` opens as many workers as there are cores, and `parfor` and `parfeval` really do divide the work. Even so, Amdahl still rules: the algorithm and the measurement always come first.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -209,7 +209,7 @@ This chapter closes Part V, and the book has now covered the whole language: the
 
 5. **parfor without the toolbox.** You change a `for` to a `parfor` in a MATLAB without the Parallel Computing Toolbox. Does it go faster? Can the result change?
 
-6. **The profiler.** In the profiler's report, one function takes 80% of the time and another, 2%. If you make the second one ten times faster, how much do you gain in total?
+6. **The profiler.** In the profiler's report, one function takes 80% of the time and another takes 2%. If you make the second one ten times faster, how much do you gain in total?
 
 ::::{div}
 :class: afondo
@@ -228,7 +228,7 @@ This chapter closes Part V, and the book has now covered the whole language: the
 
 4. With 4 cores, 1 / (0.5 + 0.5/4) = 1.6 times faster. With infinitely many, 1 / 0.5 = 2: never more than double.
 
-5. It doesn't go faster: without the toolbox, the passes are done one after another. The result doesn't change if the passes are independent, which is what `parfor` requires. What can change is the order: if a pass prints in the Command Window, the lines may come in a different order.
+5. It doesn't go faster: without the toolbox, the passes are done one after another. The result doesn't change if the passes are independent, which is what `parfor` requires. What can change is the order: if a pass prints in the Command Window, the lines may appear in a different order.
 
 6. Almost nothing. If the second goes from 2% to 0.2%, the program takes 98.2% of the time it took: less than 2% faster. You have to tackle the one that takes 80%.
 

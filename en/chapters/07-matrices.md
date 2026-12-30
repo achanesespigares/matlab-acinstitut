@@ -9,7 +9,7 @@ subtitle: Data in rows and columns
 
 ## Starting point
 
-A teacher's gradebook is a grid: one row per student and one column per exam. To find Ana's grade on the second exam, you look for her row and go down the column. For Ana's average, you go along her row; to see how the second exam went, down its column.
+A teacher's gradebook is a grid: one row per student and one column per exam. To find Ana's grade on the second exam, you look for her row and go down the column. For Ana's average, you go along her row; to see how the second exam went, you go down its column.
 
 ## The question
 
@@ -19,7 +19,7 @@ How does MATLAB store a table of numbers? How do you read a box, a row or a colu
 
 A **matrix** is a grid of numbers, with rows and columns. In MATLAB you write it in square brackets, like a vector, with a **semicolon** to start each new row: `[7 5 9; 6 8 4]` has 2 rows and 3 columns, and its size is 2×3.
 
-You name each box with **two indices**, first the row and then the column: `grades(2, 3)` is the box in row 2 and column 3. And the colon, `:`, means “all of them”: `grades(1, :)` is the whole of row 1, and `grades(:, 2)`, column 2.
+You name each box with **two indices**, first the row and then the column: `grades(2, 3)` is the box in row 2 and column 3. And the colon, `:`, means “all of them”: `grades(1, :)` is all of row 1, and `grades(:, 2)` is all of column 2.
 
 Actually, none of this is new. A single number is a 1×1 matrix, and a vector is a matrix with just one row or just one column. That is why MATLAB has the name it has: *MATrix LABoratory*, the matrix laboratory.
 
@@ -44,12 +44,12 @@ column = grades(:, 2)
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/07-matrices-1.json","config":{"etiqueta":"[a b; c d] · (r, c) · :","idea":"A matrix is a grid. You read a box with its row and its column; with the colon, you take a whole row or a whole column. A row is a row vector, and a column, a column vector.","titulo":"The gradebook"}}
+{"archivo":"datos/trazas/07-matrices-1.json","config":{"etiqueta":"[a b; c d] · (r, c) · :","idea":"A matrix is a grid. You read a box with its row and its column; with the colon, you take a whole row or a whole column. A row is a row vector, and a column is a column vector.","titulo":"The gradebook"}}
 ```
 
 Student 2 has a **4** on exam 3. `size` returns two numbers, the rows and the columns: `r = 2` and `c = 3`. `grades(1, :)` is student 1's row, `[7 5 9]`, a 1×3 row vector. And `grades(:, 2)` is the column for exam 2, a 2×1 **column** vector, with the 5 and the 8 one on top of the other.
 
-Notice how each slice keeps its shape: a row comes back lying down, and a column, standing up.
+Notice how each slice keeps its shape: a row comes back lying down, and a column comes back standing up.
 
 ### 2 · Inside the matrix: one column after another
 
@@ -70,7 +70,7 @@ whole = A(:)
 
 `A(4)` is **5**, not 4. In the computer's memory, a matrix is stored as a single strip of boxes, and MATLAB lays them out **column after column**: first the 1 and the 4, then the 2 and the 5, and finally the 3 and the 6. A single index counts in that order, and the fourth box is the 5. `A(:)` shows the whole strip, as a 6×1 column vector. And `ind2sub` translates index 4 into a row and a column: box `(2, 2)`.
 
-This is called **column-major** order, and MATLAB, Julia and Fortran share it. NumPy, in Python, stores by rows.
+This is called **column-major** order, and MATLAB, Julia and Fortran share it. NumPy, in Python, stores its arrays by rows.
 
 ### 3 · Calculating with rows and columns
 
@@ -86,7 +86,7 @@ t = grades'
 {"archivo":"datos/trazas/07-matrices-3.json","config":{"etiqueta":"sum · mean · dimension · '","idea":"sum adds up each column, and gives a row. With a 2 after the matrix, it adds up each row, and gives a column. The apostrophe transposes: the rows become columns.","titulo":"By exam or by student"}}
 ```
 
-With a matrix, `sum` adds up each **column** and gives a row with the results: `[13 13 13]`, the sum for each exam. To add up each **row**, you tell it the dimension: `sum(grades, 2)` gives a column, `[21; 18]`, the total for each student. Dimension 1 is the rows, which you go through moving down, and 2 is the columns, which you go through moving sideways. `mean` works the same way. With `max` and `min` the dimension goes in third place, after an empty `[]`, because the second place is for something else.
+With a matrix, `sum` adds up each **column** and gives a row with the results: `[13 13 13]`, the sum for each exam. To add up each **row**, you tell it the dimension: `sum(grades, 2)` gives a column, `[21; 18]`, the total for each student. Dimension 1 is the rows, which you go through moving down, and 2 is the columns, which you go through moving sideways. `mean` works the same way. With `max` and `min`, the dimension is the third argument, after an empty `[]`, because the second argument is for something else.
 
 The apostrophe, `grades'`, **transposes** the matrix: the rows become columns. `t` is 3×2, with one student in each column.
 
@@ -104,9 +104,9 @@ M(2, :) = []
 {"archivo":"datos/trazas/07-matrices-4.json","config":{"etiqueta":"zeros · assign · grow · delete","idea":"zeros creates a matrix full of zeros. You can change one box or a whole column. Assigning outside the matrix makes it grow, and assigning [] to a row deletes it.","titulo":"A matrix that changes shape"}}
 ```
 
-`zeros(2, 3)` creates a 2×3 matrix full of zeros, the usual starting point. `M(1, 2) = 5` changes one box, and `M(:, 1) = [1; 2]` a whole column: on the left, two boxes, and on the right, two numbers, in a column.
+`zeros(2, 3)` creates a 2×3 matrix full of zeros, the usual starting point. `M(1, 2) = 5` changes one box, and `M(:, 1) = [1; 2]` changes a whole column: on the left, two boxes, and on the right, two numbers, in a column.
 
-`M(3, 3) = 9` assigns to a box that didn't exist, and the matrix **grows** to 3×3: the new row is filled with zeros, except for the 9. And `M(2, :) = []` **deletes** the whole of row 2: the matrix has 2 rows again. You can delete a whole row or a whole column, but not a single box: a matrix with a hole would no longer be a grid.
+`M(3, 3) = 9` assigns to a box that didn't exist, and the matrix **grows** to 3×3: the new row is filled with zeros, except for the 9. And `M(2, :) = []` **deletes** all of row 2: the matrix has 2 rows again. You can delete a whole row or a whole column, but not a single box: a matrix with a hole would no longer be a grid.
 
 Besides `zeros`, there are `ones(r, c)`, full of ones, and `eye(n)`, the identity matrix, with ones on the diagonal.
 
@@ -144,12 +144,12 @@ grades(grades < 5) = 5
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/07-matrices-6.json","config":{"etiqueta":"mask · find with row and column","idea":"A comparison gives a matrix of 1s and 0s of the same size. find, with two outputs, gives the row and the column of each marked box. A mask also works for changing the boxes it marks.","titulo":"Searching the grid"}}
+{"archivo":"datos/trazas/07-matrices-6.json","config":{"etiqueta":"mask · find with row and column","idea":"A comparison gives a matrix of 1s and 0s of the same size. find, with two outputs, gives the row and the column of each marked box. You can also use a mask to change the boxes it marks.","titulo":"Searching the grid"}}
 ```
 
 `grades >= 5` gives a mask of the same size, 2×3, with a 1 for each passing grade. To count them all, `sum(passed(:))` puts the mask into one column and adds it up: **5**. With `sum(passed)` you would get a row, one number per exam.
 
-`find`, with two outputs, tells you **where** each marked box is: `r = 2` and `c = 3`, student 2 on exam 3. And the mask works for changing: `grades(grades < 5) = 5` raises the failing grades to 5, without touching the rest.
+`find`, with two outputs, tells you **where** each marked box is: `r = 2` and `c = 3`, student 2 on exam 3. And you can use the mask to change boxes: `grades(grades < 5) = 5` raises the failing grades to 5, without touching the rest.
 
 ::::{div}
 :class: afondo
@@ -170,9 +170,9 @@ E = [R, [1 2 3]]
 
 `reshape` arranges the six boxes in another shape, 2×3, without changing their order in memory: that is why it lays them out **by columns**, and `R` is `[1 3 5; 2 4 6]`.
 
-`R - mean(R)` subtracts from each column its average. `mean(R)` is a row, `[1.5 3.5 5.5]`, and MATLAB subtracts it from every row of `R`. This is the **implicit expansion** of the chapter *Vectors*: a row against a matrix is repeated downward. The result, `[-0.5 -0.5 -0.5; 0.5 0.5 0.5]`, has an average of zero in each column. Before R2016b, this was written with `repmat` or with `bsxfun`.
+`R - mean(R)` subtracts each column's average from that column. `mean(R)` is a row, `[1.5 3.5 5.5]`, and MATLAB subtracts it from every row of `R`. This is the **implicit expansion** from the chapter *Vectors*: when you combine a row with a matrix, the row is repeated downward. The result, `[-0.5 -0.5 -0.5; 0.5 0.5 0.5]`, has an average of zero in each column. Before R2016b, this was written with `repmat` or with `bsxfun`.
 
-Square brackets join matrices: with a semicolon, one below another, and with a comma or a space, side by side. But they have to fit. `[R; 7 8 9]` adds a row of 3 to a matrix with 3 columns, and it works. `[R, [10; 20]]` adds a column of 2 to a matrix with 2 rows, and that works too. `[R, [1 2 3]]` puts a row of 3 next to a matrix with 2 rows, and gives the error *Dimensions of arrays being concatenated are not consistent.*
+Square brackets join matrices: with a semicolon, one below another, and with a comma or a space, side by side. But they have to fit. `[R; 7 8 9]` adds a row of 3 numbers to a matrix with 3 columns, and it works. `[R, [10; 20]]` adds a column of 2 numbers to a matrix with 2 rows, and that works too. `[R, [1 2 3]]` puts a row of 3 numbers next to a matrix with 2 rows, and gives the error *Dimensions of arrays being concatenated are not consistent.*
 ::::
 
 :::{admonition} The same idea in three languages
@@ -195,8 +195,8 @@ Watch out for the matrix product row: in NumPy, `*` multiplies box by box, the o
 ## Connections
 
 - Everything about vectors applies to matrices: `end`, `:`, masks, growing and deleting. A vector is a matrix with one row or one column.
-- The matrix product and the `\` operator, which solves systems of equations, are the chapter *Linear algebra and \\*.
-- A black-and-white image is a matrix of brightness values, and a stereo sound, a matrix with two columns: you will see this in *Data, signals and Fourier* and in the audio project.
+- The matrix product and the `\` operator, which solves systems of equations, are the topic of the chapter *Linear algebra and the backslash*.
+- A black-and-white image is a matrix of brightness values, and a stereo sound is a matrix with two columns: you will see this in *Data, signals and Fourier* and in the audio project.
 - Going through a matrix by columns is faster than by rows, because of the order in memory. You will measure it in *Performance and parallelism*.
 
 ## What is still missing
@@ -236,11 +236,11 @@ A matrix stores numbers, all of the same class, in a perfect grid. But a student
 
 5. `A * B` is `[2 1; 4 3]` and `B * A` is `[3 4; 1 2]`: the matrix product is not commutative. `A .* B` and `B .* A` are equal, `[0 2; 3 0]`, because they multiply box by box.
 
-6. `T(T < 0) = 0` leaves `[3 0 4; 0 5 0]`.
+6. `T(T < 0) = 0` turns `T` into `[3 0 4; 0 5 0]`.
 
 ::::{div}
 :class: afondo
 7. `8`. `reshape` fills by columns: column 1 is 1, 2, 3; column 2 is 4, 5, 6; and column 3 is 7, 8, 9. Row 2 of column 3 is the 8.
 
-8. Because the two rows have different lengths, 2 and 1, and a matrix has to be a complete grid. `[eye(2), eye(2); ones(1, 4)]` is 3×4: at the top, two 2×2 identities side by side, 2×4; below, a row of 4 ones.
+8. Because the two rows have different lengths, 2 and 1, and a matrix has to be a complete grid. `[eye(2), eye(2); ones(1, 4)]` is 3×4: at the top, two 2×2 identity matrices side by side, which make a 2×4 block; below, a row of 4 ones.
 ::::

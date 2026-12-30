@@ -9,11 +9,11 @@ subtitle: Data in columns with names
 
 ## Starting point
 
-A spreadsheet with the grades of a class has one row per student and one column per piece of data: name, grade, age. Each column has a heading, and it holds a single class of data: the names are text, and the grades, numbers. With it you filter (“only the ones who passed”), sort (“from highest to lowest”) and calculate (“the average for each group”) without thinking about indices.
+A spreadsheet with the grades of a class has one row per student and one column per piece of data: name, grade, age. Each column has a heading, and it holds a single class of data: the names are text, and the grades are numbers. With a spreadsheet, you filter (“only the ones who passed”), sort (“from highest to lowest”) and calculate (“the average for each group”) without thinking about indices.
 
 ## The question
 
-A matrix stores only numbers, and a vector of structures is awkward to filter. How do you work in MATLAB with data like that in a spreadsheet?
+A matrix stores only numbers, and a vector of structures is awkward to filter. How do you work in MATLAB with data like the kind you keep in a spreadsheet?
 
 ## The idea
 
@@ -48,7 +48,7 @@ vars = T.Properties.VariableNames
 {"archivo":"datos/trazas/09-tables-1.json","config":{"etiqueta":"table · variables · Properties","idea":"table puts several columns, all of the same height, together in a table. Each column takes the name of its variable. size counts rows and columns, and Properties.VariableNames gives the names.","titulo":"The class spreadsheet"}}
 ```
 
-`table` puts the three columns together, which have to be of the same height, and each one takes the **name** of the variable you pass it: `name`, `grade` and `age`. `size(T)` gives `[3 3]`: 3 rows, one per student, and 3 variables. The names of the columns are stored in `T.Properties.VariableNames`, a cell array of text.
+`table` puts the three columns together (they all have to be the same height), and each one takes the **name** of the variable you pass it: `name`, `grade` and `age`. `size(T)` gives `[3 3]`: 3 rows, one per student, and 3 variables. The names of the columns are stored in `T.Properties.VariableNames`, a cell array of text.
 
 Notice that the columns are **column vectors**, written with semicolons. With row vectors, `table` would create a table with a single row.
 
@@ -109,7 +109,7 @@ Assigning to a name that doesn't exist, `T.average`, **adds** a column. The calc
 ### 5 · Grouping and summarizing
 
 :::{tip} Predict
-The students in group A get 7, 9 and 8; the ones in B, 5 and 6. What averages will `groupsummary` give?
+The students in group A get 7, 9 and 8; the ones in B get 5 and 6. What averages will `groupsummary` give?
 :::
 
 ```matlab
@@ -120,10 +120,10 @@ R = groupsummary(T, "group", "mean", "grade")
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/09-tables-5.json","config":{"etiqueta":"groupsummary","idea":"groupsummary splits the rows into groups, according to the value of one column, and calculates something for each group. The result is another table, with one row per group and how many rows it had.","titulo":"Average per group"}}
+{"archivo":"datos/trazas/09-tables-5.json","config":{"etiqueta":"groupsummary","idea":"groupsummary splits the rows into groups, according to the value of one column, and calculates something for each group. The result is another table, with one row per group, which also says how many rows the group had.","titulo":"Average per group"}}
 ```
 
-`groupsummary` splits the rows according to the value of `group` and calculates the average of `grade` in each one. The result is another table, with one row per group: A has 3 students and an average of **8**, and B has 2 and an average of **5.5**. The `GroupCount` column says how many rows there were in each group, and `mean_grade` is the average, with a name that says what was calculated and from which column.
+`groupsummary` splits the rows according to the value of `group` and calculates the average of `grade` for each group. The result is another table, with one row per group: A has 3 students and an average of **8**, and B has 2 and an average of **5.5**. The `GroupCount` column says how many rows there were in each group, and `mean_grade` is the average, with a name that says what was calculated and from which column.
 
 Without tables, this would take a loop per group or a function like `accumarray`. With a table, it is one line.
 
@@ -148,7 +148,7 @@ But look at the class of `T.name`: it is `cell`, a cell array of `char`, not a `
 
 ::::{div}
 :class: afondo
-### 7 · Joining tables and going to a matrix
+### 7 · Joining tables and turning them into a matrix
 
 ```matlab
 A = table(["Ana"; "Luis"], [7; 9], 'VariableNames', ["name" "grade"]);
@@ -164,7 +164,7 @@ A.grades
 
 `join` joins two tables by the column they have in common, `name`. In `B`, the students are in a different order, but it doesn't matter: `join` pairs each row of `A` with the row of `B` that has the same name. In databases, this is also called a *join*.
 
-`C{:, ["grade" "age"]}`, with curly braces and two columns, gets their contents as a 2×2 **matrix**. It is the way to go from a table to the calculations of the previous chapters, or to linear algebra. It must be possible to join the columns into one matrix. With a `string` and a `double`, as in `C{:, ["name" "grade"]}`, MATLAB doesn't give an error: it converts the numbers to text and returns a `string` matrix, which is no longer any good for calculating.
+`C{:, ["grade" "age"]}`, with curly braces and two columns, gets their contents as a 2×2 **matrix**. It is the way to go from a table to the calculations of the previous chapters, or to linear algebra. It must be possible to join the columns into one matrix. With a `string` and a `double`, as in `C{:, ["name" "grade"]}`, MATLAB doesn't give an error: it converts the numbers to text and returns a `string` matrix, which you can't use for calculations.
 
 And the last line has a typo, `grades` instead of `grade`. MATLAB doesn't guess: it gives an error saying that the table has no variable with that name.
 ::::
@@ -190,11 +190,11 @@ All three do the same thing under different names. The difference is that in MAT
 
 - A table is like a vector of structures turned on its side: instead of one record per student, one column per piece of data. For filtering and calculating, columns are much more convenient.
 - The columns are vectors, so everything in the chapters *Vectors* and *Indices, masks and find* applies to them.
-- You draw the data in tables with the plots in the chapter *Plots*, and data with a date and time has its own table, `timetable`, which you will see in *Data, signals and Fourier*.
+- You draw the data in tables with the plots in the chapter *Plots*, and data with a date and time has its own kind of table, `timetable`, which you will see in *Data, signals and Fourier*.
 
 ## What is still missing
 
-With tables, structures and cell arrays, MATLAB stores almost any data. But the data goes one way, and the functions that work with it, another. What if an object could carry its own functions, like a bank account that knows how to deposit and withdraw money, and that won't let its balance go negative? That is the last chapter in this part, *Your own classes*.
+With tables, structures and cell arrays, MATLAB stores almost any data. But the data is in one place, and the functions that work with it are in another. What if an object could carry its own functions, like a bank account that knows how to deposit and withdraw money, and that won't let its balance go negative? That is the last chapter in this part, *Your own classes*.
 
 ## Exercises
 

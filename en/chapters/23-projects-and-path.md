@@ -9,9 +9,9 @@ subtitle: How MATLAB finds what you call, and how to organize your code so that 
 
 ## Starting point
 
-Since chapter 5 you have been writing functions in files and calling them by their name. It worked without doing anything else, because the files were in the folder you were working in.
+Since chapter 5 you have been writing functions in files and calling them by name. That worked, and you didn't have to do anything else, because the files were in the folder you were working in.
 
-In the previous chapter, `runtests("StatisticsTest")` found the test class, and the class found `Statistics`, without anybody telling them where the other one was. And in chapter 20 we saw that each function has its own workspace: the names inside don't get mixed up with the ones outside.
+In the previous chapter, `runtests("StatisticsTest")` found the test class, and the class found `Statistics`, without anybody telling either of them where the other was. And in chapter 20 we saw that each function has its own workspace: the names inside don't get mixed up with the ones outside.
 
 ## The question
 
@@ -19,7 +19,7 @@ When you type `mean(v)`, which `mean` runs, and where does MATLAB look for it? W
 
 ## The idea
 
-In MATLAB, a name is always looked up in the **same order**, and the first one that appears wins. First, the variables. Then, the functions in the file itself. Then, the ones in a `private` folder, the ones in the **current folder** and, last of all, the ones on the **path**: an ordered list of folders that MATLAB goes through from first to last.
+In MATLAB, a name is always looked up in the **same order**, and the first match wins. Variables come first. Next come the functions in the file itself, then the ones in a `private` folder, then the ones in the **current folder** and, last of all, the ones on the **search path**, or just **path**: an ordered list of folders that MATLAB goes through from first to last.
 
 So that names don't clash, functions are grouped into **namespaces**, folders whose name starts with `+`: `geo.area` and `land.area` are two different functions. And for sharing code, MATLAB has **packages**, which are installed with one command, and **projects**, which are described in a text file.
 
@@ -57,7 +57,7 @@ m = max([4 9 2])
 
 `clear max` deletes the variable, and the name belongs to the function again: `m` is 9.
 
-That is why it's a bad idea to call a variable `max`, `sum`, `length` or `image`. If it happens to you, `clear` removes it, and the name goes back to the function.
+That is why it's a bad idea to call a variable `max`, `sum`, `length` or `image`. If it happens to you, `clear` removes the variable, and the name goes back to the function.
 
 ### 2 · A local function beats MATLAB's
 
@@ -111,14 +111,14 @@ rmdir(folder, "s")
 
 `addpath(folder)` adds it **to the beginning** of the path. Now `exist` gives 2, and `twice(21)` gives 42. `rmpath(folder)` removes it, and `twice` no longer exists: `after` is 0 again. At the end, `rmdir(folder, "s")` deletes the folder with everything in it.
 
-`path` prints the whole path. On the GitHub machine where this book is checked, with MATLAB alone, it is 662 folders, almost all of them MATLAB's. The current folder (`pwd`) isn't on the list, but it is looked at before the list: that is why, until now, your functions were found without any help.
+`path` prints the whole path. On the GitHub machine where this book is checked, with MATLAB alone, it has 662 folders, almost all of them MATLAB's. The current folder (`pwd`) isn't on the list, but MATLAB looks there first: that is why, until now, your functions were found without any help.
 
-What `addpath` does lasts until you close MATLAB. To make it last, `savepath` saves the path, for you and for all your projects. It's better for each project to say which folders it needs: we will see that in section 6.
+What `addpath` does lasts until you close MATLAB. If you want it to last, `savepath` saves the path, for you and for all your projects. But it's better for each project to say which folders it needs: we will see that in section 6.
 
 ### 4 · A file with a borrowed name
 
 :::{tip} Predict
-A `mean.m` that actually gives the maximum, in a folder that is added to the path. What are `a`, `b` and `c`?
+There is a `mean.m` that actually gives the maximum, in a folder that is added to the path. What are `a`, `b` and `c`?
 :::
 
 ```matlab
@@ -145,7 +145,7 @@ MATLAB's `mean` is a file, `mean.m`, in one of its folders on the path. At first
 
 `which("mean")` tells you which file will run when you type `mean`. Now it is the one in the folder `borrowed23`: `mine` is true. When you remove the folder with `rmpath`, MATLAB's comes back: `c` is 4.
 
-`which mean -all` lists all the `mean`s there are, in the order in which they are found. The first one wins, and MATLAB marks the function left behind as hidden, *Shadowed*. With the folder on the path, the list starts like this:
+`which mean -all` lists all the `mean`s there are, in the order in which they are found. The first one wins, and MATLAB marks the function it hides as *Shadowed*. With the folder on the path, the list starts like this:
 
 ```text
 /tmp/borrowed23/mean.m
@@ -153,15 +153,15 @@ MATLABROOT/toolbox/matlab/datafun/mean.m                       % Shadowed
 MATLABROOT/toolbox/matlab/datatypes/datetime/@datetime/mean.m  % datetime method
 ```
 
-`MATLABROOT` is the folder where MATLAB is installed. The second line is MATLAB's `mean`, hidden. After it come five more, like the third, which aren't: they are methods, the `mean` of a class, such as `datetime` or tables. MATLAB uses them when the argument is of that class, like the methods in chapter 10.
+`MATLABROOT` is the folder where MATLAB is installed. The second line is MATLAB's `mean`, which is now hidden. After it come five more, like the one on the third line, that aren't hidden: they are methods, the `mean` of a class, such as `datetime` or tables. MATLAB uses them when the argument is of that class, like the methods in chapter 10.
 
 If the folder is added **to the end** of the path, with `addpath(folder, "-end")`, MATLAB's `mean` is found first, and it is the one that wins: it gives 4.
 
-This doesn't happen with MATLAB's built-in functions, like `max` or `sum`. A `max.m` of yours, whether it is a script or a function, doesn't hide them, either on the path or in the current folder. MATLAB warns you when you add the folder to the path, or when you go into it with `cd` (*Function max has the same name as a MATLAB built-in*), and goes on using its own. They are the ones that give 5 with `exist`.
+This doesn't happen with MATLAB's built-in functions, like `max` or `sum`. A `max.m` of yours, script or function, doesn't hide them, whether it is on the path or in the current folder. MATLAB warns you when you add the folder to the path, or when you go into it with `cd` (*Function max has the same name as a MATLAB built-in*), and keeps using its own. The built-in functions are the ones that give 5 with `exist`.
 
 ### 5 · Namespaces
 
-Two functions from two different projects can have the same name: an `area` that calculates the area of a circle, and another that calculates that of a rectangular plot of land. If both are on the path, only the first one runs.
+Two functions from two different projects can have the same name: an `area` that calculates the area of a circle, and another that calculates the area of a rectangular plot of land. If both are on the path, only the first one runs.
 
 The solution is a **namespace**: a folder whose name starts with `+`. You call what is inside it with the name of the folder in front, without the `+`, and a dot.
 
@@ -180,11 +180,11 @@ geo.area(2)
 land.area(3, 4)
 ```
 
-`geo.area(2)` is the area of the circle of radius 2, 12.5664, and `land.area(3, 4)`, that of the 3 by 4 plot, 12. Both functions are called `area`, and they don't clash with each other, or with `area`, MATLAB's plotting function.
+`geo.area(2)` is the area of the circle of radius 2, 12.5664, and `land.area(3, 4)` is the area of the 3 by 4 plot, 12. Both functions are called `area`, and they don't clash with each other, or with `area`, MATLAB's plotting function.
 
 What goes on the path is the folder that **contains** `+geo`, not `+geo`. If you try to add `+geo`, MATLAB doesn't add it and warns you: *Namespace directories not allowed in MATLAB path*. And without `my_stuff` on the path, `geo.area(2)` gives the error *Unable to resolve the name 'geo.area'*.
 
-Writing `geo.` in front of every call can get tiring. `import` saves you from it:
+Writing `geo.` in front of every call can get tiring. `import` saves you the trouble:
 
 ```matlab
 import geo.*
@@ -222,7 +222,7 @@ Greetings/
 pkg = mpmcreate("Greetings", "Greetings", Version="1.0.0");
 ```
 
-`mpmcreate` writes the file that describes the package, in a new folder, `resources`, inside `Greetings`. It starts like this:
+`mpmcreate` writes the file that describes the package, in a new folder, `resources`, inside `Greetings`. These are some of its lines:
 
 ```json
 {
@@ -233,11 +233,11 @@ pkg = mpmcreate("Greetings", "Greetings", Version="1.0.0");
     "dependencies": [],
 ```
 
-It also installs it in place: the folder `Greetings` goes on the path, and `greet("Ana")` gives `"Hello, Ana."`. `pkg` is an object of class `matlab.mpm.Package`, with the name, the version and whether it is installed: `pkg.Installed` is true. Checked on GitHub with MATLAB R2026b. The `id` is a unique identifier, different every time.
+`mpmcreate` also installs the package in place: the folder `Greetings` goes on the path, and `greet("Ana")` gives `"Hello, Ana."`. `pkg` is an object of class `matlab.mpm.Package`, with the name, the version and whether it is installed: `pkg.Installed` is true. Checked on GitHub with MATLAB R2026b. The `id` is a unique identifier, different every time.
 
-To use somebody else's package, `mpminstall` copies it to MATLAB's add-ons folder and adds it to the path, along with all the packages it depends on. It can install it from a folder, `mpminstall("Greetings")`, or look for it by its name and version, `mpminstall("Greetings@1.0.0")`. `mpmlist` lists the ones installed, and `mpmuninstall("Greetings")` takes it off the path: it prints *Uninstallation complete*, and `greet` no longer exists. A package installed in place, like this one, stays in its folder: MATLAB doesn't delete it. Since R2026b, [packages are shared and installed through File Exchange](https://www.mathworks.com/products/new_products/release-highlights.html), the MATLAB community's website for code.
+To use somebody else's package, `mpminstall` copies it to MATLAB's add-ons folder and adds it to the path, along with all the packages it depends on. It can install a package from a folder, `mpminstall("Greetings")`, or look for it by name and version, `mpminstall("Greetings@1.0.0")`. `mpmlist` lists the ones installed, and `mpmuninstall("Greetings")` takes it off the path: it prints *Uninstallation complete*, and `greet` no longer exists. A package installed in place, like this one, stays in its folder: MATLAB doesn't delete it. Since R2026b, [packages are shared and installed through File Exchange](https://www.mathworks.com/products/new_products/release-highlights.html), the MATLAB community's website for code.
 
-**Projects.** A project is a folder that knows what it needs: which folders go on the path while it is open, which packages it uses and what runs when you open it and close it. Since R2026b, all that can go in a single text file, [`matlab.toml`](https://www.mathworks.com/help/matlab/ref/matlab.toml.html), in the project's folder:
+**Projects.** A project is a folder that knows what it needs: which folders go on the path while it is open, which packages it uses and what runs when you open or close it. Since R2026b, all of that can go in a single text file, [`matlab.toml`](https://www.mathworks.com/help/matlab/ref/matlab.toml.html), in the project's folder:
 
 ```toml
 name = "Watch"
@@ -258,7 +258,7 @@ This way, whoever receives your project doesn't have to know which folders to ad
 :class: seealso
 | | MATLAB | Python | Julia |
 |---|---|---|---|
-| Where it looks | the current folder and the path, `path` | `sys.path` | `LOAD_PATH` |
+| Where names are looked up | the current folder and the path, `path` | `sys.path` | `LOAD_PATH` |
 | Add a folder | `addpath(folder)` | `sys.path.insert(0, folder)` | `push!(LOAD_PATH, folder)` |
 | Where does it come from? | `which mean` | `module.__file__` | `@which sum([1, 2])` |
 | Namespace | a `+geo` folder: `geo.area(2)` | a module: `geo.area(2)` | `module Geo … end`: `Geo.area(2)` |
@@ -287,17 +287,17 @@ So far, a MATLAB program is code and comments. The text that explains what it do
 
 2. **What each name is.** Without running it, what number does `exist` give for `"pi"`, `"sum"`, `"mean"`, `"noSuchThing"` and, after `x = 1`, for `"x"`? Check it.
 
-3. **Your first folder.** Write a function `square.m` in a new folder, add it to the path, calculate `square(7)` and take it off the path. What does `exist("square")` give before, during and after?
+3. **Your first folder.** Write a function `squared.m` in a new folder, add it to the path, calculate `squared(7)` and take it off the path. What does `exist("squared")` give before, during and after?
 
 4. **A script with the name of a function.** You save a script in a file `max.m` and add its folder to the beginning of the path. What happens when you add it, and when you type `max([1 2])`? Would the same thing happen with a `mean.m`?
 
-5. **In front or behind.** With the `mean.m` from section 4, what does `mean([1 2 9])` give if the folder is added with `addpath(folder, "-end")`? And if, without adding it to the path, you do `cd(folder)`?
+5. **In front or behind.** With the `mean.m` from section 4, what does `mean([1 2 9])` give if the folder is added with `addpath(folder, "-end")`? What if you don't add it to the path, but do `cd(folder)` instead?
 
 6. **A namespace of your own.** Create a namespace `conv` with a function `kmToMiles` (one mile is 1.609344 km). How many miles is a marathon, 42.195 km? How do you call it without writing `conv.` in front?
 
 ::::{div}
 :class: afondo
-7. **Private things.** With the folder `utilities` from section 6 on the path, why does `main(3)` work and `helper(3)` not? What would you have to change to be able to call `helper` from outside, and why shouldn't you, perhaps?
+7. **Private things.** With the folder `utilities` from section 6 on the path, why does `main(3)` work when `helper(3)` doesn't? What would you have to change to be able to call `helper` from outside, and why might that be a bad idea?
 
 8. **Your matlab.toml.** Write the `matlab.toml` of a project called `Analysis`, which puts the folders `src` and `utilities` on the path, and needs the package `Greetings` in version 1.2 or later.
 ::::
@@ -306,23 +306,23 @@ So far, a MATLAB program is code and comments. The text that explains what it do
 
 1. `s` is 10: `sum(1)` is the first box of the variable `sum`. `sum([1 2 3])` gives the error *Index exceeds the number of array elements. Index must not exceed 1.*: it asks for three boxes of a variable that has one. `clear sum` deletes the variable, and `sum([1 2 3])` gives 6 again.
 
-2. `pi` gives 5 and `sum`, 5: they are built-in MATLAB functions. `mean` gives 2, because it is a file, `mean.m`, on the path. `noSuchThing` gives 0, and `x`, after `x = 1`, gives 1: it is a variable.
+2. `pi` gives 5 and `sum` gives 5: they are built-in MATLAB functions. `mean` gives 2, because it is a file, `mean.m`, on the path. `noSuchThing` gives 0, and `x`, after `x = 1`, gives 1: it is a variable.
 
 3. As in section 3:
 
    ```matlab
    folder = fullfile(tempdir, "mine");
    mkdir(folder);
-   writelines(["function y = square(x)", "y = x^2;", "end"], fullfile(folder, "square.m"))
-   exist("square")         % 0
+   writelines(["function y = squared(x)", "y = x^2;", "end"], fullfile(folder, "squared.m"))
+   exist("squared")         % 0
    addpath(folder)
-   exist("square")         % 2
-   square(7)               % 49
+   exist("squared")         % 2
+   squared(7)               % 49
    rmpath(folder)
-   exist("square")         % 0
+   exist("squared")         % 0
    ```
 
-4. When you add the folder, MATLAB warns you: *Function max has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.* And `max([1 2])` still gives 2: `max` is a built-in function, and a file doesn't hide those. With a `mean.m` it would happen: `mean` is a MATLAB file, and yours would be found first, as in section 4. That is why a script must not have the same name as a function: if it doesn't hide MATLAB's, MATLAB won't run it by its name; and if it does hide it, it breaks everything that uses it.
+4. When you add the folder, MATLAB warns you: *Function max has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.* And `max([1 2])` still gives 2: `max` is a built-in function, and a file doesn't hide those. With a `mean.m`, MATLAB's function would be hidden: `mean` is a MATLAB file, and yours would be found first, as in section 4. That is why a script shouldn't have the same name as a function: if it doesn't hide MATLAB's function, MATLAB won't run your script by its name; and if it does, everything that uses that function breaks.
 
 5. With `"-end"`, the folder goes at the end of the path, and MATLAB's `mean` is found first: it gives 4. With `cd(folder)`, the current folder is looked at before the path, and the folder's `mean.m` wins: it gives 9. When you go back to the folder you were in, MATLAB's comes back.
 
@@ -334,11 +334,11 @@ So far, a MATLAB program is code and comments. The text that explains what it do
    end
    ```
 
-   `conv.kmToMiles(42.195)` gives 26.2188 miles. If you create the folder `+conv` from a program that is already running, and its parent folder was already on the path, MATLAB may not see it until you ask it to read the path again, with `rehash`. To call it without the prefix, `import conv.kmToMiles` (or `import conv.*`) and then `kmToMiles(42.195)`.
+   `conv.kmToMiles(42.195)` gives 26.2188 miles. If you create the folder `+conv` from a program that is already running, and its parent folder was already on the path, MATLAB may not see it until you ask it to read the path again, with `rehash`. To call it without the prefix, use `import conv.kmToMiles` (or `import conv.*`) and then `kmToMiles(42.195)`.
 
 ::::{div}
 :class: afondo
-7. `main` is in `utilities`, which is on the path, and it looks for `helper` in its own `private` folder. The Command Window has no `private` folder: for it, `helper` doesn't exist. To call it from outside, you would have to take `helper.m` out of `private` and leave it in `utilities`. But then anybody could use it, and changing it later would break other people's code. What is in `private` can be changed without asking anybody.
+7. `main` is in `utilities`, which is on the path, and it looks for `helper` in its own `private` folder. The Command Window has no `private` folder: as far as it knows, `helper` doesn't exist. To call it from outside, you would have to move `helper.m` out of `private` and into `utilities`. But then anybody could use it, and changing it later would break other people's code. What is in `private` can be changed without asking anybody.
 
 8. One solution, with the table names from the `matlab.toml` documentation:
 

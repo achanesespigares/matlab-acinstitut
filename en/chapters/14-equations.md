@@ -15,7 +15,7 @@ Many engineering questions are like this. What radius should a one-liter can hav
 
 ## The question
 
-How does MATLAB find the number that satisfies an equation you can't solve by hand? And the number that makes some quantity as small as possible?
+How does MATLAB find the number that satisfies an equation you can't solve by hand? And how does it find the number that makes some quantity as small as possible?
 
 ## The idea
 
@@ -27,10 +27,10 @@ To pass the function to `fzero` or `fminbnd`, you need to store it in a variable
 f = @(x) cos(x) - x
 ```
 
-`@(x)` says that it receives a number, `x`, and what follows is what it returns. `f` doesn't calculate anything when it is created: it stores the formula, and calculates it each time you call it, `f(0.5)`, or each time `fzero` tries it.
+`@(x)` says that the function receives a number, `x`, and what follows is what it returns. `f` doesn't calculate anything when it is created: it stores the formula, and calculates it each time you call it, `f(0.5)`, or each time `fzero` tries it.
 
 :::{important} Searching is trying things methodically
-`fzero` and `fminbnd` don't isolate anything: they try values of `x`, look at what `f` is, and choose the next value more and more precisely, until the error is smaller than a tolerance. That is why the result is an approximate number, with about 15 good digits, and that is why you have to give them a starting point or an interval to search in.
+`fzero` and `fminbnd` don't isolate anything: they try values of `x`, look at the value of `f`, and choose the next value more and more precisely, until the error is smaller than a tolerance. That is why the result is an approximate number, with about 15 good digits for `fzero` and far fewer for `fminbnd`, and that is why you have to give them a starting point or an interval to search in.
 :::
 
 ## Building it
@@ -123,7 +123,7 @@ h = 1000 / (pi * r^2)
 {"archivo":"datos/trazas/14-equations-5.json","config":{"etiqueta":"fminbnd · optimizing","idea":"A(r) is the metal in a one-liter can: the top and the bottom plus the side. fminbnd searches for the radius that makes it smallest between 2 and 12 cm. The height you get is twice the radius.","titulo":"The can that uses the least metal"}}
 ```
 
-The metal in a can is the area of the top and the bottom, 2πr², plus that of the side, 2πrh. With one liter, the height is h = 1000/(πr²), and the side comes to 2000/r. That is `A(r)`.
+The metal in a can is the area of the top and the bottom, 2πr², plus the area of the side, 2πrh. With one liter, the height is h = 1000/(πr²), and the side comes to 2000/r. That is `A(r)`.
 
 The graph is U-shaped: with a small radius, the can is very tall and the side shoots up; with a large one, the top and the bottom grow. `fminbnd` searches for the minimum between 2 and 12 cm: r = 5.4193 cm, with 553.58 cm² of metal. And the height is 10.8385 cm, **twice the radius**: the best can is as tall as it is wide. Soda cans aren't, because the metal of the top and the bottom is thicker and more expensive.
 
@@ -141,7 +141,7 @@ f([0 0])
 
 With two variables, the function receives a **vector**, `v`, and uses `v(1)` and `v(2)`. This is the Rosenbrock function, a classic test for optimization methods: its minimum is at (1, 1), at the bottom of a long, curved, banana-shaped valley, where it is easy to get lost.
 
-`fminsearch` starts at (−1, 2), tries points around it and moves toward where the function goes down. It gets to `[1.0000 1.0000]`, with a value of almost 0. It doesn't use derivatives, only values of the function: that is why it works with any formula, even though it is slow.
+`fminsearch` starts at (−1, 2), tries points around it and keeps moving to where the function is lower. It gets to `[1.0000 1.0000]`, with a value of almost 0. It doesn't use derivatives, only values of the function: that is why it works with any formula, even though it is slow.
 
 ::::{div}
 :class: afondo
@@ -168,9 +168,9 @@ root = (a + b) / 2
 {"archivo":"datos/trazas/14-equations-7.json","config":{"columnas":["a","b","m"],"etiqueta":"in depth · bisection","fila_en":4,"idea":"On each pass, m is the midpoint. If f changes sign between a and m, the zero is in the left half, and b becomes m; if not, it is in the right half, and a becomes m. The interval is cut in half.","titulo":"Cutting the interval in half"}}
 ```
 
-The trace table shows how the interval closes in on √2 = 1.41421…: on each pass, half. After 7 passes it is 1/128 long, less than 0.01, and the midpoint, 1.4180, already has two good decimal places.
+The trace table shows how the interval closes in on √2 = 1.41421…: each pass cuts it in half. After 7 passes it is 1/128 long, less than 0.01, and the midpoint, 1.4180, already has two good decimal places.
 
-To reach 10⁻¹⁰ it would take 34 passes, because 2³⁴ is more than ten billion. `fzero`, with the same interval `[1 2]`, reaches 16 digits in 7 passes and 9 evaluations of the function: its fourth output tells you, `[x, fx, flag, info] = fzero(f, [1 2])`, in `info.iterations` and `info.funcCount`. Its secret is in `info.algorithm`: *bisection, interpolation*. It combines bisection, which never fails, with **interpolation**, which uses the shape of the curve to jump much closer to the zero (it is Dekker's algorithm, with Brent's improvements). Bisection is the safety net; interpolation, the speed.
+To reach 10⁻¹⁰ it would take 34 passes, because 2³⁴ is more than ten billion. `fzero`, with the same interval `[1 2]`, reaches 16 digits in 7 passes and 9 evaluations of the function: its fourth output tells you so. Call `[x, fx, flag, info] = fzero(f, [1 2])` and look at `info.iterations` and `info.funcCount`. Its secret is in `info.algorithm`: *bisection, interpolation*. It combines bisection, which never fails, with **interpolation**, which uses the shape of the curve to jump much closer to the zero (it is Dekker's algorithm, with Brent's improvements). Bisection is the safety net; interpolation provides the speed.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -185,7 +185,7 @@ Zeros and minimums:
 | Minimum in an interval | `fminbnd(f, 2, 12)` | `minimize_scalar(f, bounds=(2, 12))` | `optimize(f, 2, 12)` (Optim.jl) |
 | Minimum without derivatives | `fminsearch(f, [-1 2])` | `minimize(f, [-1, 2], method="Nelder-Mead")` | `optimize(f, [-1.0, 2.0])` (Optim.jl) |
 
-In Python and in Julia, all this lives in packages: SciPy in Python, and Roots.jl, Polynomials.jl and Optim.jl in Julia. And watch out with Polynomials.jl: it writes the coefficients **in reverse order**, from the lowest degree to the highest.
+In Python and in Julia, all this lives in packages: SciPy in Python, and Roots.jl, Polynomials.jl and Optim.jl in Julia. And watch out for Polynomials.jl: it writes the coefficients **in reverse order**, from the lowest degree to the highest.
 :::
 
 ## Connections
@@ -196,11 +196,11 @@ In Python and in Julia, all this lives in packages: SciPy in Python, and Roots.j
 
 ## What is still missing
 
-Here the unknown was always a **number**: a radius, a point where the function is 0. But many laws of physics don't give a number but a **rate of change**: how fast coffee cools down, the acceleration of a pendulum. The unknown is then a whole function, the temperature or the angle at every instant. These are differential equations, and MATLAB solves them with `ode45`. That is the next chapter, *Differential equations*.
+Here the unknown was always a **number**: a radius, a point where the function is 0. But many laws of physics give you a **rate of change**, not a number: how fast coffee cools down, the acceleration of a pendulum. The unknown is then a whole function, the temperature or the angle at every instant. These are differential equations, and MATLAB solves them with `ode45`. That is the next chapter, *Differential equations*.
 
 ## Exercises
 
-1. **A logarithm without logarithms.** Solve eˣ = 3 with `fzero`. Compare it with `log(3)`.
+1. **A logarithm without logarithms.** Solve eˣ = 3 with `fzero`. Compare the result with `log(3)`.
 
 2. **Trace by hand.** With `f = @(x) 2*x + 1`, what does `f(f(1))` give?
 
@@ -210,7 +210,7 @@ Here the unknown was always a **number**: a radius, a point where the function i
 
 5. **The minimum of the sine.** Where does `sin(x)` have its minimum between 0 and 2π? Use `fminbnd`.
 
-6. **What stays stored.** After `a = 2; f = @(x) a*x; a = 5;`, what does `f(3)` give: 6 or 15?
+6. **What gets stored.** After `a = 2; f = @(x) a*x; a = 5;`, what does `f(3)` give: 6 or 15?
 
 ::::{div}
 :class: afondo
@@ -235,7 +235,7 @@ Here the unknown was always a **number**: a radius, a point where the function i
 
 ::::{div}
 :class: afondo
-7. From 2, `fminsearch` gets to x = 1.1309, where h is −1.0702. From −2, it gets to x = −1.3009, where it is −3.5139: that is the lowest point of all, the **global** minimum. The first one is a **local** minimum: the bottom of a valley, but not of the deepest one. No search method guarantees the global one; that is why you try from several points.
+7. From 2, `fminsearch` gets to x = 1.1309, where h is −1.0702. From −2, it gets to x = −1.3009, where h is −3.5139: that is the lowest point of all, the **global** minimum. The first one is a **local** minimum: the bottom of a valley, but not of the deepest one. No search method guarantees the global one; that is why you try from several points.
 
 8. With f′(x) = 2x, each pass is `x = x - (x^2 - 2) / (2*x)`. From 1: 1.5; 1.416666…; 1.414215686…; 1.414213562374690, and on the fifth pass 1.414213562373095, which is `sqrt(2)` with all its digits: **5 passes**. The errors are 0.086, 0.0025, 2·10⁻⁶, 1.6·10⁻¹² and 0: the number of good digits roughly doubles on each pass, which is much faster than bisection, which gains one digit every three passes or so.
 ::::

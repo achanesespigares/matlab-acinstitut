@@ -9,7 +9,7 @@ subtitle: Choosing boxes by their number or by what they contain
 
 ## Starting point
 
-On a TV quiz show, the host doesn't say “contestants 2, 4 and 5 go through to the final”. The host says “everyone who scored more than 80 points goes through”. The list of finalists comes from a **condition**, not from numbers written down in advance. And if need be, the questions come later: who are they?, how many?, who scored the most?
+On a TV quiz show, the host doesn't say “contestants 2, 4 and 5 move on to the final”. The host says “everyone who scored more than 80 points moves on”. The list of finalists comes from a **condition**, not from numbers written down in advance. And if need be, other questions come later: who are they? How many are there? Who scored the most?
 
 ## The question
 
@@ -24,7 +24,7 @@ And there can be something more powerful: a **mask**, a `logical` vector of the 
 When what matters isn't the values but **where** they are, the `find` function turns the mask into box numbers: `find(grades < 5)` tells you which exams were failed.
 
 :::{important} A mask is a question asked of every box
-`grades >= 5` doesn't give one answer, but one per box: a vector of ones and zeros. You can store that vector, count with `sum`, combine it with other conditions and use it to choose boxes.
+`grades >= 5` doesn't give one answer, but one per box: a vector of ones and zeros. You can store that vector, count its ones with `sum`, combine it with other conditions and use it to choose boxes.
 :::
 
 ## Building it
@@ -44,7 +44,7 @@ first_ones = grades(1:3)
 {"archivo":"datos/trazas/03-indices-and-masks-1.json","config":{"etiqueta":"indices · several boxes","idea":"A vector of box numbers can go inside the parentheses. The result is another vector with those boxes, in the order you ask for them.","titulo":"Several boxes at once"}}
 ```
 
-Each line gives a new vector with the boxes you asked for. `grades(end-1:end)` is the last two, whatever the length of the vector. And you decide the order: `grades([5 1])` gives the fifth first and then the first. The original vector doesn't change: reading isn't modifying.
+Each line gives a new vector with the boxes you asked for. `grades(end-1:end)` gives the last two, whatever the length of the vector. And you decide the order: `grades([5 1])` gives the fifth first and then the first. The original vector doesn't change: reading isn't modifying.
 
 ### 2 · Masks
 
@@ -67,7 +67,7 @@ any_ten = any(grades == 10)
 
 `passed` has a 1 in boxes 1, 2 and 4. That is why `grades(passed)` gives `[6.5 8 9.5]`, the three passing grades, and `sum(passed)` gives `3`: the ones are 1 and the zeros are 0, so adding up the mask means **counting** the boxes that meet the condition.
 
-`failed` does the same in a single line, without storing the mask. And `any` answers the question “is there at least one?”: it gives `1` if at least one box of the mask is 1. Here nobody got a 10, so it gives `0`. Its partner is `all`: “do they all meet it?”.
+`failed` does the same in a single line, without storing the mask. And `any` answers the question “is there at least one?”: it gives `1` if at least one box of the mask is 1. Here nobody got a 10, so it gives `0`. Its partner is `all`: “do they all meet the condition?”.
 
 ### 3 · Two conditions
 
@@ -90,9 +90,9 @@ grades >= 5 && grades < 7
 {"archivo":"datos/trazas/03-indices-and-masks-3.json","config":{"etiqueta":"& · | · ~","idea":"& and | combine two masks box by box; ~ swaps ones and zeros. && and || are something else: they accept only one value on each side, and with vectors they give an error.","titulo":"Two conditions at once"}}
 ```
 
-`good` has a 1 only where **both** conditions are met: in the second box, the 8. `extremes` has a 1 where **either** one is met: the 9.5 and the 3. And `~` flips a mask, so `not_failed` is the same as `grades >= 5`.
+`good` has a 1 only where **both** conditions are met: in the second box, the 8. `extremes` has a 1 where **at least one** is met: the 9.5 and the 3. And `~` flips a mask, so `not_failed` is the same as `grades >= 5`.
 
-The last line is an error, and a very common one. `&&` and `||` are the “single-value” versions of `&` and `|`: they compare **one** 1 or 0 with another, and if the first one already settles the answer, they don't even look at the second. They are used in `if` statements, which you will see in the next chapter. They don't work with vectors, and MATLAB says so: both sides have to be convertible to a single logical value.
+The last line is an error, and a very common one. `&&` and `||` are the “single-value” versions of `&` and `|`: they combine **one** 1 or 0 with another, and if the first one already settles the answer, they don't even look at the second. They are used in `if` statements, which you will see in the next chapter. They don't work with vectors, and MATLAB says so: both sides have to be convertible to a single logical value.
 
 ### 4 · Where they are: find
 
@@ -108,9 +108,9 @@ nothing = find(grades > 10)
 {"archivo":"datos/trazas/03-indices-and-masks-4.json","config":{"etiqueta":"find · max with two outputs","idea":"find gives the numbers of the boxes that meet the condition. With a second number, only the first ones. max can return two things: the highest value and where it is.","titulo":"Where they are"}}
 ```
 
-`find(grades < 5)` gives `[3 5]`: the failed exams are the third and the fifth. With a second number, `find` stops after finding that many boxes: `find(grades > 7, 1)` gives the first grade above 7, which is in box 2.
+`find(grades < 5)` gives `[3 5]`: the failed exams are the third and the fifth. With a second number, `find` stops after finding that many boxes: `find(grades > 7, 1)` finds the first grade above 7 and gives its box number, 2.
 
-Look at line 4. Many MATLAB functions can return **more than one result**, and to collect them you write the names in square brackets, to the left of the equals sign. `max` returns the highest value, `9.5000`, and the box where it is, `4`. If you write just `best = max(grades)`, you get the first one.
+Look at line 4. Many MATLAB functions can return **more than one result**, and to collect them you write the names in square brackets, to the left of the equals sign. `max` returns the highest value, `9.5000`, and the box where it is, `4`. If you write just `best = max(grades)`, you get only the first result.
 
 And if no box meets the condition, `find` doesn't give an error: it returns an empty vector, of size 1×0. To find out whether it is empty, use `isempty`.
 
@@ -149,7 +149,7 @@ v([1 0 1])
 ```
 
 ```{anywidget} ../widgets/traza-m.mjs
-{"archivo":"datos/trazas/03-indices-and-masks-6.json","config":{"etiqueta":"in depth · logical versus double","idea":"With a logical, 1 means “this one, yes” and 0, “this one, no”. With a double, each number is a box number, and box 0 doesn't exist.","titulo":"logical or double"}}
+{"archivo":"datos/trazas/03-indices-and-masks-6.json","config":{"etiqueta":"in depth · logical versus double","idea":"With a logical, 1 means “this one, yes” and 0 means “this one, no”. With a double, each number is a box number, and box 0 doesn't exist.","titulo":"logical or double"}}
 ```
 
 `v(m)` gives `[10 30]`: `m` is a `logical`, and MATLAB reads it as “yes, no, yes”. But `v([1 0 1])` is an error. `[1 0 1]` is a `double`, and MATLAB reads it as box numbers: box 1, box 0 and box 1. And box 0 doesn't exist, because counting starts from 1. The message says so: indices must be positive integers or logical values.
@@ -185,7 +185,7 @@ All three use the same idea, the mask, with little difference in how you write i
 
 ## What is still missing
 
-With a mask you can change all the failing grades at once. But what if you want to do something **different** depending on the grade: write “excellent”, “good” or “fail”? Or repeat a calculation until a condition is met? The program needs to **decide** and to **repeat**. That is the next chapter, [Deciding and repeating](04-deciding-and-repeating.md).
+With a mask you can change all the failing grades at once. But what if you want to do something **different** depending on the grade: print “excellent”, “good” or “fail”? Or repeat a calculation until a condition is met? The program needs to **decide** and to **repeat**. That is the next chapter, [Deciding and repeating](04-deciding-and-repeating.md).
 
 ## Exercises
 
@@ -205,7 +205,7 @@ With a mask you can change all the failing grades at once. But what if you want 
    v(v == 0) = [];
    ```
 
-6. **The best and the worst.** Store the temperatures of a week, `[14 17 21 19 12 15 18]`, and write the code that says what the maximum was and on which day of the week (1 to 7) it happened, and the same for the minimum.
+6. **The best and the worst.** Store a week's temperatures, `[14 17 21 19 12 15 18]`, and write code that gives the maximum and the day of the week (1 to 7) it fell on, and the same for the minimum.
 
 ::::{div}
 :class: afondo
