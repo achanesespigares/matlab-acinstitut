@@ -137,7 +137,7 @@ g262 = abs(polyval(b, z262) / polyval(a, z262))
 {"archivo":"datos/trazas/26-audio-project-3.json","config":{"etiqueta":"notch filter","idea":"b is made to cancel the 50 Hz wave; a, which is almost the same, is made to give back everything else. How much of a frequency the filter lets through is the quotient of the two polynomials at a point on the circle of radius 1.","titulo":"What the filter lets through"}}
 ```
 
-`w0` is the frequency of 50 Hz counted in radians per sample: with each sample, the wave of the hum moves forward 0.0393 radians. The two vectors are built from `w0`.
+`w0` is the frequency of 50 Hz counted in radians per sample: with each sample, the wave of the hum moves forward 0.0393 radians. The two vectors are built from this number.
 
 `b` is designed to **cancel** that wave. If you take the current sample, add the one from two samples ago and subtract 2 cos(w0) times the one in between, with a 50 Hz wave you get exactly 0: it is the identity sin(θ + w0) + sin(θ − w0) = 2 cos(w0) sin θ. But that same calculation also spoils the other frequencies. `a` fixes it: it is almost the same vector, with a 0.99 that sets it slightly apart. Far from 50 Hz, `b` and `a` are so alike that they balance each other out, and the signal gets through almost untouched.
 
