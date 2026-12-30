@@ -38,3 +38,9 @@ No se ha corregido nada en el original. Cada una dice dónde está, qué dice y 
 - **Capítulo 26, punto de partida.** «La red eléctrica, que en Europa cambia de sentido 50 veces por segundo»: son 50 ciclos por segundo, y en cada uno cambia de sentido dos veces.
 - **Capítulo 27, solucionario.** Con `dt` = 0,3 no «oscila cada vez más»: no se calma. Y las respuestas 7 y 8 no van dentro del bloque «A fondo», como sus ejercicios (en inglés, tampoco).
 - **Visualizador.** Antes de la primera vuelta, el `while` dice «una vez más»; con un índice de un solo número, «las casillas (k)»; con un vector vacío, «`j` vale ahora .» (25-1); y tras `llena(h)`, que acaba de cambiar `h`, «no crea ni cambia ninguna variable» (19-3).
+
+## La web en español
+
+- **La cabecera** es más ancha que la pantalla de 320 a 370 px, de 525 a 595 y de 640 a 895 (medido en Chromium, de 5 en 5): la página se puede mover hacia los lados.
+- **El mapa del sitio.** `sitemap.xml` y `robots.txt` llevan `http://pre.render` en vez de la dirección de la web.
+- **El idioma.** Las páginas dicen `<html lang="en">`, que lo pone el tema de MyST: en las del español debería ser `lang="es"`.
