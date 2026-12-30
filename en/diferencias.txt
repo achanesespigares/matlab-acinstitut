@@ -8,3 +8,6 @@
 07-matrices.md | texto | Corregido un error del original: max y min no toman la dimensión como segundo argumento (max(A, 2) compara con 2), sino como tercero.
 08-cells-and-structures.md | texto | «Niebla», de Unamuno → «Dubliners», de Joyce, también de 1914.
 09-tables.md | texto | Corregido un error del original: en el ejercicio 8, la tabla de la sección 4 ya no tiene ex2 (la borra su última línea); se dice «antes de su última línea».
+12-plots.md | cifras | «de −0.4 a 0.4 de 0.1 en 0.1» → «from −0.4 to 0.4 in steps of 0.1»: un 0.1 menos. Lo demás se comprobó antes de apuntarlo.
+16-signals-and-fourier.md | texto | Corregido un error del original: en el visualizador 3 destaca el pico de 5 Hz, no los dos (el texto dice que el de 12 Hz queda por debajo de uno del ruido).
+17-vectorizing.md | texto | El IVA se explica: «the 21% sales tax in Spain, called IVA».
