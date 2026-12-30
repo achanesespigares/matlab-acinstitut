@@ -4,3 +4,4 @@ _templates/
 .DS_Store
 .Rhistory
 en/_obra/
+__pycache__/
