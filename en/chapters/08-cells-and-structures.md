@@ -40,7 +40,7 @@ With a cell array, `c{2}` gets what is **inside** cell 2. `c(2)`, on the other h
 record = {'Ana', [7 5 9], 17};
 n = numel(record)
 name = record{1}
-box = record(1)
+one_box = record(1)
 grades = record{2};
 record{4} = true
 ```
@@ -49,7 +49,7 @@ record{4} = true
 {"archivo":"datos/trazas/08-cells-and-structures-1.json","config":{"etiqueta":"{ } · curly braces versus parentheses","idea":"A cell array is a row of boxes, and each box stores a value of any class. With curly braces you get what is inside; with parentheses you take the whole box, which is still a cell array.","titulo":"Boxes with different things"}}
 ```
 
-`record` has **3** cells, and each one stores something different: a `char`, a vector and a number. `record{1}`, with curly braces, gets the contents of the first box: `name` is the `char` `'Ana'`. `record(1)`, with parentheses, takes the whole box: `box` is another **cell array**, 1×1, with `'Ana'` inside. To work with the name, you need the curly braces.
+`record` has **3** cells, and each one stores something different: a `char`, a vector and a number. `record{1}`, with curly braces, gets the contents of the first box: `name` is the `char` `'Ana'`. `record(1)`, with parentheses, takes the whole box: `one_box` is another **cell array**, 1×1, with `'Ana'` inside. To work with the name, you need the curly braces.
 
 A cell array grows like a vector: `record{4} = true` adds a fourth box, with a `logical` inside.
 

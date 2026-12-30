@@ -100,7 +100,7 @@ The last line is an error, and a very common one. `&&` and `||` are the “singl
 grades = [6.5 8 4 9.5 3];
 where = find(grades < 5)
 first = find(grades > 7, 1)
-[best, who] = max(grades)
+[best, winner] = max(grades)
 nothing = find(grades > 10)
 ```
 

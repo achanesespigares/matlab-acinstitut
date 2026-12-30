@@ -1,0 +1,34 @@
+# Los textos que no están escritos en el programa, sino que los calcula: «español⟹inglés», debajo del nombre del programa en inglés.
+# en/comprobaciones/octave.py los comprueba ejecutando los programas en inglés.
+[06-text-2]
+sol y luna⟹sun & moon
+[06-text-3]
+sol y luna⟹sun & moon
+[06-text-4]
+LUNES⟹MARCH
+MARTES⟹AUGUST
+MIÉRCOLES⟹SEPTEMBER
+[06-text-5]
+Tu nota es 7.25⟹The grade: 7.25
+[06-text-6]
+el⟹my
+come⟹eats
+pescado⟹berries
+el perro come pescado⟹my horse eats berries
+pescado come gato el⟹berries eats bird my
+[23-projects-and-path-3]
+/tmp/mirar23⟹/tmp/watch23
+[23-projects-and-path-4]
+/tmp/prestado23⟹/tmp/borrowed23
+[08-cells-and-structures-3]
+nombre⟹name
+notas⟹grades
+edad⟹age
+[09-tables-1]
+nombre⟹name
+nota⟹grade
+edad⟹age
+[10-classes-1]
+Cuenta⟹Account
+[09-tables-6]
+nota⟹grade

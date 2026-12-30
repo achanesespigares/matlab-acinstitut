@@ -151,7 +151,7 @@ xx = 0:0.1:4;
 linear = interp1(x, y, xx);
 curved = interp1(x, y, xx, "spline");
 plot(x, y, "o", xx, linear, "--", xx, curved)
-legend("measured", "linear", "spline")
+legend("data", "linear", "spline")
 v = interp1(x, y, 2.5)
 ```
 
