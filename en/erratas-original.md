@@ -42,5 +42,3 @@ No se ha corregido nada en el original. Cada una dice dónde está, qué dice y 
 ## La web en español
 
 - **La cabecera** es más ancha que la pantalla de 320 a 370 px, de 525 a 595 y de 640 a 895 (medido en Chromium, de 5 en 5): la página se puede mover hacia los lados.
-- **El mapa del sitio.** `sitemap.xml` y `robots.txt` llevan `http://pre.render` en vez de la dirección de la web.
-- **El idioma.** Las páginas dicen `<html lang="en">`, que lo pone el tema de MyST: en las del español debería ser `lang="es"`.
