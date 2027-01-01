@@ -1,0 +1,98 @@
+{
+ "12-plots-3-10.png": {
+  "de": "12-graficos-3-10.png",
+  "sha256": "4279eb1d52e14c98e161a31eb8196e317297dd5b3f3c7b58ec7326a5104bda3c"
+ },
+ "12-plots-3-6.png": {
+  "de": "12-graficos-3-6.png",
+  "sha256": "902a95dbd343968879cf24b9bbca235b9ec662a5beb2ae753aaa0e42cd6df4b0"
+ },
+ "12-plots-3-7.png": {
+  "de": "12-graficos-3-7.png",
+  "sha256": "130cb607565058734356ed61300357a2d6d1126abf3e5f73e52a7d0da506a655"
+ },
+ "12-plots-3-8.png": {
+  "de": "12-graficos-3-8.png",
+  "sha256": "03527896379e2e763ded1d324c03cb5df09166496aeea969821ab84022274813"
+ },
+ "12-plots-3-9.png": {
+  "de": "12-graficos-3-9.png",
+  "sha256": "514b4a1aeb9f7c247422f525e8c081fc58ed2bd8b22abe3ad2776000786664d8"
+ },
+ "12-plots-4-6.png": {
+  "de": "12-graficos-4-6.png",
+  "sha256": "c21e0473fccf5d996560254f5ef9f143da46758cf948dde033d587d43f00391c"
+ },
+ "12-plots-4-7.png": {
+  "de": "12-graficos-4-7.png",
+  "sha256": "4c6f9f41cc0c514622c1b83658f05031e699e7285c7a8baceb2fce1312d27612"
+ },
+ "12-plots-4-8.png": {
+  "de": "12-graficos-4-8.png",
+  "sha256": "2c1f5fb904113ba002aed7c6f6a30f8f3bb5b47987167016af3a3eeb102bb239"
+ },
+ "12-plots-4-9.png": {
+  "de": "12-graficos-4-9.png",
+  "sha256": "843bc579d1889847ff2d0288264f9b734030603ad663019a2b8a15438c6dd829"
+ },
+ "12-plots-5-5.png": {
+  "de": "12-graficos-5-5.png",
+  "sha256": "d68986a7c97b2e8f42b3adb6fd61021dc8cc888efb2c118030ad98f4af6956ef"
+ },
+ "12-plots-5-6.png": {
+  "de": "12-graficos-5-6.png",
+  "sha256": "32cb80baddc343cfbe2195a32c36489c9be426e8a07b6f878a4c1e15daf328b8"
+ },
+ "12-plots-5-7.png": {
+  "de": "12-graficos-5-7.png",
+  "sha256": "f4e8cba87746222c63a95a8a8be721bea574d36e9c80da7ca90709c284db880c"
+ },
+ "15-differential-equations-3-5.png": {
+  "de": "15-ecuaciones-diferenciales-3-5.png",
+  "sha256": "f3e391987757fb1546175d02ad5426295fb3022d74128ba88bd949afe43dd8a9"
+ },
+ "15-differential-equations-5-10.png": {
+  "de": "15-ecuaciones-diferenciales-5-10.png",
+  "sha256": "1055161017bf7d2a795cc64524b446fd9478b98d10c1960758990f8ab8a3a773"
+ },
+ "15-differential-equations-5-11.png": {
+  "de": "15-ecuaciones-diferenciales-5-11.png",
+  "sha256": "bae9bd20b6d7864f54953d25947fad3ca2080088f1037c2673993d2acc0140c4"
+ },
+ "15-differential-equations-5-7.png": {
+  "de": "15-ecuaciones-diferenciales-5-7.png",
+  "sha256": "ca0ea49d1659cef7c5204f83e6d16b25fe5c0f844e9d866d58b06e88bee5a308"
+ },
+ "15-differential-equations-5-8.png": {
+  "de": "15-ecuaciones-diferenciales-5-8.png",
+  "sha256": "bc256f98eddf5693557349ac3e97e3d5cea693619fe0c15c88d8e2d8be31968c"
+ },
+ "15-differential-equations-5-9.png": {
+  "de": "15-ecuaciones-diferenciales-5-9.png",
+  "sha256": "acf70fcbcc9b1a57a8ab58f6b90e00883d7ba305f7043979d2472e039b4917d1"
+ },
+ "15-differential-equations-6-7.png": {
+  "de": "15-ecuaciones-diferenciales-6-7.png",
+  "sha256": "a1d5e1d0b8721cad432864fca611688b541556d0ab7532b0603489fc52414e9e"
+ },
+ "16-signals-and-fourier-6-8.png": {
+  "de": "16-senales-fourier-6-8.png",
+  "sha256": "cef93e6ef10a6ddf6a5720ce650fc09147222e9f424ebdaf4d7938faf8a05a7f"
+ },
+ "24-live-scripts-1-6.png": {
+  "de": "24-live-scripts-1-6.png",
+  "sha256": "bb87045efbf148565e760a4e50906826abab8ea1438ee02ce8faa580bece9ecc"
+ },
+ "24-live-scripts-1-7.png": {
+  "de": "24-live-scripts-1-7.png",
+  "sha256": "2a052c31eed845a24b43c451f94f3e0a4bf2de11af743773e66dcaf21f8d84ee"
+ },
+ "26-audio-project-2-7.png": {
+  "de": "26-proyecto-audio-2-7.png",
+  "sha256": "45ea8d576df6c0f38280fb3e9ec78e5d3b5fb687654b1acd4fe9ad05e72b3ba9"
+ },
+ "26-audio-project-5-25.png": {
+  "de": "26-proyecto-audio-5-25.png",
+  "sha256": "fba3ba8875081d52d9ccce4001832054d784467a6e62993bfe37e3959c45a0e4"
+ }
+}

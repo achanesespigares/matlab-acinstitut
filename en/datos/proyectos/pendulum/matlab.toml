@@ -1,0 +1,8 @@
+name = "Pendulum"
+
+[project]
+summary = "An inverted pendulum that falls over and a PID controller that keeps it standing"
+
+[folders]
+path = ["src"]
+test = ["tests"]

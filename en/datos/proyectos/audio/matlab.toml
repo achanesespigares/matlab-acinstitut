@@ -1,0 +1,8 @@
+name = "Audio"
+
+[project]
+summary = "Filtering an audio signal: removing the hum of the power line and the hiss from a recording"
+
+[folders]
+path = ["src"]
+test = ["tests"]
